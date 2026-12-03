@@ -20,7 +20,6 @@ export function renderPlanner({content,state,save,onComplete,onDraw=()=>{}}){
  function draw(direction='forward'){
   state.ui.plannerStep=step;state.ui.plannerView='questions';save();
   const details=`${input('name','Trip name (optional)')}
-   <label>Who’s coming?<select name="group" aria-label="Who’s coming?" required><option value="">Choose your group</option>${['Friends','Family','School or camp','Solo','Other'].map(v=>`<option ${state.trip.group===v?'selected':''}>${v}</option>`).join('')}</select></label>
    ${input('size','Group size','number','min="1" max="100" step="1" required')}${input('days','Days on the water','number','min="1" max="90" step="1" required')}
    <fieldset class="wide departure-choice"><legend>Departure date</legend><div class="date-options"><label class="check-option"><input type="radio" name="dateStatus" value="known" ${dateStatus()==='known'?'checked':''} required>Choose a date</label><label class="check-option"><input type="radio" name="dateStatus" value="tbd" ${dateStatus()==='tbd'?'checked':''} required>TBD — I haven’t picked a date</label></div><label id="departure-picker" ${dateStatus()!=='known'?'hidden':''}>Departure date<input type="date" name="date" aria-label="Departure date" value="${esc(state.trip.date)}" ${dateStatus()==='known'?'required':'disabled'}></label></fieldset>
    ${input('start','Starting town or city (optional)')}<p class="form-note wide">Group size and trip length set the starting quantities for your equipment and meals.</p>`;

@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {missingTripFields,validDeparture,departureLabel,experienceLabel} from '../data/trip.js';
 import {estimateContext,routeEstimate,filterEstimatedRoutes,preferenceAnswers} from '../data/route-filters.js';
-const trip={group:'Friends',size:4,days:3,dateTbd:true,experience:'one-two',portageExperience:'pack',movingWater:'none',start:'Toronto'};
+const trip={size:4,days:3,dateTbd:true,experience:'one-two',portageExperience:'pack',movingWater:'none',start:'Toronto'};
 test('blank or vague legacy answers cannot submit a journal',()=>{
- assert(missingTripFields({}).length>=7);
+ assert(missingTripFields({}).length>=6);
  assert(missingTripFields({...trip,experience:'Experienced group'}).includes('overnight canoe trips completed'));
  assert.deepEqual(missingTripFields(trip),[]);
  assert(missingTripFields({...trip,size:0}).includes('group size'));

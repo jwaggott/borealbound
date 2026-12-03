@@ -2,12 +2,11 @@ from browser_support import notebook,click,section,complete_trip,fill_experience
 with notebook() as page:
     assert page.get_by_role('heading',name='Plan a canoe trip.').is_visible()
     click(page,'Start planning →')
-    assert page.locator('footer,.places,.camp,dialog,[name="destination"],[name="season"],[name="flexibility"],[name="maxDrive"]').count()==0
+    assert page.locator('footer,.places,.camp,dialog,[name="destination"],[name="season"],[name="flexibility"],[name="maxDrive"],[name="group"]').count()==0
     section(page,'Journal');assert not page.get_by_role('button',name='Send journal',exact=True).is_enabled()
     section(page,'Trip');click(page,'Continue')
     assert page.get_by_role('heading',name='Trip details',exact=True).is_visible()
     page.get_by_label('Trip name (optional)',exact=True).fill('Weekend paddle')
-    page.get_by_label('Who’s coming?',exact=True).select_option('Friends')
     page.get_by_label('Group size',exact=True).fill('0')
     page.get_by_label('Days on the water',exact=True).fill('3')
     page.get_by_label('TBD — I haven’t picked a date',exact=True).check();click(page,'Continue')

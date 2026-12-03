@@ -2,7 +2,6 @@ import json
 from browser_support import notebook,click,section,fill_experience
 with notebook(reduced_motion='no-preference') as page:
     click(page,'Start planning →')
-    page.get_by_label('Who’s coming?',exact=True).select_option('Friends')
     page.get_by_label('Group size',exact=True).fill('4');page.get_by_label('Days on the water',exact=True).fill('3')
     page.get_by_label('Starting town or city (optional)',exact=True).fill('Toronto')
     page.get_by_label('Choose a date',exact=True).check()

@@ -20,7 +20,6 @@ def fill_experience(page):
     page.get_by_label('Moving-water practice',exact=True).select_option('none')
 def complete_trip(page,people=4,days=3):
     if page.locator('#workspace').is_hidden():click(page,'Start planning →')
-    page.get_by_label('Who’s coming?',exact=True).select_option('Friends')
     page.get_by_label('Group size',exact=True).fill(str(people))
     page.get_by_label('Days on the water',exact=True).fill(str(days))
     page.get_by_label('TBD — I haven’t picked a date',exact=True).check()

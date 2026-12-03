@@ -12,7 +12,6 @@ export function validDeparture(date){
 }
 export function missingTripFields(trip={}){
  const missing=[];
- if(!['Friends','Family','School or camp','Solo','Other'].includes(trip.group))missing.push('who is coming');
  const size=Number(trip.size),days=Number(trip.days);
  if(!Number.isInteger(size)||size<1||size>100)missing.push('group size');
  if(!Number.isInteger(days)||days<1||days>90)missing.push('days on the water');

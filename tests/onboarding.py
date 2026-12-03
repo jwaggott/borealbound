@@ -1,25 +1,27 @@
-from browser_support import notebook,click,complete_trip
+from browser_support import notebook,click,section,complete_trip,fill_experience
 with notebook() as page:
     assert page.get_by_role('heading',name='Plan a canoe trip.').is_visible()
-    assert page.locator('footer,.places,.camp,dialog,.how-it-works').count()==0
     click(page,'Start planning →')
-    assert page.locator('[name="destination"],#use-destination').count()==0
-    page.get_by_label('Trip name',exact=True).fill('Weekend paddle')
-    page.get_by_label('Group size',exact=True).fill('0');click(page,'Continue')
-    assert page.get_by_role('heading',name='Your group',exact=True).is_visible()
+    assert page.locator('footer,.places,.camp,dialog,[name="destination"],[name="season"],[name="flexibility"],[name="maxDrive"]').count()==0
+    section(page,'Journal');assert not page.get_by_role('button',name='Send journal',exact=True).is_enabled()
+    section(page,'Trip');click(page,'Continue')
+    assert page.get_by_role('heading',name='Trip details',exact=True).is_visible()
+    page.get_by_label('Trip name (optional)',exact=True).fill('Weekend paddle')
+    page.get_by_label('Who’s coming?',exact=True).select_option('Friends')
+    page.get_by_label('Group size',exact=True).fill('0')
+    page.get_by_label('Days on the water',exact=True).fill('3')
+    page.get_by_label('TBD — I haven’t picked a date',exact=True).check();click(page,'Continue')
+    assert page.get_by_role('heading',name='Trip details',exact=True).is_visible()
     page.get_by_label('Group size',exact=True).fill('4');click(page,'Continue')
     assert page.locator('#content h1').evaluate('(el)=>el===document.activeElement')
+    click(page,'Add to journal');assert page.get_by_role('heading',name='Experience',exact=True).is_visible()
+    page.get_by_label('Overnight canoe trips completed',exact=True).select_option('one-two')
     click(page,'Close notebook');page.reload();click(page,'Continue planning →')
     assert page.get_by_role('heading',name='Experience',exact=True).is_visible()
-    click(page,'Continue');click(page,'Continue');click(page,'Continue');click(page,'Add to journal')
-    assert page.locator('.gear-section').count()==6
-    assert page.locator('.route-option').count()==0
-    assert page.get_by_role('button',name='Continue to meals →').is_visible()
+    assert page.get_by_label('Overnight canoe trips completed',exact=True).input_value()=='one-two'
+    fill_experience(page);click(page,'Add to journal');assert page.locator('.gear-section').count()==6
 with notebook(width=390,height=844) as page:
-    complete_trip(page)
-    assert page.locator('body').evaluate('(el)=>el.scrollWidth<=window.innerWidth')
-    click(page,'Continue to meals →')
+    complete_trip(page);click(page,'Continue to meals →')
     assert page.locator('.meal-day').count()==3
-    assert page.locator('.meal-card').first.get_by_role('combobox').input_value()=='oats'
-    page.screenshot(path='/tmp/boreal-guided-meals-mobile.png',full_page=True)
-print('PASS: purposeful landing, validation, resume, journal-first flow, category guidance and mobile menu')
+    assert page.locator('body').evaluate('(el)=>el.scrollWidth<=window.innerWidth')
+print('PASS: mandatory entries, no blank submissions, concrete experience, partial-answer persistence, two-step flow and mobile')

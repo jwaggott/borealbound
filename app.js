@@ -1,3 +1,5 @@
+import {missingTripFields} from './data/trip.js';
+import {animatePage} from './ui/transitions.js';
 import {renderGear} from './ui/gear.js';
 import {renderMeals} from './ui/meals.js';
 import {renderJournal} from './ui/journal.js';
@@ -34,27 +36,25 @@ function updateWelcome(){
 
 }
 function nextArea(){
-  if(!state.ui.tripComplete&&!state.ui.destinationChosen)return 'trip';
+  if(missingTripFields(state.trip).length)return 'trip';
   if(['trip','gear','food','office','dock'].includes(state.ui.currentArea))return state.ui.currentArea;
   if(!state.ui.gearVisited)return 'gear';
   if(!state.ui.foodVisited)return 'food';
   if(!state.ui.officeVisited)return 'office';
   return 'dock';
 }
-function focusPanel(){
+function focusPanel({direction='forward'}={}){
   if(!workspace.hidden)window.scrollTo({top:0,behavior:'instant'});
   const heading=content.querySelector('h1');
   if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
-  content.classList.remove('panel-enter');
-  void content.offsetWidth;
-  content.classList.add('panel-enter');
+  animatePage(content,direction);
 }
 function areaActions(next,label){return `<div class="area-next"><p>You can come back and change anything.</p><button class="primary" data-next="${next}">${label} →</button></div>`;}
 function open(area){state.ui.currentArea=area;save();state.ui.notebookOpen=true;welcome.hidden=true;workspace.hidden=false;status.textContent='';const names={trip:'Your trip',gear:'Gear and packing',food:'Meals and groceries',office:'Costs and travel',dock:'Your journal'};document.querySelector('#area-label').textContent=names[area]||names.trip;
 if(area==='trip'){state.ui.started=true;save();renderPlanner({content,state,save,onDraw:focusPanel,onComplete:()=>open('gear')});}
 if(area==='gear')renderGear({content,state,save,footer:areaActions('food','Continue to meals')});
 if(area==='food')renderMeals({content,state,save,footer:areaActions('office','Continue to costs')});
-if(area==='office'){content.innerHTML=`${tripContext()}<h1>Sort out the details.</h1><p class="budget-context">${state.trip.budget?'Group budget target: '+(Number(state.trip.budget)*Number(state.trip.size||1)).toLocaleString('en-CA',{style:'currency',currency:'CAD'}):'Set a per-person target in the Trip section to compare your group budget.'}</p><p class="intro">Enter your own estimated group costs in Canadian dollars.</p><form>${['Transport','Permits','Rentals','Food','Other'].map(v=>field(v.toLowerCase(),v,'number','office')).join('')}<label class="wide">Transportation and booking notes<textarea name="notes">${escape(state.office.notes)}</textarea></label><button class="secondary">Save costs and logistics</button></form>${areaActions('dock','Review journal')}`;bindForm('office');}
+if(area==='office'){content.innerHTML=`${tripContext()}<h1>Sort out the details.</h1><p class="budget-context">Add estimates you already know. Leave unknown costs blank.</p><p class="intro">Enter your own estimated group costs in Canadian dollars.</p><form>${['Transport','Permits','Rentals','Food','Other'].map(v=>field(v.toLowerCase(),v,'number','office')).join('')}<label class="wide">Transportation and booking notes<textarea name="notes">${escape(state.office.notes)}</textarea></label><button class="secondary">Save costs and logistics</button></form>${areaActions('dock','Review journal')}`;bindForm('office');}
 if(area==='dock')renderJournal({content,state,save,onSelect:route=>{state.trip.destination=route.name;state.trip.routeId=route.id;state.ui.destinationChosen=true;save();}});
 if(['gear','food','office'].includes(area)){
   state.ui[area+'Visited']=true;save();

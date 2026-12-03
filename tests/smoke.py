@@ -19,10 +19,9 @@ with notebook() as page:
     assert len(exported['generatedPlan']['equipment'])>25
     assert len(exported['generatedPlan']['meals'])==3
     assert exported['generatedPlan']['groceries']
-    section(page,'Trip')
-    page.get_by_role('button',name='4. Travel and budget',exact=True).click()
-    page.get_by_label('Preferred region',exact=True).select_option('Quebec');click(page,'Continue');click(page,'Add to journal')
-    section(page,'Journal');click(page,'Send journal')
+    click(page,'Trip suggestions')
+    page.get_by_text('Trip preferences',exact=True).click()
+    page.get_by_label('Region',exact=True).select_option('Quebec');click(page,'Update preferences')
     assert page.locator('.route-option').count()==0
-    assert page.get_by_text('No researched matches yet',exact=False).is_visible()
+    assert page.get_by_text('No trips match these settings.',exact=False).is_visible()
 print('PASS: explicit journal submission, explained matches, destination selection, stale-result detection, structured export and unsupported-region handling')

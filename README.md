@@ -24,3 +24,15 @@ The approved generated camp rendering is a temporary visual foundation. Its embe
 Route recommendations, researched route records, accounts, collaboration and public deployment are not implemented. Costs are entered by the user in CAD. No route data or prices are invented.
 
 Data remains on the current browser. Export a backup before clearing browser storage.
+
+## Questionnaire and destination research
+
+The trip room has five stages: group, experience, dates, travel and budget, and preferences. An initial Ontario shortlist links to official sources for Bon Echo, Kawartha Highlands and Algonquin. These profiles are research starting points, not complete route itineraries. Unsupported requests return a clear empty state. See `docs/research.md`.
+
+All areas share the selected destination, group size and trip length. Meal planning shows person-days; budgeting shows the group target derived from the per-person amount. Estimates remain user supplied.
+
+Run `npm test` for matching checks. Browser smoke and questionnaire checks are in `tests/smoke.py` and `tests/planner.py`; they require Python Playwright, Chromium and a running local server. The website itself has no dependencies.
+
+## GitHub Pages
+
+The site is static and uses relative asset URLs, including its JavaScript modules. Publish the `main` branch root using GitHub Pages. `.nojekyll` keeps the static output unchanged. Do not upload exported personal trip plans to the public repository. The Node server is for local development only.

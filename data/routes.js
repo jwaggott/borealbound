@@ -42,7 +42,7 @@ export const routes = [
 export function matchRoutes(answers, catalogue = routes) {
   const notes = ['This first collection covers three Ontario destinations. Matches are places to research, not verified itineraries or a judgement of your group’s ability.', 'Travel time, budget, group limits, portage limits and dates have not been checked against these destinations. No bookings or live conditions are checked.'];
   if (answers.region && !['Ontario', 'Anywhere in Canada'].includes(answers.region)) {
-    return {matches: [], notes: ['We do not have researched destinations in that region yet. Your answers are saved. Try Ontario or keep planning your own destination.']};
+    return {matches: [], notes: ['We do not have researched destinations in that region yet. Your answers are saved. Choose Ontario to explore the current collection.']};
   }
   if (answers.water === 'Rivers') return {matches: [], notes: ['This starter collection covers lake-based trips. River itineraries need further research and are not included yet. Your river preference has been saved.']};
   if (answers.season === 'Winter') return {matches: [], notes: ['This collection is for open-water canoe trips. We have not researched winter paddling options. Your answers are saved.']};

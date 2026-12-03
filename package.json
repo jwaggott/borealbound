@@ -1,1 +1,11 @@
-{"name":"boreal-bound","version":"0.1.0","private":true,"type":"module","scripts":{"start":"node server.js","check":"node --check app.js && node --check server.js"}}
+{
+  "name": "boreal-bound",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check app.js && node --check planner.js && node --check data/routes.js && node --check server.js",
+    "test": "node --test tests/routes.test.js"
+  }
+}

@@ -9,3 +9,9 @@ Reviewed 3 December 2026. This first collection contains three **destination pro
 Facts are paraphrased. No third-party map imagery is copied. Official maps are linked. Basecamp and travelling style tags are editorial organizational choices, not park-issued classifications. The matcher uses region, lake preference and those tags, and explains all unsupported constraints. No distance, drive time, price, suitability, availability or opening-date claim is generated.
 
 Next research: specific access-to-campsite itineraries with published distances, carries, group limits, seasonal access, permits and map licensing. Remote river expeditions require additional specialist review before route-level matching. Historical sources are not a live conditions feed.
+
+## Packing and food planning
+
+Reviewed 3 December 2026. Suggested equipment categories draw on the [Ontario Parks camping checklist](https://www.ontarioparks.ca/ambassadors/campingessentials/campingchecklist) and [backcountry guidance](https://www.ontarioparks.ca/backcountry/safetyandetiquette). The app links to Transport Canada’s [Safe Boating Guide](https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf) for users to check craft-specific requirements. Quantities are explicitly editorial planning assumptions.
+
+The menu is an original collection of starter meal ideas. It uses dry and unopened shelf-stable ingredients, with label checks and cooking instructions required. Storage notes reference [Health Canada](https://www.canada.ca/en/health-canada/services/seasonal-food-safety/summer-food-safety-tips.html) and [Ontario Parks food storage guidance](https://blog.ontarioparks.ca/backcountry-basics-food-storage/). Recipe exclusions reflect listed base ingredients, not certification or an allergy-safety guarantee. No calorie or weight-management targets are used.

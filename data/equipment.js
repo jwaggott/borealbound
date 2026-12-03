@@ -67,5 +67,5 @@ export function gearProgress(trip,plan={}) {
 export const gearSources=[
   {title:'Ontario Parks packing checklist',url:'https://www.ontarioparks.ca/ambassadors/campingessentials/campingchecklist'},
   {title:'Ontario Parks backcountry guidance',url:'https://www.ontarioparks.ca/backcountry/safetyandetiquette'},
-  {title:'Transport Canada boating guide',url:'https://tc.canada.ca/en/marine-transportation/marine-safety/safe-boating-guide'}
+  {title:'Transport Canada boating guide',url:'https://tc.canada.ca/sites/default/files/2026-10/tp-511-boating-guide-2026-en-acc.pdf'}
 ];

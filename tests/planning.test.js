@@ -27,3 +27,9 @@ test('shopping totals scale, skipped meals disappear and chosen portions overrid
  assert.equal(getMeal(plan,0,'lunch'),null);
  assert.equal(groceryList({...plan,choices:{...plan.choices,'0-breakfast':'none'}},4,1).length,0);
 });
+test('excluded gear does not count as packed or required',()=>{
+ const base=gearProgress({size:4},{});
+ const excluded=gearProgress({size:4},{items:{tarp:{needed:0,packed:0}}});
+ assert.equal(excluded.total,base.total-1);
+ assert.equal(excluded.packed,0);
+});

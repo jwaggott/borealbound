@@ -1,10 +1,10 @@
 # Boreal Bound
 
-A Canadian canoe trip planner built around one field notebook. A brief introduction leads into a full-page workspace with illustrated Trip, Gear, Meals, Costs and Summary sections. The summer-camp setting is decorative, rather than a second navigation system.
+A Canadian canoe trip planner built around one illustrated field journal. Development is AI-assisted, with product direction and review by the repository owner.
 
 ## Run
 
-Requires Node.js 20 or newer. No application dependencies or installation required.
+Requires Node.js 20 or newer. The app has no external runtime dependencies.
 
 ```sh
 npm start
@@ -12,34 +12,37 @@ npm run check
 npm test
 ```
 
-The development server runs on port 3000. The production site is static and is published from the `main` branch root on GitHub Pages. `.nojekyll` preserves the static files.
+The development server uses port 3000. GitHub Pages publishes the static app from the `main` branch root.
 
-## Current functionality
+## Journal workflow
 
-- Five-stage questionnaire with resumable progress
-- Three sourced Ontario destination profiles, with reasons and source links
-- Shared trip details, starter gear checklist, meal notes, person-days and group budget target
-- Browser-local persistence, automatic section resume, JSON export and printable summary
-- Responsive illustrated notebook navigation, focus management and reduced-motion support
-- Compatibility with plans saved by the earlier camp-map prototype
+1. Enter group, experience, timing, travel, budget and trip preferences.
+2. Review a specific packing plan, grouped into six sections. Suggested quantities depend on people, canoe count and tent capacity. Adjust quantities, record packed amounts, and assign owned, borrowed or rental equipment.
+3. Review an editable daily menu with ingredient quantities and preparation instructions. Change meals, servings, dietary exclusions and no-cook preference. The grocery list combines quantities and tracks the amount packed.
+4. Enter costs and transportation notes, then review the journal.
+5. Send the journal to create an explained destination shortlist. Choose a destination, edit the plan, and export or print the journal.
 
-The research collection contains destination profiles, not fully verified route itineraries. Prices, driving times, campsite availability and current conditions are not generated. Unsupported requests show a clear empty state. See `docs/research.md` for sources and matching limitations.
+Suggestions use a local rules-based matcher, not a remote AI service. The current research collection contains three Ontario destination profiles, not fully verified itineraries. Region, water preference and trip style affect the shortlist. Gear and meal plans accompany the journal but do not determine route suitability. Prices, driving times, group limits, current conditions and campsite availability are not generated. See `docs/research.md`.
 
-Plans remain in the current browser. Clearing browser storage removes them; export a backup before doing so. Do not upload exported personal trip plans to the public repository. Accounts, collaboration, detailed itineraries and live conditions are not implemented.
+Meal quantities are original starter cooking estimates, not nutritional prescriptions. Packaged ingredient labels, dietary needs, quantities, storage and cooking directions need review by the group. Equipment quantities are planning suggestions, not confirmation of legal compliance or readiness.
+
+Plans remain in the current browser. Export a backup before clearing browser storage. Earlier category checkmarks and meal notes are preserved; users confirm individual equipment quantities in the new packing plan. The export includes entered data, itemized equipment, the current menu and aggregated groceries. No file upload or document import is required.
 
 ## Verification
 
-`npm test` checks destination matching. Python browser checks require Playwright, Chromium and a running local server:
+`npm test` covers matching, equipment scaling, dietary exclusions, no-cook choices and grocery arithmetic. The browser checks require Python Playwright, Chromium and a running development server:
 
 ```sh
 python tests/onboarding.py
-python tests/smoke.py
 python tests/planner.py
+python tests/smoke.py
 python tests/notebook.py
 ```
 
-These cover the end-to-end planning flow, autosave, export, validation, existing saved-plan migration, navigation, mobile layouts, print and reduced motion.
+They cover validation, journal submission, meal changes, dietary preferences, quantities, grocery checkmarks, stale-result detection, exports, legacy saved plans, and phone-to-desktop layouts.
 
-## Artwork
+## Artwork and history
 
-The illustrated desk background was generated for the approved camp-inspired direction. Navigation uses inline SVG drawings and live HTML labels. No form text or navigation controls are baked into the artwork.
+The desk background is generated artwork. Navigation drawings and controls are live SVG and HTML. User-facing text is not baked into images.
+
+Commits use the repository owner’s GitHub-provided private commit address and record AI assistance in implementation messages. The original history before attribution correction is retained on `backup/before-author-correction`; the correction preserved code and timestamps.

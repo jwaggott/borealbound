@@ -16,7 +16,7 @@ The development server uses port 3000. GitHub Pages publishes the static app fro
 
 ## Journal workflow
 
-1. Enter group size, days on the water and a departure date or explicit TBD. Answer three concrete experience questions about past trips and practice; the trip name and starting town are optional.
+1. Enter group size, days on trip and a departure date or explicit TBD. Answer longest canoe trip, longest portage and whitewater class; the trip name and starting town are optional.
 2. Review a specific packing plan, grouped into six sections. Suggested quantities depend on people, canoe count and tent capacity. Adjust quantities, record packed amounts, and assign owned, borrowed or rental equipment.
 3. Review an editable daily menu with ingredient quantities and preparation instructions. Change meals, servings, dietary exclusions and no-cook preference. The grocery list combines quantities and tracks the amount packed.
 4. Enter costs and transportation notes, then review the journal.
@@ -49,4 +49,4 @@ The desk background is generated artwork. Navigation drawings and controls are l
 
 Commits use the repository owner’s GitHub-provided private commit address and record AI assistance in implementation messages. The original history before attribution correction is retained on `backup/before-author-correction`; the correction preserved code and timestamps.
 
-The initial questionnaire has two sections. Legacy broad experience labels remain preserved until the user chooses a concrete answer; incomplete older journals can still be read and exported but must complete the required fields before generating a new shortlist. Navigation animations respect reduced-motion preferences.
+The initial questionnaire is one Trip details section. Legacy broad experience labels remain preserved until the user chooses a concrete answer; incomplete older journals can still be read and exported but must complete the required fields before generating a new shortlist. Navigation animations respect reduced-motion preferences.

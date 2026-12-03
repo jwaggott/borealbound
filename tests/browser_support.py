@@ -15,12 +15,12 @@ def section(page,name):
     if page.locator('#workspace').is_hidden():click(page,'My notebook')
     click(page,name)
 def fill_experience(page):
-    page.get_by_label('Overnight canoe trips completed',exact=True).select_option('one-two')
-    page.get_by_label('What have you carried on a portage?',exact=True).select_option('pack')
-    page.get_by_label('Moving-water practice',exact=True).select_option('none')
+    page.get_by_label('Longest canoe trip completed',exact=True).select_option('days-2-3')
+    page.get_by_label('Longest portage completed',exact=True).select_option('carry-250-499')
+    page.get_by_label('Whitewater paddled',exact=True).select_option('ww-none')
 def complete_trip(page,people=4,days=3):
     if page.locator('#workspace').is_hidden():click(page,'Start planning →')
     page.get_by_label('Group size',exact=True).fill(str(people))
-    page.get_by_label('Days on the water',exact=True).fill(str(days))
+    page.get_by_label('Days on trip',exact=True).fill(str(days))
     page.get_by_label('TBD — I haven’t picked a date',exact=True).check()
-    click(page,'Continue');fill_experience(page);click(page,'Add to journal')
+    fill_experience(page);click(page,'Add to journal')

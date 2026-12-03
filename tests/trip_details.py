@@ -2,11 +2,11 @@ import json
 from browser_support import notebook,click,section,fill_experience
 with notebook(reduced_motion='no-preference') as page:
     click(page,'Start planning →')
-    page.get_by_label('Group size',exact=True).fill('4');page.get_by_label('Days on the water',exact=True).fill('3')
+    page.get_by_label('Group size',exact=True).fill('4');page.get_by_label('Days on trip',exact=True).fill('3')
     page.get_by_label('Starting town or city (optional)',exact=True).fill('Toronto')
     page.get_by_label('Choose a date',exact=True).check()
     page.get_by_label('Departure date',exact=True).fill('2027-07-15')
-    click(page,'Continue')
+    section(page,'Journal');section(page,'Trip')
     animations=page.locator('#content').evaluate('(el)=>el.getAnimations().map(a=>a.effect.getTiming().duration)')
     assert 220 in animations
     fill_experience(page);click(page,'Add to journal');section(page,'Journal')
@@ -29,7 +29,7 @@ with notebook(reduced_motion='no-preference') as page:
     assert page.locator('.route-option').count()==0
     page.get_by_text('Driving distance and cost',exact=True).click();click(page,'Reset estimate filters')
     assert page.locator('.route-option').count()==3
-    section(page,'Trip');page.get_by_role('button',name='1. Trip details',exact=True).click()
+    section(page,'Trip')
     page.get_by_label('TBD — I haven’t picked a date',exact=True).check()
     assert page.get_by_label('Departure date',exact=True).is_disabled()
     assert page.get_by_label('Departure date',exact=True).input_value()==''
@@ -42,7 +42,7 @@ with notebook(reduced_motion='no-preference') as page:
     with page.expect_download() as dl:click(page,'Export journal')
     saved=json.load(open(dl.value.path()));assert saved['trip']['dateTbd'] is True;assert saved['trip']['date']==''
     assert 'season' not in saved['trip'] and 'flexibility' not in saved['trip']
-    section(page,'Trip');page.get_by_role('button',name='1. Trip details',exact=True).click()
+    section(page,'Trip')
     page.get_by_label('Group size',exact=True).fill('')
     section(page,'Journal');assert not page.get_by_role('button',name='Send journal',exact=True).is_enabled()
     section(page,'Trip');page.get_by_label('Group size',exact=True).fill('4')

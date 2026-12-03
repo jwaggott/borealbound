@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {missingTripFields,validDeparture,departureLabel,experienceLabel} from '../data/trip.js';
 import {estimateContext,routeEstimate,filterEstimatedRoutes,preferenceAnswers} from '../data/route-filters.js';
-const trip={size:4,days:3,dateTbd:true,experience:'one-two',portageExperience:'pack',movingWater:'none',start:'Toronto'};
+const trip={size:4,days:3,dateTbd:true,experience:'days-2-3',portageExperience:'carry-250-499',movingWater:'ww-none',start:'Toronto'};
 test('blank or vague legacy answers cannot submit a journal',()=>{
  assert(missingTripFields({}).length>=6);
- assert(missingTripFields({...trip,experience:'Experienced group'}).includes('overnight canoe trips completed'));
+ assert(missingTripFields({...trip,experience:'Experienced group'}).includes('longest canoe trip completed'));
  assert.deepEqual(missingTripFields(trip),[]);
  assert(missingTripFields({...trip,size:0}).includes('group size'));
  assert(missingTripFields({...trip,days:''}).includes('days on the water'));
@@ -16,7 +16,7 @@ test('explicit TBD and valid dates work without a season or flexibility answer',
  assert(!validDeparture('2027-02-30'));
  assert(missingTripFields({...trip,dateTbd:false,date:''}).includes('departure date or TBD'));
  assert.deepEqual(missingTripFields({...trip,dateTbd:false,date:'2027-07-15'}),[]);
- assert.equal(experienceLabel('experience','one-two'),'1–2 overnight canoe trips');
+ assert.equal(experienceLabel('experience','days-2-3'),'2–3 days');
 });
 test('post-result estimate filters distinguish unknown values from zero',()=>{
  const matches=[{route:{id:'a'}},{route:{id:'b'}},{route:{id:'c'}}];

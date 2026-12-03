@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check app.js && node --check planner.js && node --check server.js && node --check data/routes.js && node --check data/equipment.js && node --check data/meals.js && node --check ui/gear.js && node --check ui/meals.js && node --check ui/journal.js",
+    "check": "node --check app.js && node --check planner.js && node --check server.js && node --check data/routes.js && node --check data/equipment.js && node --check data/meals.js && node --check ui/gear.js && node --check ui/meals.js && node --check ui/journal.js && node --check data/published-routes.js",
     "test": "node --test tests/*.test.js"
   }
 }

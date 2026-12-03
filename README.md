@@ -22,7 +22,7 @@ The development server uses port 3000. GitHub Pages publishes the static app fro
 4. Enter costs and transportation notes, then review the journal.
 5. Send the journal to create an explained destination shortlist. Choose a destination, edit the plan, and export or print the journal.
 
-Suggestions use a local rules-based matcher, not a remote AI service. The current research collection contains three Ontario destination profiles, not fully verified itineraries. Region, water preference and trip style affect the shortlist. Gear and meal plans accompany the journal but do not determine route suitability. Prices, driving times, group limits, current conditions and campsite availability are not generated. See `docs/research.md`.
+Suggestions use a local rules-based matcher, not a remote AI service. The research collection contains five published route outlines plus three broader destination profiles in Ontario and Nova Scotia. Region, water preference, published durations and explicit carry limits affect the shortlist; trip style affects ordering. Unknown carry lengths cannot satisfy a numeric maximum. Published outlines still need current maps, campsite planning and conditions checks. Gear and meal plans accompany the journal but do not determine route suitability. Prices, driving times, group limits, current conditions and campsite availability are not generated. See `docs/research.md`.
 
 Meal quantities are original starter cooking estimates, not nutritional prescriptions. Packaged ingredient labels, dietary needs, quantities, storage and cooking directions need review by the group. Equipment quantities are planning suggestions, not confirmation of legal compliance or readiness.
 
@@ -37,9 +37,10 @@ python tests/onboarding.py
 python tests/planner.py
 python tests/smoke.py
 python tests/notebook.py
+python tests/published_routes.py
 ```
 
-They cover validation, journal submission, meal changes, dietary preferences, quantities, grocery checkmarks, stale-result detection, exports, legacy saved plans, and phone-to-desktop layouts.
+They cover validation, journal submission, meals, dietary preferences, quantities, grocery checkmarks, stale-result detection, exports, legacy journals, phone-to-desktop layouts, published route facts, carry limits and expandable shortlists.
 
 ## Artwork and history
 

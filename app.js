@@ -3,8 +3,8 @@ import {routes} from './data/routes.js';
 const KEY='boreal-bound-trip-v1';
 let state={trip:{},gear:[],food:{},office:{},ui:{}};
 try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&typeof saved==='object'){for(const key of ['trip','food','office','ui'])if(saved[key]&&typeof saved[key]==='object'&&!Array.isArray(saved[key]))state[key]=saved[key];if(Array.isArray(saved.gear))state.gear=saved.gear.filter(i=>Number.isInteger(i)&&i>=0&&i<12);}}catch{}
-const dialog=document.querySelector('dialog'),content=document.querySelector('#content'),status=document.querySelector('#status');
-let opener;
+const workspace=document.querySelector('#workspace'),content=document.querySelector('#content'),status=document.querySelector('#status');
+const welcome=document.querySelector('.welcome');
 const selectedRoute=()=>routes.find(route=>route.id===state.trip.routeId);
 const tripContext=()=>`<p class="trip-context">${escape(state.trip.destination||'Your destination is still open')} · ${escape(state.trip.size||'—')} people · ${escape(state.trip.days||'—')} days</p>`;
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -21,11 +21,11 @@ function updateWelcome(){
   const title=document.querySelector('#welcome-title');
   const description=document.querySelector('#welcome-description');
   const button=document.querySelector('#begin-planning');
-  title.textContent=started?(state.trip.name||'Your trip is taking shape.'):'Plan your next canoe trip.';
-  description.textContent=started?(state.trip.destination?`You’re planning for ${state.trip.destination}. Keep your gear, meals and travel details together, and come back whenever you need.`:'Your answers are saved. Pick up where you left off, then explore destinations and prepare for your trip.'):'Find a place to paddle, then get your gear, meals and budget together. Boreal Bound keeps your whole trip in one place.';
+  title.textContent=started?(state.trip.name||'Your trip is taking shape.'):'A canoe trip starts with a plan.';
+  description.textContent=started?(state.trip.destination?`You’re planning for ${state.trip.destination}. Keep your gear, meals and travel details together, and come back whenever you need.`:'Your answers are saved. Pick up where you left off, then explore destinations and prepare for your trip.'):'Find a place to paddle, then bring your gear, meals and budget together in one trip notebook.';
   const next=nextArea();
   button.textContent=started?(next==='trip'?'Continue planning →':'Continue to '+({gear:'gear',food:'meals',office:'costs',dock:'your summary'}[next])+' →'):'Start planning →';
-  document.querySelector('#camp-plan-status').textContent=started?(state.trip.destination||'Your trip details are saved.'):'Start in the trip room.';
+
 }
 function nextArea(){
   if(!state.ui.destinationChosen)return 'trip';
@@ -36,7 +36,7 @@ function nextArea(){
   return 'dock';
 }
 function focusPanel(){
-  dialog.scrollTop=0;
+  if(!workspace.hidden)window.scrollTo({top:0,behavior:'instant'});
   const heading=content.querySelector('h1');
   if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
   content.classList.remove('panel-enter');
@@ -44,11 +44,11 @@ function focusPanel(){
   content.classList.add('panel-enter');
 }
 function areaActions(next,label){return `<div class="area-next"><p>You can come back and change anything.</p><button class="primary" data-next="${next}">${label} →</button></div>`;}
-function open(area){state.ui.currentArea=area;save();if(!dialog.open)opener=document.activeElement;status.textContent='';const names={trip:'Trip room',gear:'Equipment shed',food:'Camp kitchen',office:'Camp office',dock:'Canoe dock'};document.querySelector('#area-label').textContent=names[area]||names.trip;
+function open(area){state.ui.currentArea=area;save();state.ui.notebookOpen=true;welcome.hidden=true;workspace.hidden=false;status.textContent='';const names={trip:'Your trip',gear:'Gear and packing',food:'Meals and groceries',office:'Costs and travel',dock:'Trip summary'};document.querySelector('#area-label').textContent=names[area]||names.trip;
 if(area==='trip'){state.ui.started=true;save();renderPlanner({content,state,save,onDraw:focusPanel,onChoose:()=>{state.ui.destinationChosen=true;save();open('gear');}});}
-if(area==='gear'){const items=['Canoes and paddles','Personal flotation devices','Tents and shelter','Sleeping bags and mats','Stove and fuel','Cooking equipment','Water treatment','Maps and navigation','First aid kit','Repair kit','Weather layers','Communication plan'];content.innerHTML=`${tripContext()}<h1>Get your gear together.</h1><p class="intro">Your next stop is the equipment shed. Mark equipment you have arranged. This starter list needs adapting to your route, season and group.</p><div class="checklist">${items.map((v,i)=>`<label><input type="checkbox" data-item="${i}" ${state.gear.includes(i)?'checked':''}>${v}</label>`).join('')}</div>${areaActions('food','Continue to meals')}`;content.querySelectorAll('input').forEach(input=>input.onchange=()=>{const i=Number(input.dataset.item);state.gear=input.checked?[...new Set([...state.gear,i])]:state.gear.filter(x=>x!==i);save();});}
+if(area==='gear'){const items=['Canoes and paddles','Personal flotation devices','Tents and shelter','Sleeping bags and mats','Stove and fuel','Cooking equipment','Water treatment','Maps and navigation','First aid kit','Repair kit','Weather layers','Communication plan'];content.innerHTML=`${tripContext()}<h1>Get your gear together.</h1><p class="intro">Mark equipment you have arranged. This starter list needs adapting to your route, season and group.</p><div class="checklist">${items.map((v,i)=>`<label><input type="checkbox" data-item="${i}" ${state.gear.includes(i)?'checked':''}>${v}</label>`).join('')}</div>${areaActions('food','Continue to meals')}`;content.querySelectorAll('input').forEach(input=>input.onchange=()=>{const i=Number(input.dataset.item);state.gear=input.checked?[...new Set([...state.gear,i])]:state.gear.filter(x=>x!==i);save();});}
 if(area==='food'){content.innerHTML=`${tripContext()}<h1>What’s on the menu?</h1><p class="empty">${Number(state.trip.size||0)*Number(state.trip.days||0)} person-days to plan for. Adjust meals for arrival, departure and individual needs.</p><p class="intro">Keep your meal plan and shopping notes together.</p><form>${['Dietary needs','Breakfasts','Lunches','Dinners','Snacks','Grocery list'].map(label=>{const key=label.toLowerCase().replaceAll(' ','_');return `<label class="wide">${label}<textarea name="${key}">${escape(state.food[key])}</textarea></label>`;}).join('')}<button class="secondary">Save food plan</button></form>${areaActions('office','Continue to costs')}`;bindForm('food');}
-if(area==='office'){content.innerHTML=`${tripContext()}<h1>Sort out the details.</h1><p class="budget-context">${state.trip.budget?'Group budget target: '+(Number(state.trip.budget)*Number(state.trip.size||1)).toLocaleString('en-CA',{style:'currency',currency:'CAD'}):'Set a per-person target in the trip room to compare your group budget.'}</p><p class="intro">Enter your own estimated group costs in Canadian dollars.</p><form>${['Transport','Permits','Rentals','Food','Other'].map(v=>field(v.toLowerCase(),v,'number','office')).join('')}<label class="wide">Transportation and booking notes<textarea name="notes">${escape(state.office.notes)}</textarea></label><button class="secondary">Save costs and logistics</button></form>${areaActions('dock','Review your trip')}`;bindForm('office');}
+if(area==='office'){content.innerHTML=`${tripContext()}<h1>Sort out the details.</h1><p class="budget-context">${state.trip.budget?'Group budget target: '+(Number(state.trip.budget)*Number(state.trip.size||1)).toLocaleString('en-CA',{style:'currency',currency:'CAD'}):'Set a per-person target in the Trip section to compare your group budget.'}</p><p class="intro">Enter your own estimated group costs in Canadian dollars.</p><form>${['Transport','Permits','Rentals','Food','Other'].map(v=>field(v.toLowerCase(),v,'number','office')).join('')}<label class="wide">Transportation and booking notes<textarea name="notes">${escape(state.office.notes)}</textarea></label><button class="secondary">Save costs and logistics</button></form>${areaActions('dock','Review your trip')}`;bindForm('office');}
 if(area==='dock'){const total=['transport','permits','rentals','food','other'].reduce((sum,k)=>sum+(Number(state.office[k])||0),0);content.innerHTML=`<h1>${escape(state.trip.name||'Your trip at a glance')}</h1><p class="intro">Bring everything together before you head out.</p><div class="summary"><p><small>Destination</small>${escape(state.trip.destination||'Still to decide')}</p><p><small>Departure</small>${escape(state.trip.date||'Still to decide')}</p><p><small>Group</small>${escape(state.trip.size||'—')} people</p><p><small>Duration</small>${escape(state.trip.days||'—')} days</p><p><small>Estimated group cost</small>${total.toLocaleString('en-CA',{style:'currency',currency:'CAD'})}</p><p><small>Gear arranged</small>${state.gear.length} of 12 starter items</p></div>${selectedRoute()?`<div class="research-note"><strong>Destination research</strong><p>${escape(selectedRoute().description)}</p>${selectedRoute().sources.map(s=>`<p><a href="${s.url}" target="_blank" rel="noopener noreferrer">${escape(s.title)} ↗</a></p>`).join('')}<p>Confirm your exact itinerary, permits and current conditions.</p></div>`:''}<h2>Trip notes</h2><p>${escape(state.trip.notes||'No notes yet.')}</p><h2>Food plan</h2>${Object.entries(state.food).map(([k,v])=>v?`<p><strong>${escape(k.replaceAll('_',' '))}</strong><br>${escape(v)}</p>`:'').join('')||'<p>No meals planned yet.</p>'}<h2>Logistics</h2><p>${escape(state.office.notes||'No logistics recorded yet.')}</p><p class="empty">Review official route information, permits and current conditions before travelling. This summary is a planning aid.</p><div class="actions"><button class="primary" id="export">Export trip</button><button class="secondary" id="print">Print summary</button></div>`;document.querySelector('#export').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='boreal-bound-trip.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};document.querySelector('#print').onclick=()=>window.print();}
 if(['gear','food','office'].includes(area)){
   state.ui[area+'Visited']=true;save();
@@ -57,13 +57,18 @@ content.querySelectorAll('[data-next]').forEach(button=>button.onclick=()=>open(
 document.querySelectorAll('.workspace-nav [data-area]').forEach(button=>{
   if(button.dataset.area===area)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
 });
-if(!dialog.open)dialog.showModal();
+state.ui.notebookOpen=true;save();
 focusPanel();}
 
 document.querySelectorAll('[data-area]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.area)));
-document.querySelector('#my-trip').onclick=()=>open(state.ui.started||state.trip.destination||state.trip.name?'dock':'trip');
-document.querySelector('#close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>opener?.focus());
-dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-
+function closeNotebook(){
+  workspace.hidden=true;welcome.hidden=false;state.ui.notebookOpen=false;save();
+  window.scrollTo({top:0,behavior:'instant'});
+  document.querySelector('#begin-planning').focus({preventScroll:true});
+}
+document.querySelector('#my-trip').onclick=()=>open(nextArea());
+document.querySelector('#close').onclick=closeNotebook;
+document.querySelector('.brand').onclick=e=>{e.preventDefault();closeNotebook();};
 document.querySelector('#begin-planning').onclick=()=>open(nextArea());
 updateWelcome();
+if((state.ui.started||state.trip.destination)&&state.ui.notebookOpen!==false)open(nextArea());

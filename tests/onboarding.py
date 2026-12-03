@@ -7,22 +7,22 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto('http://localhost:3000')
     def click(name):
-        areas={'Trip room':'trip','Equipment shed':'gear','Camp kitchen':'food','Camp office':'office','Canoe dock':'dock'}
+        areas={'Trip':'trip','Gear':'gear','Meals':'food','Costs':'office','Summary':'dock'}
         if name in areas:
-            if not page.locator('dialog').is_visible():page.get_by_role('button',name='My trip',exact=True).click()
+            if not page.locator('#workspace').is_visible():page.get_by_role('button',name='My notebook',exact=True).click()
             page.locator('.workspace-nav [data-area="'+areas[name]+'"]').click()
         else:page.get_by_role('button',name=name,exact=True).click()
-    assert page.get_by_role('heading',name='Plan your next canoe trip.').is_visible()
+    assert page.get_by_role('heading',name='A canoe trip starts with a plan.').is_visible()
     assert page.get_by_text('Find a place to paddle',exact=False).is_visible()
     assert page.get_by_role('button',name='About',exact=True).count()==0
-    assert page.locator('footer, .places').count()==0
+    assert page.locator('footer, .places, .camp, dialog').count()==0
     assert page.get_by_text('Your plans save on this device.',exact=True).count()==0
     page.screenshot(path='/tmp/boreal-welcome-desktop.png',full_page=True)
     click('Start planning →')
     page.get_by_label('Trip name',exact=True).fill('Weekend paddle')
     click('Continue')
     assert page.locator('#content h1').evaluate('(el)=>el===document.activeElement')
-    click('Back to camp')
+    click('Close notebook')
     page.reload()
     click('Continue planning →')
     assert page.get_by_role('heading',name='Experience',exact=True).is_visible()
@@ -39,18 +39,15 @@ with sync_playwright() as p:
     assert page.locator('#content').get_by_role('heading',name='Weekend paddle').is_visible()
     assert page.get_by_text('Oatmeal',exact=False).is_visible()
     assert page.locator('.summary p').filter(has_text='$125.00').is_visible()
-    click('Back to camp');page.reload();click('Continue to your summary →')
+    click('Close notebook');page.reload();click('Continue to your summary →')
     assert page.locator('#content').get_by_role('heading',name='Weekend paddle').is_visible()
-    click('Back to camp')
+    click('Close notebook')
     # A second fresh device is introduced to the product on mobile too.
     mobile=browser.new_page(viewport={'width':390,'height':844},reduced_motion='reduce')
     mobile.goto('http://localhost:3000')
     assert mobile.get_by_role('button',name='Start planning →',exact=True).is_visible()
     assert mobile.locator('body').evaluate('(el)=>el.scrollWidth<=window.innerWidth')
     mobile.screenshot(path='/tmp/boreal-welcome-mobile.png',full_page=True)
-    mobile.get_by_role('button',name='Enter the equipment shed',exact=True).click()
-    assert mobile.get_by_role('heading',name='Get your gear together.').is_visible()
-    mobile.get_by_role('button',name='Back to camp',exact=True).click()
     mobile.get_by_role('button',name='Start planning →',exact=True).click()
     mobile.get_by_label('Destination, if you already have one').fill('French River')
     mobile.get_by_role('button',name='Use this destination',exact=True).click()

@@ -1,44 +1,45 @@
 # Boreal Bound
 
-A Canadian canoe trip planner organized as an illustrated summer camp.
+A Canadian canoe trip planner built around one field notebook. A brief introduction leads into a full-page workspace with illustrated Trip, Gear, Meals, Costs and Summary sections. The summer-camp setting is decorative, rather than a second navigation system.
 
 ## Run
 
-Requires Node.js 20 or newer. No dependencies or installation required.
+Requires Node.js 20 or newer. No application dependencies or installation required.
 
 ```sh
 npm start
+npm run check
+npm test
 ```
 
-Open port 3000. Run `npm run check` for syntax validation.
+The development server runs on port 3000. The production site is static and is published from the `main` branch root on GitHub Pages. `.nojekyll` preserves the static files.
 
-## First milestone
+## Current functionality
 
-- Accessible camp navigation and responsive area menu
-- Trip details, starter gear checklist, meal notes and budget
-- Browser-local persistence, trip JSON export and printable summary
-- Native dialog focus handling and reduced-motion support
+- Five-stage questionnaire with resumable progress and support for a destination the user already knows
+- Three sourced Ontario destination profiles, with reasons and source links
+- Shared trip details, starter gear checklist, meal notes, person-days and group budget target
+- Browser-local persistence, automatic section resume, JSON export and printable summary
+- Responsive illustrated notebook navigation, focus management and reduced-motion support
+- Compatibility with plans saved by the earlier camp-map prototype
 
-The approved generated camp rendering is a temporary visual foundation. Its embedded labels should become separate artwork and live text in a future visual pass. On small screens, the explicit area menu provides navigation.
+The research collection contains destination profiles, not fully verified route itineraries. Prices, driving times, campsite availability and current conditions are not generated. Unsupported requests show a clear empty state. See `docs/research.md` for sources and matching limitations.
 
-Route recommendations, researched route records, accounts, collaboration and public deployment are not implemented. Costs are entered by the user in CAD. No route data or prices are invented.
+Plans remain in the current browser. Clearing browser storage removes them; export a backup before doing so. Do not upload exported personal trip plans to the public repository. Accounts, collaboration, detailed itineraries and live conditions are not implemented.
 
-Data remains on the current browser. Export a backup before clearing browser storage.
+## Verification
 
-## Questionnaire and destination research
+`npm test` checks destination matching. Python browser checks require Playwright, Chromium and a running local server:
 
-The trip room has five stages: group, experience, dates, travel and budget, and preferences. An initial Ontario shortlist links to official sources for Bon Echo, Kawartha Highlands and Algonquin. These profiles are research starting points, not complete route itineraries. Unsupported requests return a clear empty state. See `docs/research.md`.
+```sh
+python tests/onboarding.py
+python tests/smoke.py
+python tests/planner.py
+python tests/notebook.py
+```
 
-All areas share the selected destination, group size and trip length. Meal planning shows person-days; budgeting shows the group target derived from the per-person amount. Estimates remain user supplied.
+These cover the end-to-end planning flow, autosave, export, validation, existing saved-plan migration, navigation, mobile layouts, print and reduced motion.
 
-Run `npm test` for matching checks. Browser smoke and questionnaire checks are in `tests/smoke.py` and `tests/planner.py`; they require Python Playwright, Chromium and a running local server. The website itself has no dependencies.
+## Artwork
 
-## GitHub Pages
-
-The site is static and uses relative asset URLs, including its JavaScript modules. Publish the `main` branch root using GitHub Pages. `.nojekyll` keeps the static output unchanged. Do not upload exported personal trip plans to the public repository. The Node server is for local development only.
-
-## Guided first visit
-
-A short introduction explains the planner and offers Start planning or Explore camp. The questionnaire remembers its current stage, and destination selection leads into gear, meals, costs and a summary. Preparation forms save while typing. A returning visitor can resume the last area. Workspace navigation remains available at every stage.
-
-The public page has no About section, repeated footer navigation, storage notice or welcome panel in the illustration. `tests/onboarding.py` verifies first visits, resuming, the full preparation handoff, custom destinations and mobile navigation.
+The illustrated desk background was generated for the approved camp-inspired direction. Navigation uses inline SVG drawings and live HTML labels. No form text or navigation controls are baked into the artwork.

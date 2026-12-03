@@ -16,7 +16,7 @@ The development server runs on port 3000. The production site is static and is p
 
 ## Current functionality
 
-- Five-stage questionnaire with resumable progress and support for a destination the user already knows
+- Five-stage questionnaire with resumable progress
 - Three sourced Ontario destination profiles, with reasons and source links
 - Shared trip details, starter gear checklist, meal notes, person-days and group budget target
 - Browser-local persistence, automatic section resume, JSON export and printable summary

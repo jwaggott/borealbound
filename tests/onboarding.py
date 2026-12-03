@@ -12,8 +12,8 @@ with sync_playwright() as p:
             if not page.locator('#workspace').is_visible():page.get_by_role('button',name='My notebook',exact=True).click()
             page.locator('.workspace-nav [data-area="'+areas[name]+'"]').click()
         else:page.get_by_role('button',name=name,exact=True).click()
-    assert page.get_by_role('heading',name='A canoe trip starts with a plan.').is_visible()
-    assert page.get_by_text('Find a place to paddle',exact=False).is_visible()
+    assert page.get_by_role('heading',name='Plan a canoe trip.').is_visible()
+    assert page.get_by_text('Answer a few questions about your group',exact=False).is_visible()
     assert page.get_by_role('button',name='About',exact=True).count()==0
     assert page.locator('footer, .places, .camp, dialog').count()==0
     assert page.get_by_text('Your plans save on this device.',exact=True).count()==0
@@ -49,9 +49,13 @@ with sync_playwright() as p:
     assert mobile.locator('body').evaluate('(el)=>el.scrollWidth<=window.innerWidth')
     mobile.screenshot(path='/tmp/boreal-welcome-mobile.png',full_page=True)
     mobile.get_by_role('button',name='Start planning →',exact=True).click()
-    mobile.get_by_label('Destination, if you already have one').fill('French River')
-    mobile.get_by_role('button',name='Use this destination',exact=True).click()
+    assert mobile.locator('[name="destination"], #use-destination, #own-route').count()==0
+    assert mobile.locator('.how-it-works').count()==0
+    for _ in range(4):mobile.get_by_role('button',name='Continue',exact=True).click()
+    mobile.get_by_role('button',name='Find trip ideas',exact=True).click()
+    assert mobile.locator('#own-route').count()==0
+    mobile.locator('.route-option').first.get_by_role('button',name='Plan here').click()
     assert mobile.get_by_role('heading',name='Get your gear together.').is_visible()
     assert not errors,errors
-    print('PASS: introduction, resume after refresh, focus management, destination-to-preparation flow, autosave, mobile, custom destination and reduced motion')
+    print('PASS: introduction, resume after refresh, focus management, destination-to-preparation flow, autosave, mobile, no destination shortcut and reduced motion')
     browser.close()

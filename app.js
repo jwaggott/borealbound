@@ -21,8 +21,9 @@ function updateWelcome(){
   const title=document.querySelector('#welcome-title');
   const description=document.querySelector('#welcome-description');
   const button=document.querySelector('#begin-planning');
-  title.textContent=started?(state.trip.name||'Your trip is taking shape.'):'A canoe trip starts with a plan.';
-  description.textContent=started?(state.trip.destination?`You’re planning for ${state.trip.destination}. Keep your gear, meals and travel details together, and come back whenever you need.`:'Your answers are saved. Pick up where you left off, then explore destinations and prepare for your trip.'):'Find a place to paddle, then bring your gear, meals and budget together in one trip notebook.';
+  title.textContent=started?(state.trip.name||'Your trip is taking shape.'):'Plan a canoe trip.';
+  description.textContent=started?(state.trip.destination?`You’re planning for ${state.trip.destination}. Keep your gear, meals and travel details together, and come back whenever you need.`:'Your answers are saved. Pick up where you left off, then explore destinations and prepare for your trip.'):'Answer a few questions about your group, dates and paddling experience. We’ll suggest Ontario destinations to explore.';
+  document.querySelector('#welcome-next').hidden=Boolean(started);
   const next=nextArea();
   button.textContent=started?(next==='trip'?'Continue planning →':'Continue to '+({gear:'gear',food:'meals',office:'costs',dock:'your summary'}[next])+' →'):'Start planning →';
 

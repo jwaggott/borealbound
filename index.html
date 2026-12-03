@@ -1,7 +1,49 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boreal Bound — Canoe trip planning</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
-<body><header><a href="#" class="brand">♧ <span>Boreal Bound</span></a><nav><button id="my-trip">My trip</button><button id="about">About</button></nav></header>
-<main><section class="camp" aria-label="Camp navigation"><img src="assets/camp-concept.png" alt="An illustrated canoe camp beside a lake, with cedar buildings, equipment racks and a dock."><button class="hotspot trip" data-area="trip" aria-label="Enter the trip room"></button><button class="hotspot gear" data-area="gear" aria-label="Enter the equipment shed"></button><button class="hotspot food" data-area="food" aria-label="Enter the camp kitchen"></button><button class="hotspot office" data-area="office" aria-label="Enter the camp office"></button><button class="hotspot dock" data-area="dock" aria-label="Visit the canoe dock"></button><button class="start" data-area="trip">Plan a trip <span>→</span></button></section>
-<nav class="places" aria-label="Visit an area"><button data-area="trip">Trip room</button><button data-area="gear">Equipment shed</button><button data-area="food">Camp kitchen</button><button data-area="office">Camp office</button><button data-area="dock">Canoe dock</button></nav><footer><span>Your plans save on this device.</span><span>Welcome to camp.</span></footer></main>
-<dialog id="workspace"><div class="dialog-top"><span id="area-label"></span><button id="close" aria-label="Back to camp">Back to camp ×</button></div><div id="content"></div><p class="save-status" role="status" id="status"></p></dialog>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Plan a canoe trip with Boreal Bound. Find a destination and bring your gear, meals, budget and travel plans together in one camp workspace.">
+  <title>Boreal Bound — Canoe trip planning</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a href="#" class="brand"><svg aria-hidden="true" width="38" height="25" viewBox="0 0 60 36"><path d="M3 19Q30 34 57 19L51 30H10Z" fill="currentColor"/><path d="M20 3L39 23M17 2L23 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Boreal Bound</span></a>
+  <nav><button id="my-trip">My trip</button></nav>
+</header>
+<main>
+  <section class="welcome" aria-labelledby="welcome-title">
+    <div class="welcome-copy">
+      <p class="eyebrow">Canadian canoe trip planning</p>
+      <h1 id="welcome-title">Plan your next canoe trip.</h1>
+      <p id="welcome-description">Find a place to paddle, then get your gear, meals and budget together. Boreal Bound keeps your whole trip in one place.</p>
+      <div class="actions"><button class="primary" id="begin-planning">Start planning <span aria-hidden="true">→</span></button><a class="explore-link" href="#camp">Explore camp <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <ol class="how-it-works" aria-label="How it works">
+      <li><span>01</span><div><strong>Tell us about your trip</strong><p>Your group, dates, experience and preferences.</p></div></li>
+      <li><span>02</span><div><strong>Find a destination</strong><p>Explore our first Ontario shortlist or bring your own idea.</p></div></li>
+      <li><span>03</span><div><strong>Get ready to go</strong><p>Visit the shed, kitchen and office to put your plan together.</p></div></li>
+    </ol>
+  </section>
+  <section class="camp-introduction" id="camp"><div><h2>Your planning camp</h2><p>Choose a building to visit. You can move between areas at any time.</p></div><span id="camp-plan-status">Start in the trip room.</span></section>
+  <section class="camp" aria-label="Camp navigation">
+    <img src="assets/camp.png" width="1672" height="941" fetchpriority="high" alt="An illustrated canoe camp beside a lake, with cedar buildings, equipment racks and a dock.">
+    <button class="hotspot trip" data-area="trip" aria-label="Enter the trip room" title="Trip room — find and plan your trip"></button>
+    <button class="hotspot gear" data-area="gear" aria-label="Enter the equipment shed" title="Equipment shed — arrange your gear"></button>
+    <button class="hotspot food" data-area="food" aria-label="Enter the camp kitchen" title="Camp kitchen — plan your food"></button>
+    <button class="hotspot office" data-area="office" aria-label="Enter the camp office" title="Camp office — costs and transportation"></button>
+    <button class="hotspot dock" data-area="dock" aria-label="Visit the canoe dock" title="Canoe dock — review your plan"></button>
+  </section>
+  <noscript><p class="empty">Please enable JavaScript to open the planning areas. Boreal Bound helps you choose a canoe destination and organize gear, meals and costs.</p></noscript>
+</main>
+<dialog id="workspace" aria-labelledby="area-label">
+  <div class="dialog-top"><span id="area-label"></span><button id="close" aria-label="Back to camp">Back to camp ×</button></div>
+  <nav class="workspace-nav" aria-label="Trip planning areas">
+    <button data-area="trip">Trip</button><button data-area="gear">Gear</button><button data-area="food">Meals</button><button data-area="office">Costs</button><button data-area="dock">Summary</button>
+  </nav>
+  <div id="content"></div><p class="save-status" role="status" id="status"></p>
+</dialog>
+</body>
+</html>

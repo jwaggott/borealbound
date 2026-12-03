@@ -5,12 +5,17 @@ with sync_playwright() as p:
  errors=[]
  page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto('http://localhost:3000')
- def visit(name): page.get_by_role('button',name=name,exact=True).click()
+ def visit(name):
+  areas={'Trip room':'trip','Equipment shed':'gear','Camp kitchen':'food','Camp office':'office','Canoe dock':'dock'}
+  if name in areas:
+   if not page.locator('dialog').is_visible():page.get_by_role('button',name='My trip',exact=True).click()
+   page.locator('.workspace-nav [data-area="'+areas[name]+'"]').click()
+  else:page.get_by_role('button',name=name,exact=True).click()
  def close(): page.get_by_role('button',name='Back to camp').click()
  visit('Trip room')
  page.get_by_label('Trip name',exact=True).fill('Summer canoe trip')
- visit('Save trip details'); close(); page.reload(); visit('My trip')
- assert page.get_by_role('heading',name='Summer canoe trip').is_visible()
+ page.get_by_label('Trip name',exact=True).press('Tab'); close(); page.reload(); visit('My trip')
+ assert page.locator('#content').get_by_role('heading',name='Summer canoe trip').is_visible()
  close(); visit('Equipment shed'); page.get_by_label('Tents and shelter',exact=True).check(); close()
  visit('Camp office'); page.get_by_label('Transport',exact=True).fill('200'); visit('Save costs and logistics'); close()
  visit('Canoe dock')

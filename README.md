@@ -36,3 +36,9 @@ Run `npm test` for matching checks. Browser smoke and questionnaire checks are i
 ## GitHub Pages
 
 The site is static and uses relative asset URLs, including its JavaScript modules. Publish the `main` branch root using GitHub Pages. `.nojekyll` keeps the static output unchanged. Do not upload exported personal trip plans to the public repository. The Node server is for local development only.
+
+## Guided first visit
+
+A short introduction explains the planner and offers Start planning or Explore camp. The questionnaire remembers its current stage, and destination selection leads into gear, meals, costs and a summary. Preparation forms save while typing. A returning visitor can resume the last area. Workspace navigation remains available at every stage.
+
+The public page has no About section, repeated footer navigation, storage notice or welcome panel in the illustration. `tests/onboarding.py` verifies first visits, resuming, the full preparation handoff, custom destinations and mobile navigation.

@@ -7,7 +7,12 @@ with sync_playwright() as p:
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto('http://localhost:3000')
-    def click(name):page.get_by_role('button',name=name,exact=True).click()
+    def click(name):
+        areas={'Trip room':'trip','Equipment shed':'gear','Camp kitchen':'food','Camp office':'office','Canoe dock':'dock'}
+        if name in areas:
+            if not page.locator('dialog').is_visible():page.get_by_role('button',name='My trip',exact=True).click()
+            page.locator('.workspace-nav [data-area="'+areas[name]+'"]').click()
+        else:page.get_by_role('button',name=name,exact=True).click()
     def close():click('Back to camp')
     click('Trip room')
     page.get_by_label('Trip name',exact=True).fill('July trip')
@@ -30,27 +35,27 @@ with sync_playwright() as p:
     assert page.locator('.route-option').count()==3
     assert page.locator('.route-option').first.get_by_role('heading',name='Joeperry and Pearson Lakes').is_visible()
     page.locator('.route-option').first.get_by_role('button',name='Plan here').click()
-    assert page.get_by_role('heading',name='July trip').is_visible()
-    assert page.get_by_text('<script>alert(1)</script>',exact=True).is_visible()
-    close();click('Camp kitchen')
+    assert page.get_by_role('heading',name='Get your gear together.').is_visible()
+    click('Continue to meals →')
     assert page.get_by_text('24 person-days',exact=False).is_visible()
     page.get_by_label('Breakfasts').fill('Oatmeal')
-    click('Save food plan');close();click('Camp office')
+    click('Continue to costs →')
     assert page.get_by_text('Group budget target: $1,800.00').is_visible()
     page.get_by_label('Transport',exact=True).fill('150')
-    click('Save costs and logistics');close();page.reload();click('My trip')
+    click('Review your trip →');close();page.reload();click('My trip')
+    assert page.get_by_text('<script>alert(1)</script>',exact=True).is_visible()
     assert page.get_by_text('Oatmeal',exact=False).is_visible()
     with page.expect_download() as dl:click('Export trip')
     data=json.load(open(dl.value.path()))
     assert data['trip']['routeId']=='bon-echo-joeperry'
     assert data['trip']['experience']=='Some trips behind us'
     assert data['office']['transport']=='150'
-    close();click('Trip room');click('Continue');click('Continue');click('Continue')
+    close();click('Trip room');click('Adjust my answers');click('Continue');click('Continue');click('Continue')
     page.get_by_label('Preferred region').select_option('Quebec')
     click('Continue');click('Find trip ideas')
     assert page.locator('.route-option').count()==0
     assert page.get_by_text('No researched matches yet',exact=False).is_visible()
-    close();page.set_viewport_size({'width':390,'height':844});click('Trip room')
+    close();page.set_viewport_size({'width':390,'height':844});click('Trip room');click('Adjust my answers')
     assert page.locator('body').evaluate('(el)=>el.scrollWidth<=window.innerWidth')
     page.screenshot(path='/tmp/boreal-questionnaire-mobile.png')
     assert not errors,errors

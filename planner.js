@@ -2,8 +2,8 @@ import {routes, matchRoutes} from './data/routes.js';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stages = ['Your group', 'Experience', 'Dates', 'Travel and budget', 'Trip preferences'];
 
-export function renderPlanner({content, state, save, onChoose}) {
-  let step = 0;
+export function renderPlanner({content, state, save, onChoose, onDraw = () => {}}) {
+  let step = Number.isInteger(state.ui.plannerStep) && state.ui.plannerStep >= 0 && state.ui.plannerStep < 5 ? state.ui.plannerStep : 0;
   const input = (key, label, type = 'text', extra = '') => `<label>${label}<input name="${key}" type="${type}" value="${esc(state.trip[key])}" ${extra}></label>`;
   const select = (key, label, options) => `<label>${label}<select name="${key}" aria-label="${esc(label)}">${options.map(option => `<option value="${esc(option)}" ${state.trip[key] === option ? 'selected' : ''}>${esc(option)}</option>`).join('')}</select></label>`;
   const fields = () => [
@@ -15,20 +15,26 @@ export function renderPlanner({content, state, save, onChoose}) {
   ][step];
   function store(form) {
     const changes = Object.fromEntries(new FormData(form));
-    if ('destination' in changes && changes.destination !== state.trip.destination) delete state.trip.routeId;
+    if ('destination' in changes && changes.destination !== state.trip.destination) {delete state.trip.routeId;state.ui.destinationChosen=false;}
     state.trip = {...state.trip, ...changes};
     save();
   }
   function draw() {
-    content.innerHTML = `<div class="planner-progress" aria-label="Questionnaire progress">${stages.map((s,i)=>`<span ${i===step?'aria-current="step"':''}>${i+1}. ${s}</span>`).join('')}</div><p class="eyebrow">Step ${step+1} of 5</p><h1>${stages[step]}</h1><p class="intro">A few details to help you start planning. You can change your answers later.</p><form id="questions">${fields()}<div class="actions wide">${step?'<button class="secondary" type="button" id="previous">Back</button>':''}<button class="primary" type="submit">${step===4?'Find trip ideas':'Continue'}</button><button class="secondary" type="button" id="save-details">Save trip details</button></div></form>`;
+    state.ui.plannerStep=step;state.ui.plannerView='questions';save();
+    const descriptions=['Who’s coming along? Start here, or enter a destination you already have in mind.','Tell us what your group has done before so you can keep preparation needs in mind.','How much time do you have? Leave the date open if you’re still deciding.','Where are you heading from, and what would you like to spend?','What kind of days would you like on the water?'];
+    content.innerHTML = `<nav class="planner-progress" aria-label="Questionnaire progress">${stages.map((s,i)=>`<button type="button" data-step="${i}" ${i===step?'aria-current="step"':''} ${i>step?'disabled':''}>${i+1}. ${s}</button>`).join('')}</nav><p class="eyebrow">Step ${step+1} of 5</p><h1>${stages[step]}</h1><p class="intro">${descriptions[step]}</p><form id="questions">${fields()}<div class="actions wide">${step?'<button class="secondary" type="button" id="previous">Back</button>':''}<button class="primary" type="submit">${step===4?'Find trip ideas':'Continue'}</button>${step===0?'<button class="secondary" type="button" id="use-destination">Use this destination</button>':''}</div></form>`;
     const form = content.querySelector('form');
     // Save entered values as the user moves between areas, even without pressing Continue.
+    form.addEventListener('input', () => { if(form.checkValidity()) store(form); });
     form.addEventListener('change', () => { if(form.checkValidity()) store(form); });
-    content.querySelector('#save-details').onclick = () => {if(form.reportValidity()) store(form);};
+    content.querySelector('#use-destination')?.addEventListener('click',()=>{if(!form.reportValidity())return;const destination=form.elements.namedItem('destination');if(!destination.value.trim()){destination.setCustomValidity('Enter a destination, or choose Continue to find one.');destination.reportValidity();destination.addEventListener('input',()=>destination.setCustomValidity(''),{once:true});return;}store(form);state.ui.plannerView='questions';save();onChoose();});
+    content.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{store(form);step=Number(button.dataset.step);draw();});
     content.querySelector('#previous')?.addEventListener('click',()=>{store(form);step--;draw();});
     form.onsubmit = e => {e.preventDefault();if(!form.reportValidity())return;store(form);if(step<4){step++;draw();}else drawMatches();};
+    onDraw();
   }
   function drawMatches(showAll = false) {
+    state.ui.plannerView='matches';save();
     const {matches,notes} = matchRoutes(state.trip);
     content.innerHTML = `<p class="eyebrow">Trip ideas</p><h1>A few places to start.</h1><p class="intro">Three researched Ontario destinations. Your itinerary comes next.</p><div class="research-note">${notes.map(n=>`<p>${esc(n)}</p>`).join('')}</div>${matches.length?matches.slice(0,showAll?matches.length:3).map(({route,reasons})=>`<article class="route-option"><p class="eyebrow">${esc(route.park)}</p><h2>${esc(route.name)}</h2><p>${esc(route.description)}</p><h3>Why it’s on your shortlist</h3><ul>${reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><details><summary>Research and things to check</summary><ul>${route.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><ul>${route.cautions.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><p>Source review: ${route.reviewed}. Current conditions and campsite availability are unverified.</p><div class="source-links">${route.sources.map(s=>`<a href="${s.url}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a>`).join('')}</div></details><button class="primary choose-route" data-route="${route.id}">Plan here</button></article>`).join(''):'<p class="empty">No researched matches yet for these preferences. Try different answers or enter your own destination.</p>'}<div class="actions"><button class="secondary" id="adjust">Adjust my answers</button><button class="secondary" id="own-route">Plan my own destination</button></div>`;
     content.querySelector('#adjust').onclick = ()=>{step=0;draw();};
@@ -37,9 +43,9 @@ export function renderPlanner({content, state, save, onChoose}) {
       const route=routes.find(r=>r.id===b.dataset.route);
       state.trip.destination=route.name;state.trip.routeId=route.id;save();onChoose();
     });
-    content.scrollIntoView({block:'start'});
+    onDraw();
   }
   if(!state.trip.size)state.trip.size='4';
   if(!state.trip.days)state.trip.days='3';
-  draw();
+  if(state.ui.plannerView==='matches')drawMatches();else draw();
 }

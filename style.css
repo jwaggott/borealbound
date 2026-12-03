@@ -163,3 +163,31 @@ a { color: #365c3c; }
   .notebook-paper::before { display: none; }
   #content { max-width: none; padding: 0; }
 }
+/* Specific journal entries, grouped into manageable sections. */
+.section-nav{display:flex;gap:7px;flex-wrap:wrap;margin:23px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.section-nav button{background:transparent;border:1px solid transparent;color:#5c6b50;padding:10px 14px;min-height:44px;border-radius:3px;font-size:14px}
+.section-nav button[aria-current]{background:#e8e6d4;border-color:#c6c5aa;color:#26472f}
+.planning-settings,.gear-section,.meal-day,.planning-sources,.meal-notes,.legacy-notes{border:1px solid #d7cfb6;border-radius:4px;margin:14px 0;padding:0 18px}
+.planning-settings>summary,.gear-section>summary,.meal-day>summary,.planning-sources>summary,.meal-notes>summary,.legacy-notes>summary{cursor:pointer;padding:18px 0;font-size:15px;line-height:1.4}
+.gear-section>summary small,.meal-day>summary small{float:right;color:#778067;font-size:12px;margin:2px 0 0 12px}
+.planning-settings p,.section-description,.food-guidance{font-size:13px;color:#74755f;line-height:1.65}
+.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:20px}.section-status{font-size:13px;color:#4d6846}
+.gear-item{border-top:1px solid #ddd5bf;padding:19px 0 21px}.gear-item h3{margin:0 0 8px;font-size:16px;font-weight:500}
+.gear-item p,.meal-card p{font-size:14px;margin:8px 0}.gear-item .quantity-basis{color:#777a64;font-size:12px}
+.gear-controls{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;margin-top:16px}.gear-controls label{font-size:12px}
+.item-assignment{font-size:13px;margin-top:15px}.item-assignment label{margin-top:12px}
+.meal-choice{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:14px}.meal-card{padding:20px 0;border-top:1px solid #ddd5bf}
+.meal-card details{font-size:13px;margin-top:13px}.meal-card summary{padding:8px 0;cursor:pointer}.meal-card li{line-height:1.6;margin-bottom:7px}
+.grocery-row{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px}
+.grocery-row label{display:flex;align-items:flex-start;gap:13px}.grocery-row input,.check-option input{width:18px;height:18px;min-height:18px;margin:0;accent-color:var(--green);flex-shrink:0}
+.grocery-row strong{white-space:nowrap;font-weight:500}.grocery-row small{display:block;font-size:11px;color:#7b7b67;margin-top:7px;line-height:1.5}
+.check-option{display:flex;align-items:center;gap:10px;font-size:14px}.exclusion-list{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 0}
+fieldset{border:1px solid var(--line);padding:15px}legend{font-size:14px;padding:0 7px}.meal-notes form{padding:5px 0 20px}
+.planning-sources{font-size:13px}.planning-sources .source-links{margin:18px 0}
+.entry-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px}.text-button{border:0;background:transparent;padding:9px 0;color:#4e6946;font-size:13px;text-decoration:underline;white-space:nowrap}
+.journal-entries>section{padding:10px 0 25px;border-bottom:1px solid var(--line)}.journal-entries p,.journal-entries li{font-size:14px;line-height:1.6}.journal-entries details>summary{cursor:pointer;padding:12px 0;font-size:14px}
+.journal-facts{display:grid;grid-template-columns:1fr 1fr;gap:15px;font-size:14px}.journal-facts dt{font-size:12px;color:#767b65;margin-bottom:5px}.journal-facts dd{margin:0;line-height:1.5}
+.journal-send{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:25px 0;border-bottom:1px solid var(--line);margin-bottom:20px}.journal-send h2{font-size:22px;margin:0 0 9px}.journal-send p{font-size:13px;color:#6d755b;margin:0}.journal-send .primary{white-space:nowrap}
+button:disabled{cursor:default;opacity:.55}.selected-trip{padding:25px 0}.matching-limits{background:#edeeda;padding:12px 16px;border-left:3px solid #9ba981;font-size:13px}.matching-limits summary{cursor:pointer;padding:7px 0}#suggestions-title:focus{outline:none}
+@media(max-width:600px){.gear-controls{grid-template-columns:1fr 1fr}.gear-controls label:last-child{grid-column:1/-1}.meal-choice{grid-template-columns:1fr}.meal-choice label:last-child:not(:first-child){max-width:130px}.gear-section>summary small,.meal-day>summary small{float:none;display:block;margin:7px 0 0 18px}.planning-settings,.gear-section,.meal-day,.planning-sources,.meal-notes{padding:0 13px}.section-nav{gap:3px}.section-nav button{font-size:12px;padding:9px}.grocery-row{gap:12px;font-size:13px}.grocery-row strong{font-size:12px}.journal-facts{grid-template-columns:1fr}.journal-send{flex-direction:column;align-items:stretch}}
+@media print{.section-nav,.journal-send,.text-button,.planning-settings,.item-assignment{display:none!important}}

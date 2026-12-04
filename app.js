@@ -1,5 +1,5 @@
 import {missingTripFields} from './data/trip.js';
-import {animatePage} from './ui/transitions.js';
+import {animatePage,animateDisclosure} from './ui/transitions.js';
 import {renderGear} from './ui/gear.js';
 import {renderMeals} from './ui/meals.js';
 import {renderJournal} from './ui/journal.js';
@@ -28,9 +28,9 @@ function updateWelcome(){
   const title=document.querySelector('#welcome-title');
   const description=document.querySelector('#welcome-description');
   const button=document.querySelector('#begin-planning');
-  title.textContent=started?(state.trip.name||'Your trip is taking shape.'):'Plan a canoe trip.';
-  description.textContent=started?(state.trip.destination?`You’re planning for ${state.trip.destination}. Keep your gear, meals and travel details together, and come back whenever you need.`:'Your answers are saved. Pick up where you left off, then explore destinations and prepare for your trip.'):'Answer a few questions about your group, dates and paddling experience. We’ll suggest canoe destinations in Ontario and Nova Scotia.';
-  document.querySelector('#welcome-next').hidden=Boolean(started);
+  title.textContent=started?(state.trip.name||'Your trip notebook.'):'Plan a canoe trip.';
+  description.textContent=started?(state.trip.destination?`You’re planning for ${state.trip.destination}. Your gear, meals and notes are in the notebook.`:'Pick up where you left off.'):'Find a canoe trip in Ontario or Nova Scotia, then plan your gear and meals.';
+
   const next=nextArea();
   button.textContent=started?(next==='trip'?'Continue planning →':'Continue to '+({gear:'gear',food:'meals',office:'costs',dock:'your journal'}[next])+' →'):'Start planning →';
 
@@ -49,12 +49,12 @@ function focusPanel({direction='forward'}={}){
   if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
   animatePage(content,direction);
 }
-function areaActions(next,label){return `<div class="area-next"><p>You can come back and change anything.</p><button class="primary" data-next="${next}">${label} →</button></div>`;}
-function open(area){state.ui.currentArea=area;save();state.ui.notebookOpen=true;welcome.hidden=true;workspace.hidden=false;status.textContent='';const names={trip:'Your trip',gear:'Gear and packing',food:'Meals and groceries',office:'Costs and travel',dock:'Your journal'};document.querySelector('#area-label').textContent=names[area]||names.trip;
+function areaActions(next,label){return `<div class="area-next"><button class="primary" data-next="${next}">${label} →</button></div>`;}
+function open(area){const previous=state.ui.currentArea;const wasOpen=!workspace.hidden;state.ui.currentArea=area;save();state.ui.notebookOpen=true;welcome.hidden=true;workspace.hidden=false;status.textContent='';const names={trip:'Your trip',gear:'Gear and packing',food:'Meals and groceries',office:'Costs and travel',dock:'Your journal'};document.querySelector('#area-label').textContent=names[area]||names.trip;
 if(area==='trip'){state.ui.started=true;save();renderPlanner({content,state,save,onDraw:focusPanel,onComplete:()=>open('gear')});}
 if(area==='gear')renderGear({content,state,save,footer:areaActions('food','Continue to meals')});
 if(area==='food')renderMeals({content,state,save,footer:areaActions('office','Continue to costs')});
-if(area==='office'){content.innerHTML=`${tripContext()}<h1>Sort out the details.</h1><p class="budget-context">Add estimates you already know. Leave unknown costs blank.</p><p class="intro">Enter your own estimated group costs in Canadian dollars.</p><form>${['Transport','Permits','Rentals','Food','Other'].map(v=>field(v.toLowerCase(),v,'number','office')).join('')}<label class="wide">Transportation and booking notes<textarea name="notes">${escape(state.office.notes)}</textarea></label><button class="secondary">Save costs and logistics</button></form>${areaActions('dock','Review journal')}`;bindForm('office');}
+if(area==='office'){content.innerHTML=`${tripContext()}<h1>Costs</h1><p class="intro">Group estimates in CAD.</p><form>${['Transport','Permits','Rentals','Food','Other'].map(v=>field(v.toLowerCase(),v,'number','office')).join('')}<label class="wide">Transportation and booking notes<textarea name="notes">${escape(state.office.notes)}</textarea></label><button class="secondary">Save costs and logistics</button></form>${areaActions('dock','Review journal')}`;bindForm('office');}
 if(area==='dock')renderJournal({content,state,save,onSelect:route=>{state.trip.destination=route.name;state.trip.routeId=route.id;state.ui.destinationChosen=true;save();}});
 if(['gear','food','office'].includes(area)){
   state.ui[area+'Visited']=true;save();
@@ -63,11 +63,11 @@ document.querySelectorAll('.workspace-nav [data-area]').forEach(button=>{
   if(button.dataset.area===area)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
 });
 state.ui.notebookOpen=true;save();
-focusPanel();}
+focusPanel({direction:['trip','gear','food','office','dock'].indexOf(area)<['trip','gear','food','office','dock'].indexOf(previous)?'back':'forward'});if(!wasOpen)animatePage(workspace);}
 
 document.querySelectorAll('[data-area]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.area)));
 function closeNotebook(){
-  workspace.hidden=true;welcome.hidden=false;state.ui.notebookOpen=false;save();
+  workspace.hidden=true;welcome.hidden=false;state.ui.notebookOpen=false;save();animatePage(welcome,'back');
   window.scrollTo({top:0,behavior:'instant'});
   document.querySelector('#begin-planning').focus({preventScroll:true});
 }
@@ -80,3 +80,5 @@ updateWelcome();
 
 content.addEventListener('click',event=>{const button=event.target.closest('[data-next]');if(button)open(button.dataset.next);});
 if((state.ui.started||state.trip.destination)&&state.ui.notebookOpen!==false)open(nextArea());
+
+content.addEventListener('toggle',event=>{if(event.target.tagName==='DETAILS')animateDisclosure(event.target);},true);

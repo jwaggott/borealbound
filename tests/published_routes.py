@@ -6,7 +6,7 @@ with notebook() as page:
     page.get_by_label('Region',exact=True).select_option('Ontario');click(page,'Update preferences')
     click(page,'See more researched options');assert page.locator('.route-option').count()==6
     assert page.get_by_role('heading',name='St. Nora to Sherborne Lake').is_visible()
-    assert page.locator('.route-facts').count()==3
+    assert page.locator('.route-facts').count()==6
     page.get_by_text('Trip preferences',exact=True).click()
     page.get_by_label('Longest carry to plan for in metres (optional)',exact=True).fill('350');click(page,'Update preferences')
     assert page.locator('.route-option').count()==1

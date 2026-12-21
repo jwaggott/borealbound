@@ -5,7 +5,7 @@ with notebook() as page:
     section(page,'Journal')
     assert page.locator('.route-option').count()==0
     click(page,'Send journal')
-    assert page.locator('.route-option').count()==3
+    assert page.locator('.route-option').count()==2
     page.locator('.route-option').first.get_by_role('button',name='Use this trip').click()
     assert page.locator('.selected-trip').is_visible()
     section(page,'Costs');page.get_by_label('Transport',exact=True).fill('125')

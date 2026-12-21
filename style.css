@@ -234,3 +234,10 @@ details[open]>summary::before{transform:rotate(90deg)}
 .journal-send p:empty{display:none}
 @media(max-width:600px){.workspace-nav{padding:0 5px;gap:4px}.workspace-nav button{min-height:75px}.workspace-nav svg{width:30px;height:30px}h1{font-size:30px}.welcome{padding:32px 28px}.welcome h1{font-size:34px}#content{padding-top:28px}.route-option{padding:18px 14px}#questions{gap:21px}.form-divider{padding-top:20px}.departure-choice{padding:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.route-fit { margin:18px 0; padding:15px 0; border-block:1px solid #c7b99c; }
+.route-fit h3 { margin-top:0; }
+.route-fit p { margin-top:10px; }
+.destination-research { margin-top:25px; }
+.destination-research article { padding:16px 0; border-top:1px solid #c7b99c; }
+.selected-trip ol { padding-left:22px; }

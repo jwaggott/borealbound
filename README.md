@@ -17,12 +17,14 @@ The development server uses port 3000. GitHub Pages publishes the static app fro
 ## Journal workflow
 
 1. Enter group size, days on trip and a departure date or explicit TBD. Answer longest canoe trip, longest portage and whitewater class; the trip name and starting town are optional.
-2. Review a specific packing plan, grouped into six sections. Suggested quantities depend on people, canoe count and tent capacity. Adjust quantities, record packed amounts, and assign owned, borrowed or rental equipment.
-3. Review an editable daily menu with ingredient quantities and preparation instructions. Change meals, servings, dietary exclusions and no-cook preference. The grocery list combines quantities and tracks the amount packed.
-4. Enter costs and transportation notes, then review the journal.
-5. Send the journal to create a shortlist. Select region, water, camping and carry preferences after seeing the options. Refine by road distance and per-person cost using attached planning estimates, then choose a destination and export or print the journal.
+2. Review the journal and send it to find trips immediately. Gear, meals and costs are optional at this stage.
+3. Compare published route duration, distance, access and carries. Experience checks identify a longer trip or carry than the entered range without treating past experience as a qualification. Refine region, water, camping style and carries after seeing the first options.
+4. Add road-distance and per-person cost estimates for each route, then filter. Unknown estimates are identified and can be kept or excluded; prices and driving distances are not fetched automatically.
+5. Choose a route, follow the current-map, campsite capacity and conditions checklist, and use the managing organisation’s booking link. Plan gear, meals and costs in the same notebook; export or print it.
 
-Suggestions use a local rules-based matcher, not a remote AI service. The research collection contains five published route outlines plus three broader destination profiles in Ontario and Nova Scotia. Region, water preference, published durations and explicit carry limits affect the shortlist; trip style affects ordering. Unknown carry lengths cannot satisfy a numeric maximum. Published outlines still need current maps, campsite planning and conditions checks. Gear and meal plans accompany the journal but do not determine route suitability. Live prices, driving figures, group limits, current conditions and campsite availability are not generated. Result filters use explicitly entered estimates and distinguish unknown values from zero. Changing the starting town invalidates old road estimates; changes to group size, dates or trip length invalidate old cost estimates. See `docs/research.md`.
+Suggestions use a local rules-based matcher, not a remote AI service. The collection has six published Ontario route outlines, two Nova Scotia outlines, and three broader Ontario destination profiles. Only route outlines appear as matched trips; destination profiles are separate research links and never claim to fit a duration. Ontario is the default region. Six Ontario outlines were checked against the municipality’s route, permit and FAQ pages on 21 December 2026. See `docs/research.md`.
+
+Published durations and explicit carry limits affect the shortlist; camping style and carries above the recorded experience range affect ordering. Experience checks flag demands above recorded ranges and do not certify suitability. Unknown carry lengths are not zero. Gear and meals do not determine route suitability. Live conditions, road distances, prices, group limits and campsite availability are not generated. Changing starting town invalidates old road estimates; group size, dates and trip length invalidate old cost estimates. Stale submissions must be refreshed before a new route can be selected. Earlier saved journals and destination names remain readable and exportable.
 
 Meal quantities are original starter cooking estimates, not nutritional prescriptions. Packaged ingredient labels, dietary needs, quantities, storage and cooking directions need review by the group. Equipment quantities are planning suggestions, not confirmation of legal compliance or readiness.
 
@@ -33,6 +35,7 @@ Plans remain in the current browser. Export a backup before clearing browser sto
 `npm test` covers matching, equipment scaling, dietary exclusions, no-cook choices and grocery arithmetic. The browser checks require Python Playwright, Chromium and a running development server:
 
 ```sh
+python tests/route_first.py
 python tests/onboarding.py
 python tests/planner.py
 python tests/smoke.py

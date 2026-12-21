@@ -28,7 +28,7 @@ with notebook(reduced_motion='no-preference') as page:
     page.get_by_label('Maximum cost per person (CAD)',exact=True).fill('200');click(page,'Apply estimate filters')
     assert page.locator('.route-option').count()==0
     page.get_by_text('Driving distance and cost',exact=True).click();click(page,'Reset estimate filters')
-    assert page.locator('.route-option').count()==3
+    assert page.locator('.route-option').count()==2
     section(page,'Trip')
     page.get_by_label('TBD — I haven’t picked a date',exact=True).check()
     assert page.get_by_label('Departure date',exact=True).is_disabled()

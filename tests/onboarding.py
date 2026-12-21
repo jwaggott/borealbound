@@ -19,9 +19,10 @@ with notebook() as page:
     click(page,'Close notebook');page.reload();click(page,'Continue planning →')
     assert page.get_by_role('heading',name='Trip details',exact=True).is_visible()
     assert page.get_by_label('Longest canoe trip completed',exact=True).input_value()=='days-2-3'
-    fill_experience(page);click(page,'Add to journal');assert page.locator('.gear-section').count()==6
+    fill_experience(page);click(page,'Add to journal');assert page.get_by_role('button',name='Send journal',exact=True).is_visible()
+    assert page.locator('.gear-section').count()==0
 with notebook(width=390,height=844) as page:
-    complete_trip(page);click(page,'Continue to meals →')
+    complete_trip(page);section(page,'Gear');click(page,'Continue to meals →')
     assert page.locator('.meal-day').count()==3
     assert page.locator('body').evaluate('(el)=>el.scrollWidth<=window.innerWidth')
 print('PASS: mandatory entries, no blank submissions, concrete experience, partial-answer persistence, single-section flow and mobile')

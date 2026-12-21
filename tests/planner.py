@@ -1,6 +1,6 @@
 from browser_support import notebook,click,section,complete_trip
 with notebook() as page:
-    complete_trip(page,people=5,days=2)
+    complete_trip(page,people=5,days=2);section(page,'Gear')
     assert page.get_by_label('PFDs or lifejackets quantity needed').input_value()=='5'
     assert page.get_by_label('Bailers or manual pumps quantity needed').input_value()=='3'
     page.get_by_text('Group setup · 5 people',exact=True).click()

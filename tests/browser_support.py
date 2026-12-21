@@ -1,6 +1,7 @@
 from contextlib import contextmanager
 from playwright.sync_api import sync_playwright
-BASE='http://localhost:3000'
+import os
+BASE=os.environ.get('BOREAL_URL','http://localhost:3000')
 @contextmanager
 def notebook(width=1440,height=1000,reduced_motion='reduce'):
     with sync_playwright() as p:

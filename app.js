@@ -51,7 +51,7 @@ function focusPanel({direction='forward'}={}){
 }
 function areaActions(next,label){return `<div class="area-next"><button class="primary" data-next="${next}">${label} →</button></div>`;}
 function open(area){const previous=state.ui.currentArea;const wasOpen=!workspace.hidden;state.ui.currentArea=area;save();state.ui.notebookOpen=true;welcome.hidden=true;workspace.hidden=false;status.textContent='';const names={trip:'Your trip',gear:'Gear and packing',food:'Meals and groceries',office:'Costs and travel',dock:'Your journal'};document.querySelector('#area-label').textContent=names[area]||names.trip;
-if(area==='trip'){state.ui.started=true;save();renderPlanner({content,state,save,onDraw:focusPanel,onComplete:()=>open('gear')});}
+if(area==='trip'){state.ui.started=true;save();renderPlanner({content,state,save,onDraw:focusPanel,onComplete:()=>open('dock')});}
 if(area==='gear')renderGear({content,state,save,footer:areaActions('food','Continue to meals')});
 if(area==='food')renderMeals({content,state,save,footer:areaActions('office','Continue to costs')});
 if(area==='office'){content.innerHTML=`${tripContext()}<h1>Costs</h1><p class="intro">Group estimates in CAD.</p><form>${['Transport','Permits','Rentals','Food','Other'].map(v=>field(v.toLowerCase(),v,'number','office')).join('')}<label class="wide">Transportation and booking notes<textarea name="notes">${escape(state.office.notes)}</textarea></label><button class="secondary">Save costs and logistics</button></form>${areaActions('dock','Review journal')}`;bindForm('office');}

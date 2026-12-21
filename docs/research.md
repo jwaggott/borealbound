@@ -24,3 +24,16 @@ Reviewed 3 December 2026. Five specific outlines are now separate from the three
 - [Parks Canada wilderness canoeing](https://www.parcs.canada.ca/pn-np/ns/kejimkujik/activ/camping/arriere-back/ap-canoe-bc) supports Big Dam–Frozen Ocean and flexible Kejimkujik Lake shoreline exploration. The shoreline option has no fixed route distance; lake dimensions are deliberately not used as a paddling distance. Big Dam’s longest carry remains unknown in matching because the overview and detailed carry listings need reconciliation with the current route map.
 
 The matcher filters by region, published duration ranges where supplied, and explicit carry preferences. An unknown longest carry is not zero and cannot satisfy a numeric maximum. The no-portage option refers to the published shoreline itinerary, not to the whole park. Weather, wind, access, group suitability, prices, permits, campsite availability and driving times still require independent checks. A new collection version marks older suggestions for refresh.
+
+
+## Route-first release — 21 December 2026
+
+Re-read the municipality’s [canoe route outlines](https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/canoe-routes/), [camping and permits](https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/), [FAQ](https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/faqs/) and [current notices](https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/notices-and-current-conditions/). The application links current notices rather than copying a transient closure state.
+
+Verified the three existing Ontario outlines and added:
+
+- Margaret–Dan–McEwen–Horse–Three Island: 9 km, 1–2 days; listed carries 338, 124, 213, 360 and 667 m. Prefer Margaret access; Dan access road is unmaintained, cars not recommended. Portages bypass waterfalls.
+- Little Hawk–Blackcat–Clear–Big Hawk: 14 km, two days; listed carries 95, 97, 292, 70, 518 and 281 m. Source warns of strong winds on Little Hawk. Primary launch is Little Hawk Landing.
+- St. Nora–Kushog–Kabakwa–Saskatchewan–Big Brother–Big Hawk–Sherborne: 24 km, 2–4 days; seven carries, longest 1,177 m. One carry crosses Highway 35; this source warning is displayed before selection. No loop/return logistics are inferred.
+
+Permits are campsite- and date-specific. The FAQ prohibits exceeding campsite occupancy or tent limits but does not supply a universal numeric limit, so the app asks users to verify the chosen sites’ capacities rather than inventing a group limit. Booking links open the municipality’s reservation landing page. Maps, nightly campsites, current water levels, ice, conditions and access still require review with the managing organisation. No per-day itinerary, guaranteed suitability, cost, driving distance or availability is fabricated.

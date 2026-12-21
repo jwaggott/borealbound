@@ -9,7 +9,7 @@ export const publishedRoutes=[
   planning:{distanceKm:10,distanceApproximate:true,durationDays:[2,2],portageRequired:true,longestPortageM:813,portageDescription:'813 m carry, repeated on return',access:'Frost Centre or Sherborne Lake'},
   tags:{water:'lakes',style:'either'},
   cautions:['The Sherborne access road is described as unsuitable for cars. Confirm current access.'],
-  sources:[{title:'Municipal route outline',url:highlands},{title:'Water trails planning and permits',url:'https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/'}],reviewed:'2026-12-03'
+  sources:[{title:'Municipal route outline',url:highlands},{title:'Water trails planning and permits',url:'https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/'}],reviewed:'2026-12-21'
  },
  {
   id:'herb-ernest-gun-raven',name:'Herb, Ernest, Gun and Raven Lakes',park:'Haliburton Highlands Water Trails',province:'Ontario',region:'Ontario',kind:'route',
@@ -17,7 +17,7 @@ export const publishedRoutes=[
   facts:['The municipal outline lists 10 km over one or two days.','Three listed carries are 182, 72 and 343 m. Return by the same route.'],
   planning:{distanceKm:10,durationDays:[1,2],portageRequired:true,longestPortageM:343,portageDescription:'Three listed carries; repeat on return',access:'Herb, Raven or Deer Lake'},
   tags:{water:'lakes',style:'either'},cautions:['Confirm the chosen launch, campsite and current route conditions with the trails office.'],
-  sources:[{title:'Municipal route outline',url:highlands},{title:'Water trails planning and permits',url:'https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/'}],reviewed:'2026-12-03'
+  sources:[{title:'Municipal route outline',url:highlands},{title:'Water trails planning and permits',url:'https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/'}],reviewed:'2026-12-21'
  },
  {
   id:'big-hawk-clear-red-pine-nunikani',name:'Big Hawk, Clear, Red Pine and Nunikani loop',park:'Haliburton Highlands Water Trails',province:'Ontario',region:'Ontario',kind:'route',
@@ -25,7 +25,31 @@ export const publishedRoutes=[
   facts:['The municipality lists approximately 20 km and two to three days.','Four published carries range from 210 to 651 m.'],
   planning:{distanceKm:20,distanceApproximate:true,durationDays:[2,3],portageRequired:true,longestPortageM:651,portageDescription:'Four listed carries; water levels can change their use',access:'Big Hawk Lake, Little Hawk Lake or Kennisis Lake Dam'},
   tags:{water:'lakes',style:'moving'},cautions:['Check the current map, water levels and launch before setting an itinerary.'],
-  sources:[{title:'Municipal route outline',url:highlands},{title:'Water trails planning and permits',url:'https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/'}],reviewed:'2026-12-03'
+  sources:[{title:'Municipal route outline',url:highlands},{title:'Water trails planning and permits',url:'https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/'}],reviewed:'2026-12-21'
+ },
+ {
+  id:'margaret-dan-mcewen',name:'Margaret, Dan, McEwen, Horse and Three Island Lakes',park:'Haliburton Highlands Water Trails',province:'Ontario',region:'Ontario',kind:'route',
+  description:'A published small-lake route with a basecamp-and-explore option.',
+  facts:['The municipality lists 9 km over one or two days.','Five listed carries are 338, 124, 213, 360 and 667 m.'],
+  planning:{distanceKm:9,durationDays:[1,2],portageRequired:true,longestPortageM:667,portageDescription:'Five listed carries; longest 667 m',access:'Margaret Lake'},
+  tags:{water:'lakes',style:'basecamp'},cautions:['Use Margaret Lake access; the municipality describes Dan Lake access road as unmaintained and not recommended for cars.','Portages bypass waterfalls on the Black River; follow the current map and do not paddle the falls.'],
+  sources:[{title:'Municipal route outline',url:highlands},{title:'Water trails planning and permits',url:'https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/'}],reviewed:'2026-12-21'
+ },
+ {
+  id:'little-hawk-blackcat-clear',name:'Little Hawk, Blackcat, Clear and Big Hawk Lakes',park:'Haliburton Highlands Water Trails',province:'Ontario',region:'Ontario',kind:'route',
+  description:'A two-day published lake route through Clear Lake Conservation Reserve.',
+  facts:['The municipality lists 14 km over two days.','Six listed carries are 95, 97, 292, 70, 518 and 281 m.'],
+  planning:{distanceKm:14,durationDays:[2,2],portageRequired:true,longestPortageM:518,portageDescription:'Six listed carries; longest 518 m',access:'Little Hawk Landing, 2029 Little Hawk Road'},
+  tags:{water:'lakes',style:'moving'},cautions:['The municipality warns that winds can be strong on Little Hawk Lake.','Confirm the launch, campsites and conservation reserve guidance before departure.'],
+  sources:[{title:'Municipal route outline',url:highlands},{title:'Water trails planning and permits',url:'https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/'}],reviewed:'2026-12-21'
+ },
+ {
+  id:'st-nora-kushog-sherborne',name:'St. Nora, Kushog, Kabakwa and Sherborne route',park:'Haliburton Highlands Water Trails',province:'Ontario',region:'Ontario',kind:'route',
+  description:'A longer published route through Kabakwa, Saskatchewan, Big Brother and Big Hawk Lakes to Sherborne.',
+  facts:['The municipality lists 24 km over two to four days.','Seven listed carries are 586, 1177, 107, 662, 1058, 212 and 291 m.'],
+  planning:{distanceKm:24,durationDays:[2,4],portageRequired:true,longestPortageM:1177,portageDescription:'Seven listed carries; longest 1,177 m',access:'Frost Centre'},
+  tags:{water:'lakes',style:'moving'},cautions:['One portage crosses Highway 35. The municipality calls for extreme caution at this crossing.','Confirm the full route and road crossing on the current map before planning daily travel.'],
+  sources:[{title:'Municipal route outline',url:highlands},{title:'Water trails planning and permits',url:'https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/'}],reviewed:'2026-12-21'
  },
  {
   id:'keji-big-dam-frozen-ocean',name:'Big Dam and Frozen Ocean',park:'Kejimkujik National Park and National Historic Site',province:'Nova Scotia',region:'Atlantic Canada',kind:'route',
@@ -44,3 +68,9 @@ export const publishedRoutes=[
   sources:[{title:'Parks Canada route outlines',url:keji},{title:'Parks Canada paddling guidance',url:'https://parks.canada.ca/pn-np/ns/kejimkujik/activ/cano-kayak'}],reviewed:'2026-12-03'
  }
 ];
+
+for(const route of publishedRoutes.filter(route=>route.province==='Ontario')){
+ route.booking={url:'https://www.algonquinhighlands.ca/explore-play/reserve-a-backcountry-campsite/',label:'Check campsites and book with the municipality'};
+ route.sources.push({title:'Current conditions and notices',url:'https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/notices-and-current-conditions/'},{title:'Camping rules and group arrangements',url:'https://www.algonquinhighlands.ca/explore-play/backcountry-camping-and-canoeing/faqs/'});
+ route.cautions.push('Campsite permits are site- and date-specific. Check each campsite’s capacity and tent limit for your group; availability is not checked here.');
+}

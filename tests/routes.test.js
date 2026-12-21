@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {routes, matchRoutes} from '../data/routes.js';
+import {routes, matchRoutes, routeExperienceChecks} from '../data/routes.js';
 test('unsupported requests return no fabricated substitutes',()=>{
  for(const answers of [{region:'Quebec'},{water:'Rivers'},{season:'Winter'}]) {
   const result=matchRoutes(answers);
@@ -9,8 +9,8 @@ test('unsupported requests return no fabricated substitutes',()=>{
  }
 });
 test('style preferences order the sourced collection without claiming suitability',()=>{
- assert.equal(matchRoutes({campstyle:'One basecamp'}).matches[0].route.id,'bon-echo-joeperry');
- assert.equal(matchRoutes({campstyle:'Move between campsites'}).matches[0].route.id,'algonquin-network');
+ assert.equal(matchRoutes({campstyle:'One basecamp'}).matches[0].route.tags.style,'basecamp');
+ assert.equal(matchRoutes({campstyle:'Move between campsites'}).matches[0].route.tags.style,'moving');
  assert(matchRoutes({budget:'1',maxDrive:'0'}).notes.some(n=>n.includes('not been checked')));
 });
 test('every destination has a unique ID, source links and review date',()=>{
@@ -22,7 +22,8 @@ test('published durations are checked without pretending broad profiles have fix
  const results=matchRoutes({region:'Ontario',days:3}).matches;
  assert(results.some(x=>x.route.id==='big-hawk-clear-red-pine-nunikani'));
  assert(!results.some(x=>x.route.id==='st-nora-sherborne'));
- assert(results.some(x=>x.route.kind==='destination'));
+ assert(results.every(x=>x.route.kind==='route'));
+ assert.equal(matchRoutes({region:'Ontario',days:3}).destinations.length,3);
 });
 test('carry limits exclude unknown lengths and do not treat them as zero',()=>{
  const results=matchRoutes({region:'Ontario',days:2,maxPortageM:350}).matches;
@@ -36,4 +37,23 @@ test('lake dimensions are not substituted for route distance',()=>{
  const lake=routes.find(route=>route.id==='keji-lake-shoreline');
  assert.equal(lake.planning.distanceKm,null);
  assert.equal(lake.planning.durationDays,null);
+});
+
+test('six Ontario routes have published itinerary facts and booking links',()=>{
+ const ontario=routes.filter(r=>r.kind==='route'&&r.province==='Ontario');
+ assert.equal(ontario.length,6);
+ for(const route of ontario){assert(route.planning.distanceKm>0);assert(route.planning.longestPortageM>0);assert(route.planning.durationDays.length===2);assert(route.booking.url.startsWith('https:'));assert.equal(route.reviewed,'2026-12-21');}
+ assert.equal(matchRoutes({region:'Ontario',days:30}).matches.length,0);
+});
+test('experience checks identify extended trip lengths and carries without claiming suitability',()=>{
+ const route=routes.find(r=>r.id==='st-nora-sherborne');
+ const checks=routeExperienceChecks(route,{days:4,experience:'days-2-3',portageExperience:'carry-250-499'});
+ assert(checks.some(s=>s.includes('longer')));assert(checks.some(s=>s.includes('813 m')));
+ assert(routeExperienceChecks(route,{days:2,experience:'days-30-59',portageExperience:'carry-5000-plus'}).some(s=>s.includes('does not establish suitability')));
+ assert(routeExperienceChecks(route,{experience:'days-none',portageExperience:'carry-none'}).some(s=>s.includes('practice paddles')));
+});
+
+test('recorded carry history orders routes without excluding all unfamiliar carries',()=>{
+ const matched=matchRoutes({region:'Ontario',days:2,portageExperience:'carry-none'}).matches;
+ assert.equal(matched[0].route.id,'herb-ernest-gun-raven');assert.equal(matched.length,6);
 });

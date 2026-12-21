@@ -40,13 +40,13 @@ const destinationProfiles = [
   }
 ];
 
-export const ROUTE_COLLECTION_VERSION='2026-12-03-routes-2';
+export const ROUTE_COLLECTION_VERSION='2026-12-21-routes-3';
 export const routes=[...destinationProfiles.map(route=>({...route,kind:'destination',region:'Ontario'})),...publishedRoutes];
 
 export function matchRoutes(answers, catalogue = routes) {
   const region=answers.region||'Ontario';
   const notes=[
-    'The collection includes Ontario and Nova Scotia. Published route outlines are separate from broader destination profiles; neither confirms suitability or current conditions.',
+    'These are sourced route outlines in Ontario and Nova Scotia. Published durations and carries inform this shortlist; current conditions and campsite availability are not checked.',
     'Travel time, budget, group limits and travel dates have not been checked. No bookings or live conditions are checked.'
   ];
   if(!['Ontario','Atlantic Canada','Anywhere in Canada'].includes(region))return {matches:[],notes:['No researched routes in that region yet. Your entries are saved. The current collection covers Ontario and Nova Scotia.']};
@@ -59,16 +59,21 @@ export function matchRoutes(answers, catalogue = routes) {
   if(avoidCarries||carryLimit!==null)notes.push('Only options with published carry information meeting your preference are included. Unknown carry lengths are not treated as zero.');
   notes.push('Published durations are planning outlines, not a pace or safety assessment. Profiles with no published duration still need an itinerary.');
   const matches=[];
+  const destinations=[];
   for(const route of catalogue){
     if(region!=='Anywhere in Canada'&&(route.region||'Ontario')!==region)continue;
     const planning=route.planning;
+    if(route.kind==='destination'){if(!avoidCarries&&carryLimit===null)destinations.push(route);continue;}
     if(avoidCarries&&planning?.portageRequired!==false)continue;
     if(carryLimit!==null&&(!Number.isFinite(planning?.longestPortageM)||planning.longestPortageM>carryLimit))continue;
     const duration=planning?.durationDays;
     if(requestedDays&&duration&&(requestedDays<duration[0]||requestedDays>duration[1]))continue;
     const reasons=[`In your selected region: ${route.province}.`,'Lake-based paddling; check the specific waters and conditions.'];
     let score=0;
+    if(answers.portages==='Some short carries'){score-=Math.ceil((planning?.longestPortageM||0)/250);}
     if(requestedDays&&duration){score+=3;reasons.push(`Published outline fits your ${requestedDays}-day window.`);}
+    const pastCarry=recordedCarryLimit(answers.portageExperience);
+    if(pastCarry!==undefined&&planning?.longestPortageM>pastCarry)score-=Math.min(4,Math.ceil((planning.longestPortageM-pastCarry)/250));
     if(avoidCarries){score+=2;reasons.push('The published shoreline option avoids portages.');}
     else if(carryLimit!==null){score+=2;reasons.push(`Published longest carry is within your ${carryLimit} m limit.`);}
     if((answers.campstyle==='One basecamp'&&route.tags.style==='basecamp')||(answers.campstyle==='Move between campsites'&&route.tags.style==='moving')){
@@ -77,5 +82,19 @@ export function matchRoutes(answers, catalogue = routes) {
     matches.push({route,reasons,score});
   }
   matches.sort((a,b)=>b.score-a.score||a.route.name.localeCompare(b.route.name));
-  return {matches,notes};
+  return {matches,destinations,notes};
+}
+
+function recordedCarryLimit(value){return {'carry-none':0,'carry-under-250':249,'carry-250-499':499,'carry-500-999':999,'carry-1000-1999':1999,'carry-2000-4999':4999,'carry-5000-plus':Infinity}[value];}
+// Compare recorded history with published demands; this does not certify ability.
+export function routeExperienceChecks(route,trip={}){
+ const checks=[];
+ const pastDays={'days-none':0,'days-1':1,'days-2-3':3,'days-4-7':7,'days-8-14':14,'days-15-29':29,'days-30-59':59,'days-60-plus':Infinity}[trip.experience];
+ const pastCarry=recordedCarryLimit(trip.portageExperience);
+ if(pastDays===0)checks.push('You have not recorded a completed canoe trip. Plan practice paddles and review this itinerary with an experienced trip leader.');
+ else if(pastDays!==undefined&&Number(trip.days)>pastDays)checks.push('This plan is longer than the longest trip range you recorded. Review daily travel and rest days before choosing it.');
+ if(pastCarry!==undefined&&Number.isFinite(route.planning?.longestPortageM)&&route.planning.longestPortageM>pastCarry)checks.push(`The published longest carry (${route.planning.longestPortageM} m) exceeds the portage range you recorded. Review the carry, load and group support.`);
+ if(pastCarry===undefined&&route.planning?.portageRequired)checks.push('Your portage history is uncertain. Review the published carries before choosing this route.');
+ if(!checks.length)checks.push('Your recorded experience does not establish suitability. Review wind, navigation, daily distance and the needs of everyone in the group.');
+ return checks;
 }

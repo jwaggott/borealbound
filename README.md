@@ -35,6 +35,7 @@ Plans remain in the current browser. Export a backup before clearing browser sto
 `npm test` covers matching, equipment scaling, dietary exclusions, no-cook choices and grocery arithmetic. The browser checks require Python Playwright, Chromium and a running development server:
 
 ```sh
+python tests/review.py
 python tests/report.py
 python tests/itinerary.py
 python tests/route_first.py
@@ -71,3 +72,12 @@ Costs show a subtotal until all five categories are entered (zero is valid). A c
 Download readable journal saves a self-contained HTML file with trip details, sourced route facts, daily notes, costs, assigned packing, recipe quantities and cooking steps, and the grocery list. It opens without a network connection and includes no external scripts, images or styles. Treat it as personal information when sharing.
 
 Print journal prints that complete report regardless of the selected notebook view. Use the browser’s Save as PDF option for a PDF copy. It does not print the app navigation or background artwork, change saved entries, or mark unconfirmed details as complete. Export journal remains the structured JSON backup.
+
+
+## Reviewing saved choices after edits
+
+Trip plan compares a saved route with the current duration and region/water/portage preferences. Changing the starting town, group size, dates or duration is called out separately, and an older route-research version requires review. A route removed from the collection falls back to journal review rather than leaving an empty Trip plan view. Saved itinerary notes are retained.
+
+Applying a complete cost estimate records its route, origin, group size, duration and departure date. If those details change, the cost editor keeps the amounts but asks the planner to review them before applying them again. Older applied estimates with no saved context are also marked for review.
+
+The JSON export includes additive `generatedPlan.review.route` and `generatedPlan.review.costs` arrays. The readable and printed journal display the same checks. These are consistency checks, not a suitability, live-price or booking assessment.

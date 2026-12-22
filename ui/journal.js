@@ -7,6 +7,7 @@ import {groceryList,quantityLabel,mealSlots,getMeal,mealServings} from '../data/
 import {itineraryDays} from '../data/itinerary.js';
 import {costSummary} from '../data/costs.js';
 import {itineraryMarkup,bindItinerary} from './itinerary.js';
+import {printJournal,downloadReadableJournal} from './report.js';
 import {mealSummary} from './meals.js';
 import {escape as e,sourceLinks} from './shared.js';
 function routeFacts(route){
@@ -50,7 +51,7 @@ export function renderJournal({content,state,save,onSelect}){
    ${view==='results'&&sent?renderResults(state.ui.journalSnapshot,changed||researchChanged):''}
    ${chosen&&view==='plan'?`<section class="selected-trip"><p class="eyebrow">Selected destination</p><h2>${e(chosen.name)}</h2><p>${e(chosen.description)}</p>${routeFacts(chosen)}<details><summary>Route sources</summary>${sourceLinks(chosen.sources)}</details>${changed||researchChanged?'<p class="research-note">Review this choice after sending your updated journal.</p>':''}<h3>Before booking</h3><ol><li>Confirm the launch and daily travel on a current route map.</li><li>Choose campsites for each night and check their capacity for your group.</li><li>Check access, closures, weather and water conditions.</li></ol>${chosen.booking?`<p><a href="${e(chosen.booking.url)}" target="_blank" rel="noopener noreferrer">${e(chosen.booking.label)} ↗</a></p>`:''}<div class="actions"><button class="secondary" data-next="gear">Plan gear</button><button class="secondary" data-next="food">Plan meals</button><button class="secondary" data-next="office">Plan costs</button></div>${itineraryMarkup(chosen,state.trip,state.itineraries?.[chosen.id])}</section>`:state.trip.destination?`<p class="research-note">Saved destination: ${e(state.trip.destination)}</p>`:''}
    ${view!=='review'?sendPanel:''}
-   <div class="actions"><button class="secondary" id="export">Export journal</button><button class="secondary" id="print">Print journal</button></div>`;
+   <div class="actions"><button class="secondary" id="export">Export journal</button><button class="secondary" id="readable-journal">Download readable journal</button><button class="secondary" id="print">Print journal</button></div>`;
   content.querySelectorAll('[data-journal-view]').forEach(button=>button.onclick=()=>{state.ui.journalView=button.dataset.journalView;save();draw(true);});
   content.querySelector('#send-journal').onclick=()=>{
    if(!ready)return;
@@ -71,7 +72,8 @@ export function renderJournal({content,state,save,onSelect}){
   if(filters)filters.onsubmit=event=>{event.preventDefault();if(!filters.reportValidity())return;const form=new FormData(filters);state.ui.resultFilters={maxKm:form.get('maxKm'),maxCost:form.get('maxCost'),includeUnknown:form.has('includeUnknown')};state.ui.showAllMatches=false;save();draw(true);};
   content.querySelector('#reset-filters')?.addEventListener('click',()=>{state.ui.resultFilters={};state.ui.showAllMatches=false;save();draw(true);});
   content.querySelectorAll('[data-estimate-route]').forEach(form=>form.onsubmit=event=>{event.preventDefault();if(!form.reportValidity())return;state.ui.routeEstimates??={};state.ui.routeEstimates[form.dataset.estimateRoute]={...Object.fromEntries(new FormData(form)),...estimateContext(state.ui.journalSnapshot.trip)};save();draw(true);});
-  content.querySelector('#print').onclick=()=>{const details=[...content.querySelectorAll('details')];const previous=details.map(d=>d.open);details.forEach(d=>d.open=true);window.addEventListener('afterprint',()=>details.forEach((d,i)=>d.open=previous[i]),{once:true});window.print();};
+  content.querySelector('#print').onclick=()=>printJournal(state);
+  content.querySelector('#readable-journal').onclick=()=>downloadReadableJournal(state);
   bindItinerary(content,state,save);
   if(transition)animatePage(content);
  }

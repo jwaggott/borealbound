@@ -35,6 +35,7 @@ Plans remain in the current browser. Export a backup before clearing browser sto
 `npm test` covers matching, equipment scaling, dietary exclusions, no-cook choices and grocery arithmetic. The browser checks require Python Playwright, Chromium and a running development server:
 
 ```sh
+python tests/report.py
 python tests/itinerary.py
 python tests/route_first.py
 python tests/onboarding.py
@@ -63,3 +64,10 @@ Selecting a route opens Trip plan. Enter map-checked start and finish points, pa
 Daily notes are stored separately by route and survive reloads, switching routes and temporarily shortening a trip. Export schema version 3 includes the selected route’s source facts, dated daily plan and cost summary, alongside the original saved state. Itineraries do not force route suggestions to regenerate; changing route-matching inputs still does.
 
 Costs show a subtotal until all five categories are entered (zero is valid). A complete group estimate can be divided by group size and explicitly applied to the selected route’s cost filter. Changing routes shows a review warning rather than silently transferring those figures. Live prices and driving distances are still not fetched.
+
+
+## Readable and printed journals
+
+Download readable journal saves a self-contained HTML file with trip details, sourced route facts, daily notes, costs, assigned packing, recipe quantities and cooking steps, and the grocery list. It opens without a network connection and includes no external scripts, images or styles. Treat it as personal information when sharing.
+
+Print journal prints that complete report regardless of the selected notebook view. Use the browser’s Save as PDF option for a PDF copy. It does not print the app navigation or background artwork, change saved entries, or mark unconfirmed details as complete. Export journal remains the structured JSON backup.

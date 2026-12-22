@@ -252,3 +252,10 @@ details[open]>summary::before{transform:rotate(90deg)}
 #itinerary-form { display:block; }
 .itinerary-day { border-bottom:1px solid #c7b99c; padding-bottom:13px; }
 .itinerary-day > summary { padding:8px 0; }
+
+#print-journal { display:none; }
+@media print {
+ body > :not(#print-journal) { display:none !important; }
+ #print-journal { display:block !important; }
+ body { background:#fff !important; margin:0; }
+}

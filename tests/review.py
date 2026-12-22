@@ -5,14 +5,14 @@ with notebook(width=390,height=844) as page:
     page.locator('.route-option').filter(has=page.get_by_role('heading',name='Herb, Ernest, Gun and Raven Lakes',exact=True)).get_by_role('button',name='Use this trip',exact=True).click()
     assert page.locator('.selected-route-review').count()==0
     page.get_by_label('Day 1 travel notes',exact=True).fill('Keep our landing notes')
-    click(page,'Plan costs')
+    section(page,'Costs')
     for name,value in [('Transport','100'),('Permits and campsites','50'),('Rentals','0'),('Food','50'),('Other','0')]:page.get_by_label(name,exact=True).fill(value)
     click(page,'Use estimate for selected trip')
     section(page,'Trip');page.get_by_label('Group size',exact=True).fill('6');page.get_by_label('Days on trip',exact=True).fill('3')
     section(page,'Journal')
     assert page.locator('.selected-route-review').get_by_text('Your 3-day plan is outside',exact=False).is_visible()
     assert page.get_by_label('Day 1 travel notes',exact=True).input_value()=='Keep our landing notes'
-    click(page,'Plan costs')
+    section(page,'Costs')
     assert page.get_by_text('Review costs after changes to your group size, trip length.',exact=True).is_visible()
     assert page.locator('#apply-route-cost').is_disabled()
     assert page.get_by_label('Transport',exact=True).input_value()=='100'

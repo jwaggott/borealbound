@@ -21,7 +21,7 @@ with notebook(width=390,height=844) as page:
     section(page,'Journal')
     assert page.get_by_label('Night 1 booking status',exact=True).input_value()=='unconfirmed'
     assert page.get_by_text('Day 1 · 2027-07-15',exact=True).is_visible()
-    click(page,'Plan costs')
+    section(page,'Costs')
     assert page.locator('#apply-route-cost').is_disabled()
     page.get_by_label('Transport',exact=True).fill('125')
     assert 'Entered subtotal: $125.00' in page.locator('#cost-summary').inner_text()
@@ -45,5 +45,5 @@ with notebook(width=390,height=844) as page:
     click(page,'Send journal')
     page.locator('.route-option').nth(1).get_by_role('button',name='Use this trip',exact=True).click()
     assert page.get_by_label('Day 1 start',exact=True).input_value()==''
-    click(page,'Plan costs');assert page.get_by_text('These amounts came from a different selected route.',exact=False).is_visible()
+    section(page,'Costs');assert page.get_by_text('These amounts came from a different selected route.',exact=False).is_visible()
 print('PASS: dated daily plans, night count, safe saved notes, booking reconfirmation, cost totals, complete-estimate gating, route-specific notes, exports and responsive layouts')

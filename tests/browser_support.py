@@ -13,7 +13,7 @@ def notebook(width=1440,height=1000,reduced_motion='reduce'):
         browser.close()
 def click(page,name):page.get_by_role('button',name=name,exact=True).click()
 def section(page,name):
-    if page.locator('#workspace').is_hidden():click(page,'My notebook')
+    if page.locator('#workspace').is_hidden():page.locator('#begin-planning').click()
     click(page,name)
 def fill_experience(page):
     page.get_by_label('Longest canoe trip completed',exact=True).select_option('days-2-3')

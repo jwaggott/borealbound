@@ -28,8 +28,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #a6532e; }
   justify-content: space-between; background: #f6f0df; border-bottom: 1px solid #b8ac8b;
 }
 .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; font-size: 25px; color: #23442f; }
-#my-trip { border: 1px solid #a99d7b; background: transparent; padding: 10px 16px; color: var(--green); font-size: 14px; }
-#my-trip span { padding-left: 14px; }
 main { padding: 58px 28px 80px; min-height: calc(100vh - 72px); }
 .welcome {
   max-width: 660px; padding: 44px 50px; margin: 20px auto;
@@ -50,7 +48,6 @@ p { line-height: 1.6; }
 .secondary:hover { background: #eae5d1; }
 .notebook { max-width: 1060px; margin: 0 auto; }
 .notebook-top { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 17px; color: #fff8e5; font-size: 13px; text-shadow: 0 1px 3px #281d17; }
-.notebook-top > span { padding: 8px 12px; background: #29432ec9; border: 1px solid #f4e9ce40; border-radius: 3px; }
 .notebook-top button { border: 0; background: #f7f1df; color: #345038; padding: 10px 15px; border-radius: 3px; min-height: 40px; }
 .notebook-top button span { padding-left: 12px; }
 .workspace-nav { display: flex; gap: 6px; padding: 0 26px; align-items: stretch; }
@@ -124,8 +121,6 @@ a { color: #365c3c; }
   .site-header { height: 62px; padding: 0 17px; }
   .brand { font-size: 20px; gap: 8px; }
   .brand svg { width: 30px; }
-  #my-trip { font-size: 12px; padding: 9px 10px; }
-  #my-trip span { display: none; }
   main { padding: 22px 14px 40px; }
   .welcome { padding: 29px 26px; margin: 8px auto; }
   .welcome h1 { font-size: 29px; }
@@ -259,3 +254,6 @@ details[open]>summary::before{transform:rotate(90deg)}
  #print-journal { display:block !important; }
  body { background:#fff !important; margin:0; }
 }
+
+/* Quiet the notebook chrome while preserving the camp artwork and paper. */
+.welcome,.notebook-paper{box-shadow:0 4px 18px #25170d20;border-radius:4px}.notebook-paper::before{content:none}.workspace-nav button,.workspace-nav button:nth-child(even),.workspace-nav button[aria-current]{box-shadow:none;border-radius:4px 4px 0 0;min-height:62px}.workspace-nav svg{width:30px;height:30px}.notebook-top{justify-content:flex-end}.item-guidance{margin:8px 0 16px}.item-guidance summary{font-size:13px;color:#626650;cursor:pointer}.section-nav button{box-shadow:none}

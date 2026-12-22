@@ -14,8 +14,6 @@ for(const [parent,keys] of [['gearPlan',['items']],['mealPlan',['choices','servi
 if(!Array.isArray(state.mealPlan.exclude))state.mealPlan.exclude=[];
 const workspace=document.querySelector('#workspace'),content=document.querySelector('#content'),status=document.querySelector('#status');
 const welcome=document.querySelector('.welcome');
-const tripContext=()=>`<p class="trip-context">${escape(state.trip.destination||'Your destination is still open')} · ${escape(state.trip.size||'—')} people · ${escape(state.trip.days||'—')} days</p>`;
-const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));status.textContent='Saved.';updateWelcome();}catch{status.textContent='Your browser could not save this plan. Export a copy before leaving.';}}
 function updateWelcome(){
   const started=state.ui.started||state.trip.name||state.trip.destination;
@@ -44,7 +42,7 @@ function focusPanel({direction='forward'}={}){
   animatePage(content,direction);
 }
 function areaActions(next,label){return `<div class="area-next"><button class="primary" data-next="${next}">${label} →</button></div>`;}
-function open(area){const previous=state.ui.currentArea;const wasOpen=!workspace.hidden;state.ui.currentArea=area;save();state.ui.notebookOpen=true;welcome.hidden=true;workspace.hidden=false;status.textContent='';const names={trip:'Your trip',gear:'Gear and packing',food:'Meals and groceries',office:'Costs and travel',dock:'Your journal'};document.querySelector('#area-label').textContent=names[area]||names.trip;
+function open(area){const previous=state.ui.currentArea;const wasOpen=!workspace.hidden;state.ui.currentArea=area;save();state.ui.notebookOpen=true;welcome.hidden=true;workspace.hidden=false;status.textContent='';
 if(area==='trip'){state.ui.started=true;save();renderPlanner({content,state,save,onDraw:focusPanel,onComplete:()=>open('dock')});}
 if(area==='gear')renderGear({content,state,save,footer:areaActions('food','Continue to meals')});
 if(area==='food')renderMeals({content,state,save,footer:areaActions('office','Continue to costs')});
@@ -65,7 +63,6 @@ function closeNotebook(){
   window.scrollTo({top:0,behavior:'instant'});
   document.querySelector('#begin-planning').focus({preventScroll:true});
 }
-document.querySelector('#my-trip').onclick=()=>open(nextArea());
 document.querySelector('#close').onclick=closeNotebook;
 document.querySelector('.brand').onclick=e=>{e.preventDefault();closeNotebook();};
 document.querySelector('#begin-planning').onclick=()=>open(nextArea());

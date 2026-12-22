@@ -24,6 +24,6 @@ with notebook(width=390,height=844) as page:
     page.locator('.route-option').first.get_by_role('button',name='Use this trip',exact=True).click()
     assert page.get_by_role('heading',name='Before booking',exact=True).is_visible()
     assert page.get_by_role('link',name='Check campsites and book with the municipality',exact=False).is_visible()
-    click(page,'Plan gear');assert page.locator('.gear-section').count()==6
+    section(page,'Gear');assert page.locator('.gear-section').count()==6
     section(page,'Journal');page.reload();assert page.locator('.selected-trip').is_visible()
 print('PASS: direct journal search, specific routes, experience checks, stale-selection block, booking next steps, optional packing, reload and responsive results')

@@ -2,11 +2,12 @@ import {missingTripFields} from './data/trip.js';
 import {animatePage,animateDisclosure} from './ui/transitions.js';
 import {renderGear} from './ui/gear.js';
 import {renderMeals} from './ui/meals.js';
+import {renderCosts} from './ui/costs.js';
 import {renderJournal} from './ui/journal.js';
 import {renderPlanner} from './planner.js';
 const KEY='boreal-bound-trip-v1';
-let state={trip:{},gear:[],gearPlan:{items:{}},mealPlan:{choices:{},exclude:[],diet:'all'},food:{},office:{},ui:{}};
-try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&typeof saved==='object'){for(const key of ['trip','food','office','ui','gearPlan','mealPlan'])if(saved[key]&&typeof saved[key]==='object'&&!Array.isArray(saved[key]))state[key]=saved[key];if(Array.isArray(saved.gear))state.gear=saved.gear.filter(i=>Number.isInteger(i)&&i>=0&&i<12);}}catch{}
+let state={trip:{},gear:[],gearPlan:{items:{}},mealPlan:{choices:{},exclude:[],diet:'all'},food:{},office:{},itineraries:{},ui:{}};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&typeof saved==='object'){for(const key of ['trip','food','office','itineraries','ui','gearPlan','mealPlan'])if(saved[key]&&typeof saved[key]==='object'&&!Array.isArray(saved[key]))state[key]=saved[key];if(Array.isArray(saved.gear))state.gear=saved.gear.filter(i=>Number.isInteger(i)&&i>=0&&i<12);}}catch{}
 for(const [parent,keys] of [['gearPlan',['items']],['mealPlan',['choices','servings','packed']]])for(const key of keys){
  if(!state[parent][key]||typeof state[parent][key]!=='object'||Array.isArray(state[parent][key]))state[parent][key]={};
 }
@@ -16,13 +17,6 @@ const welcome=document.querySelector('.welcome');
 const tripContext=()=>`<p class="trip-context">${escape(state.trip.destination||'Your destination is still open')} · ${escape(state.trip.size||'—')} people · ${escape(state.trip.days||'—')} days</p>`;
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));status.textContent='Saved.';updateWelcome();}catch{status.textContent='Your browser could not save this plan. Export a copy before leaving.';}}
-const field=(key,label,type='text',group='trip')=>`<label>${label}<input name="${key}" type="${type}" value="${escape(state[group][key])}" ${type==='number'?'min="0" max="1000000" step="any"':''}></label>`;
-function bindForm(group){
-  const form=content.querySelector('form');
-  const store=()=>{state[group]={...state[group],...Object.fromEntries(new FormData(form))};save();};
-  form.addEventListener('input',()=>{if(form.checkValidity())store();});
-  form.addEventListener('submit',e=>{e.preventDefault();if(form.reportValidity())store();});
-}
 function updateWelcome(){
   const started=state.ui.started||state.trip.name||state.trip.destination;
   const title=document.querySelector('#welcome-title');
@@ -54,7 +48,7 @@ function open(area){const previous=state.ui.currentArea;const wasOpen=!workspace
 if(area==='trip'){state.ui.started=true;save();renderPlanner({content,state,save,onDraw:focusPanel,onComplete:()=>open('dock')});}
 if(area==='gear')renderGear({content,state,save,footer:areaActions('food','Continue to meals')});
 if(area==='food')renderMeals({content,state,save,footer:areaActions('office','Continue to costs')});
-if(area==='office'){content.innerHTML=`${tripContext()}<h1>Costs</h1><p class="intro">Group estimates in CAD.</p><form>${['Transport','Permits','Rentals','Food','Other'].map(v=>field(v.toLowerCase(),v,'number','office')).join('')}<label class="wide">Transportation and booking notes<textarea name="notes">${escape(state.office.notes)}</textarea></label><button class="secondary">Save costs and logistics</button></form>${areaActions('dock','Review journal')}`;bindForm('office');}
+if(area==='office')renderCosts({content,state,save,footer:areaActions('dock','Review journal')});
 if(area==='dock')renderJournal({content,state,save,onSelect:route=>{state.trip.destination=route.name;state.trip.routeId=route.id;state.ui.destinationChosen=true;save();}});
 if(['gear','food','office'].includes(area)){
   state.ui[area+'Visited']=true;save();

@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {itineraryDays,itineraryProgress,bookingContext} from '../data/itinerary.js';
+import {costSummary} from '../data/costs.js';
+test('itineraries use calendar days and one fewer overnight, including leap years',()=>{
+ const days=itineraryDays({days:3,date:'2028-02-28'});
+ assert.deepEqual(days.map(day=>day.date),['2028-02-28','2028-02-29','2028-03-01']);
+ assert.equal(days.filter(day=>day.overnight).length,2);assert.equal(days[2].campsite,null);
+ assert.equal(itineraryDays({days:1,dateTbd:true})[0].date,null);
+ assert.equal(itineraryDays({days:0}).length,0);assert.equal(itineraryDays({days:91}).length,0);
+});
+test('bookings require reconfirmation after date or campsite changes',()=>{
+ const trip={days:3,date:'2027-07-15'};
+ const plan={days:{0:{campsite:'Site 12',booking:'booked',bookingContext:bookingContext('2027-07-15','Site 12')}}};
+ assert.equal(itineraryProgress(trip,plan).booked,1);
+ assert.equal(itineraryProgress({...trip,date:'2027-07-16'},plan).booked,0);
+ assert.equal(itineraryProgress(trip,{days:{0:{...plan.days[0],campsite:'Site 18'}}}).booked,0);
+ assert.equal(itineraryDays({...trip,days:1},plan)[0].campsite,null);
+ assert.equal(itineraryDays(trip,plan)[0].campsite,'Site 12');
+});
+test('costs separate unknown, partial and complete totals and handle zero explicitly',()=>{
+ assert.equal(costSummary({},4).perPerson,null);assert.equal(costSummary({},4).complete,false);
+ assert.equal(costSummary({transport:'125'},4).perPerson,31.25);
+ assert.equal(costSummary({transport:'125'},4).complete,false);
+ const full={transport:'125',permits:'50',rentals:'0',food:'100',other:'0'};
+ assert.deepEqual(costSummary(full,4),{entered:5,complete:true,total:275,perPerson:68.75});
+ assert.equal(costSummary({...full,other:'-2'},4).complete,false);
+ assert.equal(costSummary(full,0).perPerson,null);
+ assert.equal(costSummary({...full,food:'broken'},4).entered,4);
+});

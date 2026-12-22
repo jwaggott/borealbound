@@ -241,3 +241,14 @@ details[open]>summary::before{transform:rotate(90deg)}
 .destination-research { margin-top:25px; }
 .destination-research article { padding:16px 0; border-top:1px solid #c7b99c; }
 .selected-trip ol { padding-left:22px; }
+
+.daily-itinerary { margin-top:28px; border-top:1px solid #c7b99c; padding-top:24px; }
+.itinerary-day { margin-top:16px; }
+.itinerary-fields { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:18px 0 5px; }
+.itinerary-fields textarea { min-height:95px; }
+.cost-summary { display:grid; gap:6px; padding:18px 0; border-block:1px solid #c7b99c; margin:20px 0 25px; }
+.cost-summary span:last-child { font-size:14px; }
+@media(max-width:600px) { .itinerary-fields { grid-template-columns:1fr; } }
+#itinerary-form { display:block; }
+.itinerary-day { border-bottom:1px solid #c7b99c; padding-bottom:13px; }
+.itinerary-day > summary { padding:8px 0; }

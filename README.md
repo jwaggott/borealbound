@@ -35,6 +35,7 @@ Plans remain in the current browser. Export a backup before clearing browser sto
 `npm test` covers matching, equipment scaling, dietary exclusions, no-cook choices and grocery arithmetic. The browser checks require Python Playwright, Chromium and a running development server:
 
 ```sh
+python tests/itinerary.py
 python tests/route_first.py
 python tests/onboarding.py
 python tests/planner.py
@@ -53,3 +54,12 @@ The desk background is generated artwork. Navigation drawings and controls are l
 Commits use the repository owner’s GitHub-provided private commit address and record AI assistance in implementation messages. The original history before attribution correction is retained on `backup/before-author-correction`; the correction preserved code and timestamps.
 
 The initial questionnaire is one Trip details section. Legacy broad experience labels remain preserved until the user chooses a concrete answer; incomplete older journals can still be read and exported but must complete the required fields before generating a new shortlist. Navigation animations respect reduced-motion preferences.
+
+
+## Daily plans and costs
+
+Selecting a route opens Trip plan. Enter map-checked start and finish points, paddling distance, travel notes and overnight campsite for each day. Dates follow departure date, or remain TBD. The final day has no overnight site. These are user-entered plans, not generated navigation instructions. Booked-by-me marks are personal records; changes to the date or campsite require marking them again. No reservation is made or verified by the app.
+
+Daily notes are stored separately by route and survive reloads, switching routes and temporarily shortening a trip. Export schema version 3 includes the selected route’s source facts, dated daily plan and cost summary, alongside the original saved state. Itineraries do not force route suggestions to regenerate; changing route-matching inputs still does.
+
+Costs show a subtotal until all five categories are entered (zero is valid). A complete group estimate can be divided by group size and explicitly applied to the selected route’s cost filter. Changing routes shows a review warning rather than silently transferring those figures. Live prices and driving distances are still not fetched.

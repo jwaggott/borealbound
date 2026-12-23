@@ -21,7 +21,7 @@ function updateWelcome(){
   const description=document.querySelector('#welcome-description');
   const button=document.querySelector('#begin-planning');
   title.textContent=started?(state.trip.name||'Your trip notebook.'):'Plan a canoe trip.';
-  description.textContent=started?(state.trip.destination?`You’re planning for ${state.trip.destination}. Your gear, meals and notes are in the notebook.`:'Pick up where you left off.'):'Find a canoe trip in Ontario or Nova Scotia, then plan your gear and meals.';
+  description.textContent=started?(state.trip.destination?`You’re planning for ${state.trip.destination}. Your gear, meals and notes are in the notebook.`:'Pick up where you left off.'):'New to canoe camping? Start with your group and the time you have. Compare routes, choose one, then build a packing and meal plan.';
 
   const next=nextArea();
   button.textContent=started?(next==='trip'?'Continue planning →':'Continue to '+({gear:'gear',food:'meals',office:'costs',dock:'your journal'}[next])+' →'):'Start planning →';
@@ -29,6 +29,7 @@ function updateWelcome(){
 }
 function nextArea(){
   if(missingTripFields(state.trip).length)return 'trip';
+  if(!state.trip.routeId)return 'dock';
   if(['trip','gear','food','office','dock'].includes(state.ui.currentArea))return state.ui.currentArea;
   if(!state.ui.gearVisited)return 'gear';
   if(!state.ui.foodVisited)return 'food';

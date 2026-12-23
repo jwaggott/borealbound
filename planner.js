@@ -20,8 +20,15 @@ export function renderPlanner({content,state,save,onComplete,onDraw=()=>{}}){
    <fieldset class="wide departure-choice"><legend>Departure date</legend><div class="date-options"><label class="check-option"><input type="radio" name="dateStatus" value="known" ${dateStatus()==='known'?'checked':''} required>Choose a date</label><label class="check-option"><input type="radio" name="dateStatus" value="tbd" ${dateStatus()==='tbd'?'checked':''} required>TBD — I haven’t picked a date</label></div><label id="departure-picker" ${dateStatus()!=='known'?'hidden':''}>Departure date<input type="date" name="date" aria-label="Departure date" value="${esc(state.trip.date)}" ${dateStatus()==='known'?'required':'disabled'}></label></fieldset>
    ${input('start','Starting town or city (optional)')}`;
   const experience=experienceQuestions.map(q=>{const saved=state.trip[q.key];return `<label class="wide">${q.label}<select name="${q.key}" aria-label="${q.label}" required><option value="">Choose what applies</option>${q.options.map(([id,label])=>`<option value="${id}" ${saved===id?'selected':''}>${label}</option>`).join('')}</select></label>`;}).join('');
-  content.innerHTML=`<h1>Trip details</h1><form id="questions">${details}<div class="form-divider wide"><h2>Experience</h2></div>${experience}<div class="actions wide"><button class="primary" type="submit">Add to journal</button></div></form>`;
+  const starterHelp=`<details class="trip-start-guide" ${!state.trip.days?'open':''}><summary>Not sure where to start?</summary><p>Choose how you want to spend your time. You can change the trip length below.</p><div class="starter-options"><button type="button" data-starter-days="2"><strong>One night away</strong><span>Two days on the water. Look for a short approach and time to practise camp routines.</span></button><button type="button" data-starter-days="3"><strong>A slower weekend</strong><span>Three days. Consider staying at one campsite and exploring with lighter boats.</span></button></div><p class="starter-caution">Trip length alone does not show difficulty. Compare distance, carries, exposure and current conditions before choosing a route.</p></details>`;
+  content.innerHTML=`<h1>Trip details</h1>${starterHelp}<form id="questions">${details}<div class="form-divider wide"><h2>Experience</h2></div>${experience}<div class="actions wide"><button class="primary" type="submit">Add to journal</button></div></form>`;
   const form=content.querySelector('form');
+  content.querySelectorAll('[data-starter-days]').forEach(button=>button.addEventListener('click',()=>{
+   const days=form.querySelector('[name="days"]');
+   if(days.value&&days.value!==button.dataset.starterDays&&!window.confirm('Replace your trip length with '+button.dataset.starterDays+' days?'))return;
+   days.value=button.dataset.starterDays;storeField(days);
+   content.querySelector('.trip-start-guide').open=false;days.focus();
+  }));
   const datePicker=content.querySelector('[name="date"]');
   form.addEventListener('input',event=>storeField(event.target));
   form.addEventListener('change',event=>{

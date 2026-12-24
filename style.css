@@ -265,3 +265,12 @@ details[open]>summary::before{transform:rotate(90deg)}
 .starter-options strong { font-size: 19px; margin-bottom: 8px; }
 .starter-options span, .starter-caution { font-size: 14px; line-height: 1.6; }
 @media(max-width:600px) { .starter-options { grid-template-columns: 1fr; } }
+.planning-next { padding: 22px; margin: 22px 0; border-left: 4px solid #567252; background: #f2efdf; border-radius: 10px; }
+.planning-next h2 { margin-top: 0; }
+.route-reasons { padding: 16px; background: #f1f2e6; border-radius: 10px; margin: 18px 0; }
+.route-reasons h3 { margin-top: 0; }
+.route-comparison { margin: 24px 0; }
+.comparison-scroll { overflow-x: auto; }
+.route-comparison table { width: 100%; border-collapse: collapse; }
+.route-comparison th, .route-comparison td { padding: 12px; text-align: left; border-bottom: 1px solid #d9d3bf; vertical-align: top; }
+.route-option { scroll-margin-top: 20px; }

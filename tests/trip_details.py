@@ -6,8 +6,9 @@ with notebook(reduced_motion='no-preference') as page:
     page.get_by_label('Starting town or city (optional)',exact=True).fill('Toronto')
     page.get_by_label('Choose a date',exact=True).check()
     page.get_by_label('Departure date',exact=True).fill('2027-07-15')
+    page.evaluate('''() => {window.testAnimationDurations=[];const animate=Element.prototype.animate;Element.prototype.animate=function(frames,options){window.testAnimationDurations.push(options.duration);return animate.call(this,frames,options);};}''')
     section(page,'Journal');section(page,'Trip')
-    animations=page.locator('#content').evaluate('(el)=>el.getAnimations().map(a=>a.effect.getTiming().duration)')
+    animations=page.evaluate('window.testAnimationDurations')
     assert 220 in animations
     fill_experience(page);click(page,'Add to journal');section(page,'Journal')
     assert page.get_by_text('3 days · 2027-07-15',exact=True).is_visible()
@@ -33,7 +34,7 @@ with notebook(reduced_motion='no-preference') as page:
     page.get_by_label('TBD — I haven’t picked a date',exact=True).check()
     assert page.get_by_label('Departure date',exact=True).is_disabled()
     assert page.get_by_label('Departure date',exact=True).input_value()==''
-    click(page,'Close notebook');page.reload();click(page,'Continue planning →')
+    click(page,'Close notebook');page.reload();page.locator('#begin-planning').click();section(page,'Trip')
     assert page.get_by_label('TBD — I haven’t picked a date',exact=True).is_checked()
     section(page,'Journal');click(page,'Journal entries');assert page.get_by_text('3 days · Departure date TBD',exact=True).is_visible()
     click(page,'Send journal')

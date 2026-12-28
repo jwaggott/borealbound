@@ -3,18 +3,45 @@ import {animatePage,animateDisclosure} from './ui/transitions.js';
 import {renderGear} from './ui/gear.js';
 import {renderMeals} from './ui/meals.js';
 import {renderCosts} from './ui/costs.js';
-import {renderJournal} from './ui/journal.js';
+import {exportJournal,renderJournal} from './ui/journal.js';
 import {renderPlanner} from './planner.js';
 const KEY='boreal-bound-trip-v1';
+let lastSaved=null,saveConflict=false;
 let state={trip:{},gear:[],gearPlan:{items:{}},mealPlan:{choices:{},exclude:[],diet:'all'},food:{},office:{},itineraries:{},ui:{}};
-try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&typeof saved==='object'){for(const key of ['trip','food','office','itineraries','ui','gearPlan','mealPlan'])if(saved[key]&&typeof saved[key]==='object'&&!Array.isArray(saved[key]))state[key]=saved[key];if(Array.isArray(saved.gear))state.gear=saved.gear.filter(i=>Number.isInteger(i)&&i>=0&&i<12);}}catch{}
+try{lastSaved=localStorage.getItem(KEY);const saved=JSON.parse(lastSaved);if(saved&&typeof saved==='object'){for(const key of ['trip','food','office','itineraries','ui','gearPlan','mealPlan'])if(saved[key]&&typeof saved[key]==='object'&&!Array.isArray(saved[key]))state[key]=saved[key];if(Array.isArray(saved.gear))state.gear=saved.gear.filter(i=>Number.isInteger(i)&&i>=0&&i<12);}}catch{}
 for(const [parent,keys] of [['gearPlan',['items']],['mealPlan',['choices','servings','packed']]])for(const key of keys){
  if(!state[parent][key]||typeof state[parent][key]!=='object'||Array.isArray(state[parent][key]))state[parent][key]={};
 }
 if(!Array.isArray(state.mealPlan.exclude))state.mealPlan.exclude=[];
 const workspace=document.querySelector('#workspace'),content=document.querySelector('#content'),status=document.querySelector('#status');
 const welcome=document.querySelector('.welcome');
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));status.textContent='Saved.';updateWelcome();}catch{status.textContent='Your browser could not save this plan. Export a copy before leaving.';}}
+function showSaveConflict(){
+ if(saveConflict)return;
+ saveConflict=true;
+ const dialog=document.createElement('dialog');
+ dialog.className='save-conflict-dialog';
+ dialog.setAttribute('aria-labelledby','save-conflict-title');
+ dialog.innerHTML='<h2 id="save-conflict-title">Your journal changed in another tab</h2><p>This tab has paused saving to protect the newer journal. Download this tab’s copy if you need it, then load the latest saved version.</p><div class="actions"><button id="download-tab-copy" class="secondary">Download this tab’s copy</button><button id="load-latest-journal" class="primary">Load latest journal</button></div>';
+ document.body.append(dialog);
+ dialog.addEventListener('cancel',event=>event.preventDefault());
+ dialog.querySelector('#download-tab-copy').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(exportJournal(state),null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='boreal-bound-tab-copy.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+ dialog.querySelector('#load-latest-journal').onclick=()=>location.reload();
+ dialog.showModal();
+}
+function save(){
+ if(saveConflict)return;
+ try{
+  if(localStorage.getItem(KEY)!==lastSaved){showSaveConflict();return;}
+  const next=JSON.stringify(state);localStorage.setItem(KEY,next);lastSaved=next;
+  status.textContent='Saved.';updateWelcome();
+ }catch{status.textContent='Your browser could not save this plan. Export a copy before leaving.';}
+}
+window.addEventListener('storage',event=>{
+ if(event.storageArea===localStorage&&(event.key===KEY||event.key===null)&&event.newValue!==lastSaved)showSaveConflict();
+});
 function updateWelcome(){
   const started=state.ui.started||state.trip.name||state.trip.destination;
   const title=document.querySelector('#welcome-title');

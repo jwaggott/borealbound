@@ -274,3 +274,8 @@ details[open]>summary::before{transform:rotate(90deg)}
 .route-comparison table { width: 100%; border-collapse: collapse; }
 .route-comparison th, .route-comparison td { padding: 12px; text-align: left; border-bottom: 1px solid #d9d3bf; vertical-align: top; }
 .route-option { scroll-margin-top: 20px; }
+
+.save-conflict-dialog { width: min(520px, calc(100vw - 40px)); box-sizing: border-box; padding: 28px; border: 1px solid #b8b29f; border-radius: 12px; background: #fffdf6; color: #243a30; }
+.save-conflict-dialog::backdrop { background: rgb(25 39 30 / 55%); }
+.save-conflict-dialog h2 { margin-top: 0; }
+.save-conflict-dialog .actions { flex-wrap: wrap; }

@@ -28,13 +28,14 @@ Published durations and explicit carry limits affect the shortlist; camping styl
 
 Meal quantities are original starter cooking estimates, not nutritional prescriptions. Packaged ingredient labels, dietary needs, quantities, storage and cooking directions need review by the group. Equipment quantities are planning suggestions, not confirmation of legal compliance or readiness.
 
-Plans remain in the current browser. Export a backup before clearing browser storage. Earlier category checkmarks and meal notes are preserved; users confirm individual equipment quantities in the new packing plan. The export includes entered data, itemized equipment, the current menu and aggregated groceries. No file upload or document import is required.
+Plans remain in the current browser. When another tab changes the journal, the older tab pauses saving and offers a recovery download before loading the latest copy. Export a backup before clearing browser storage. Earlier category checkmarks and meal notes are preserved; users confirm individual equipment quantities in the new packing plan. The export includes entered data, itemized equipment, the current menu and aggregated groceries. No file upload or document import is required.
 
 ## Verification
 
 `npm test` covers matching, equipment scaling, dietary exclusions, no-cook choices and grocery arithmetic. The browser checks require Python Playwright, Chromium and a running development server:
 
 ```sh
+python tests/save_conflict.py
 python tests/review.py
 python tests/report.py
 python tests/itinerary.py

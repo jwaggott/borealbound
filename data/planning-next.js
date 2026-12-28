@@ -1,0 +1,19 @@
+import {missingTripFields} from './trip.js';
+import {routes} from './routes.js';
+import {itineraryProgress} from './itinerary.js';
+import {costSummary} from './costs.js';
+import {selectedRouteReview,costReviewReasons} from './review.js';
+
+export function journalNextStep(state) {
+  const trip=state.trip || {};
+  if (missingTripFields(trip).length) return {title:'Tell us about your trip',text:'Add your group size, time on the water and experience to start comparing routes.',area:'trip',action:'Complete trip details'};
+  const route=routes.find(candidate=>candidate.id===trip.routeId);
+  if (!route) return {title:'Choose a route before packing',text:'Compare published distance, carries and access. Choose a route, then build the gear and meal plan around it.'};
+  if (selectedRouteReview(state).length) return {title:'Recheck your selected route',text:'Trip details or research have changed. Review the warnings before continuing with this route.',view:'plan',action:'Review route changes'};
+  const itinerary=itineraryProgress(trip,state.itineraries?.[route.id]);
+  if (itinerary.campsites<itinerary.nights) return {title:'Plan your overnight stops',text:`${itinerary.campsites} of ${itinerary.nights} overnight sites entered. Use current maps and campsite information to choose each stop.`,view:'plan',action:'Plan overnight stops'};
+  if (!state.ui?.gearVisited) return {title:'Review equipment needs',text:'Check the shared and personal equipment for your route before arranging rentals or packing.',area:'gear',action:'Review equipment'};
+  if (!state.ui?.foodVisited) return {title:'Review the suggested menu',text:'The starter menu is a suggestion. Check meals, dietary requirements and quantities for your group.',area:'food',action:'Review meals'};
+  if (!costSummary(state.office,trip.size).complete || costReviewReasons(state.office,trip).length) return {title:'Complete your cost estimate',text:'Review transport, permits, rentals, food and other costs. Enter zero only where no cost is expected.',area:'office',action:'Review costs'};
+  return {title:'Review your trip before booking',text:'Recheck dates, campsites, access and current conditions. Filled-in planning sections do not confirm suitability or availability.',view:'plan',action:'Review trip plan'};
+}

@@ -1,3 +1,4 @@
+import {journalNextStep} from '../data/planning-next.js';
 import {emptySearchHelp} from '../data/search-help.js';
 import {missingTripFields,experienceLabel,departureLabel} from '../data/trip.js';
 import {preferenceAnswers,estimateContext,routeEstimate,filterEstimatedRoutes} from '../data/route-filters.js';
@@ -42,8 +43,8 @@ export function renderJournal({content,state,save,onSelect}){
   const researchChanged=sent&&state.ui.routeCollectionVersion!==ROUTE_COLLECTION_VERSION;
   const requestedView=state.ui.journalView||'review';
   const view=requestedView==='plan'&&chosen?'plan':requestedView==='results'&&sent?'results':'review';
-  const nextStep=!ready?{title:'Tell us about your trip',text:'Add your group size, time on the water and experience to start comparing routes.',area:'trip',action:'Complete trip details'}:!chosen?{title:'Choose a route before packing',text:'Compare published distance, carries and access. Choose a route, then build the gear and meal plan around it.',area:null,action:''}:progress.packed<progress.total?{title:'Build your packing plan',text:'Review the shared and personal equipment for your chosen route.',area:'gear',action:'Review equipment'}:{title:'Plan the meals',text:'Choose meals and check quantities for your group before making the grocery list.',area:'food',action:'Plan meals'};
-  const nextStepPanel=`<section class="planning-next"><h2>${nextStep.title}</h2><p>${nextStep.text}</p>${nextStep.area?`<button class="secondary" data-next="${nextStep.area}">${nextStep.action} →</button>`:''}</section>`;
+  const nextStep=journalNextStep(state);
+  const nextStepPanel=`<section class="planning-next"><h2>${nextStep.title}</h2><p>${nextStep.text}</p>${nextStep.area?`<button class="secondary" data-next="${nextStep.area}">${nextStep.action} →</button>`:nextStep.view?`<button class="secondary" data-journal-view="${nextStep.view}">${nextStep.action} →</button>`:''}</section>`;
   const sendPanel=`<div class="journal-send"><div><h2>${sent?'Refresh trip suggestions':'Find trips'}</h2>${ready?'':'<p>Complete these Trip entries first: '+missing.join(', ')+'.</p>'}</div><button class="primary" id="send-journal" ${ready?'':'disabled'}>Send journal <span aria-hidden="true">→</span></button></div>`;
   content.innerHTML=`<h1>${e(state.trip.name||(chosen&&view==='plan'?'Your trip plan':'Journal'))}</h1>
    <nav class="section-nav" aria-label="Journal views"><button data-journal-view="review" ${view==='review'?'aria-current="page"':''}>Journal entries</button>${sent?`<button data-journal-view="results" ${view==='results'?'aria-current="page"':''}>Trip suggestions</button>`:''}${chosen?`<button data-journal-view="plan" ${view==='plan'?'aria-current="page"':''}>Trip plan</button>`:''}</nav>

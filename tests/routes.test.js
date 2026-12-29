@@ -57,3 +57,14 @@ test('recorded carry history orders routes without excluding all unfamiliar carr
  const matched=matchRoutes({region:'Ontario',days:2,portageExperience:'carry-none'}).matches;
  assert.equal(matched[0].route.id,'herb-ernest-gun-raven');assert.equal(matched.length,6);
 });
+
+test('short-carry preferences do not rank missing carry measurements as zero',()=>{
+ const result=matchRoutes({region:'Anywhere in Canada',days:3,portages:'Some short carries'});
+ const unknown=result.matches.findIndex(({route})=>!Number.isFinite(route.planning.longestPortageM));
+ assert.ok(unknown>=0);
+ assert.ok(result.matches.slice(unknown).every(({route})=>!Number.isFinite(route.planning.longestPortageM)));
+ const route=result.matches[unknown].route;
+ assert.ok(routeExperienceChecks(route,{portageExperience:'carry-1000-1999'}).some(note=>note.includes('unavailable')));
+ const malformed=matchRoutes({region:'Ontario',days:2,maxPortageM:false});
+ assert.ok(malformed.matches.length>0);
+});

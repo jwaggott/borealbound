@@ -1,3 +1,4 @@
+import {nonNegativeNumber} from './numbers.js';
 import {publishedRoutes} from './published-routes.js';
 // Source facts are kept separate from editorial matching tags. No live availability data.
 const destinationProfiles = [
@@ -53,7 +54,7 @@ export function matchRoutes(answers, catalogue = routes) {
   if(answers.water==='Rivers')return {matches:[],notes:['River-focused itineraries have not been researched for this collection. Your river preference is saved.']};
   if(answers.season==='Winter')return {matches:[],notes:['This collection covers open-water trips. Winter paddling has not been researched.']};
   const carryValue=answers.maxPortageM;
-  const carryLimit=carryValue!==undefined&&carryValue!==null&&carryValue!==''&&Number.isFinite(Number(carryValue))?Math.max(0,Number(carryValue)):null;
+  const carryLimit=nonNegativeNumber(carryValue);
   const avoidCarries=answers.portages==='Avoid portages'||carryLimit===0;
   const requestedDays=Number(answers.days)||null;
   if(avoidCarries||carryLimit!==null)notes.push('Only options with published carry information meeting your preference are included. Unknown carry lengths are not treated as zero.');
@@ -70,7 +71,7 @@ export function matchRoutes(answers, catalogue = routes) {
     if(requestedDays&&duration&&(requestedDays<duration[0]||requestedDays>duration[1]))continue;
     const reasons=[`In your selected region: ${route.province}.`,'Lake-based paddling; check the specific waters and conditions.'];
     let score=0;
-    if(answers.portages==='Some short carries'){score-=Math.ceil((planning?.longestPortageM||0)/250);}
+    if(answers.portages==='Some short carries'&&Number.isFinite(planning?.longestPortageM)){score-=Math.ceil(planning.longestPortageM/250);}
     if(requestedDays&&duration){score+=3;reasons.push(`Published outline fits your ${requestedDays}-day window.`);}
     const pastCarry=recordedCarryLimit(answers.portageExperience);
     if(pastCarry!==undefined&&planning?.longestPortageM>pastCarry)score-=Math.min(4,Math.ceil((planning.longestPortageM-pastCarry)/250));
@@ -81,7 +82,13 @@ export function matchRoutes(answers, catalogue = routes) {
     }
     matches.push({route,reasons,score});
   }
-  matches.sort((a,b)=>b.score-a.score||a.route.name.localeCompare(b.route.name));
+  matches.sort((a,b)=>{
+    if(answers.portages==='Some short carries'){
+      const knownA=Number.isFinite(a.route.planning?.longestPortageM),knownB=Number.isFinite(b.route.planning?.longestPortageM);
+      if(knownA!==knownB)return knownA?-1:1;
+    }
+    return b.score-a.score||a.route.name.localeCompare(b.route.name);
+  });
   return {matches,destinations,notes};
 }
 
@@ -94,6 +101,7 @@ export function routeExperienceChecks(route,trip={}){
  if(pastDays===0)checks.push('You have not recorded a completed canoe trip. Plan practice paddles and review this itinerary with an experienced trip leader.');
  else if(pastDays!==undefined&&Number(trip.days)>pastDays)checks.push('This plan is longer than the longest trip range you recorded. Review daily travel and rest days before choosing it.');
  if(pastCarry!==undefined&&Number.isFinite(route.planning?.longestPortageM)&&route.planning.longestPortageM>pastCarry)checks.push(`The published longest carry (${route.planning.longestPortageM} m) exceeds the portage range you recorded. Review the carry, load and group support.`);
+ if(route.planning?.portageRequired&&!Number.isFinite(route.planning.longestPortageM))checks.push('The published longest carry is unavailable. Check current map measurements before comparing the route with your carry limit or experience.');
  if(pastCarry===undefined&&route.planning?.portageRequired)checks.push('Your portage history is uncertain. Review the published carries before choosing this route.');
  if(!checks.length)checks.push('Your recorded experience does not establish suitability. Review wind, navigation, daily distance and the needs of everyone in the group.');
  return checks;

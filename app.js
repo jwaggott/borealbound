@@ -1,3 +1,4 @@
+import {planReviewContext,planReviewed} from './data/plan-reviews.js';
 import {missingTripFields} from './data/trip.js';
 import {animatePage,animateDisclosure} from './ui/transitions.js';
 import {renderGear} from './ui/gear.js';
@@ -36,7 +37,7 @@ function save(){
  try{
   if(localStorage.getItem(KEY)!==lastSaved){showSaveConflict();return;}
   const next=JSON.stringify(state);localStorage.setItem(KEY,next);lastSaved=next;
-  status.textContent='Saved.';updateWelcome();
+  status.textContent='Saved.';updateWelcome();updateReviewControls();
  }catch{status.textContent='Your browser could not save this plan. Export a copy before leaving.';}
 }
 window.addEventListener('storage',event=>{
@@ -69,11 +70,13 @@ function focusPanel({direction='forward'}={}){
   if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
   animatePage(content,direction);
 }
-function areaActions(next,label){return `<div class="area-next"><button class="primary" data-next="${next}">${label} →</button></div>`;}
+function reviewStatus(type){return state.ui.planReviews?.[type]&&!planReviewed(state,type)?`Trip or ${type==='gear'?'equipment':'meal'} details changed since your last review.`:'';}
+function updateReviewControls(){content.querySelectorAll('[data-plan-review]').forEach(input=>{input.checked=planReviewed(state,input.dataset.planReview);const notice=content.querySelector(`[data-review-status="${input.dataset.planReview}"]`);if(notice)notice.textContent=reviewStatus(input.dataset.planReview);});}
+function areaActions(next,label,review){return `<div class="area-next">${review?`<label class="check-option"><input type="checkbox" data-plan-review="${review}" ${planReviewed(state,review)?'checked':''}>${review==='gear'?'I’ve reviewed the equipment quantities and arrangements':'I’ve reviewed the menu, portions and dietary needs'}</label><span class="form-note" data-review-status="${review}" role="status">${reviewStatus(review)}</span>`:''}<button class="primary" data-next="${next}">${label} →</button></div>`;}
 function open(area){const previous=state.ui.currentArea;const wasOpen=!workspace.hidden;state.ui.currentArea=area;save();state.ui.notebookOpen=true;welcome.hidden=true;workspace.hidden=false;status.textContent='';
 if(area==='trip'){state.ui.started=true;save();renderPlanner({content,state,save,onDraw:focusPanel,onComplete:()=>open('dock')});}
-if(area==='gear')renderGear({content,state,save,footer:areaActions('food','Continue to meals')});
-if(area==='food')renderMeals({content,state,save,footer:areaActions('office','Continue to costs')});
+if(area==='gear')renderGear({content,state,save,footer:()=>areaActions('food','Continue to meals','gear')});
+if(area==='food')renderMeals({content,state,save,footer:()=>areaActions('office','Continue to costs','food')});
 if(area==='office')renderCosts({content,state,save,footer:areaActions('dock','Review journal')});
 if(area==='dock')renderJournal({content,state,save,onSelect:route=>{state.trip.destination=route.name;state.trip.routeId=route.id;state.ui.destinationChosen=true;save();}});
 if(['gear','food','office'].includes(area)){
@@ -97,6 +100,7 @@ document.querySelector('#begin-planning').onclick=()=>open(nextArea());
 updateWelcome();
 
 
+content.addEventListener('change',event=>{const input=event.target;if(!input.dataset.planReview)return;state.ui.planReviews??={};if(input.checked)state.ui.planReviews[input.dataset.planReview]=planReviewContext(state,input.dataset.planReview);else delete state.ui.planReviews[input.dataset.planReview];save();});
 content.addEventListener('click',event=>{const button=event.target.closest('[data-next]');if(button)open(button.dataset.next);});
 if((state.ui.started||state.trip.destination)&&state.ui.notebookOpen!==false)open(nextArea());
 

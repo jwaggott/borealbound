@@ -1,3 +1,4 @@
+import {planReviewed} from './plan-reviews.js';
 import {missingTripFields} from './trip.js';
 import {routes} from './routes.js';
 import {itineraryProgress,itineraryDays} from './itinerary.js';
@@ -16,8 +17,8 @@ export function journalNextStep(state) {
   const missingTravel=days.find(day=>!day.start.trim()||!day.finish.trim());
   if (itinerary.campsites<itinerary.nights) return {title:'Plan your overnight stops',text:`${itinerary.campsites} of ${itinerary.nights} overnight sites entered. Use current maps and campsite information to choose each stop.`,view:'plan',action:'Plan overnight stops',focus:{day:missingCamp.day-1,field:'campsite'}};
   if (itinerary.travelDays<itinerary.days) return {title:'Map out each day’s travel',text:`${itinerary.travelDays} of ${itinerary.days} days have a start and finish. Use a current map to connect the launch, overnight stops and take-out, allowing time for portages and breaks.`,view:'plan',action:'Plan daily travel',focus:{day:missingTravel.day-1,field:missingTravel.start.trim()?'finish':'start'}};
-  if (!state.ui?.gearVisited) return {title:'Review equipment needs',text:'Check the shared and personal equipment for your route before arranging rentals or packing.',area:'gear',action:'Review equipment'};
-  if (!state.ui?.foodVisited) return {title:'Review the suggested menu',text:'The starter menu is a suggestion. Check meals, dietary requirements and quantities for your group.',area:'food',action:'Review meals'};
+  if (!planReviewed(state,'gear')) return {title:'Review equipment needs',text:'Check the shared and personal equipment for your route before arranging rentals or packing.',area:'gear',action:'Review equipment'};
+  if (!planReviewed(state,'food')) return {title:'Review the suggested menu',text:'The starter menu is a suggestion. Check meals, dietary requirements and quantities for your group.',area:'food',action:'Review meals'};
   if (!costSummary(state.office,trip.size).complete || costReviewReasons(state.office,trip).length) return {title:'Complete your cost estimate',text:'Review transport, permits, rentals, food and other costs. Enter zero only where no cost is expected.',area:'office',action:'Review costs'};
   return {title:'Review your trip before booking',text:'Recheck dates, campsites, access and current conditions. Filled-in planning sections do not confirm suitability or availability.',view:'plan',action:'Review trip plan'};
 }

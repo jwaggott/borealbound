@@ -40,6 +40,7 @@ python tests/review.py
 python tests/report.py
 python tests/itinerary.py
 python tests/planning_guidance.py
+python tests/plan_reviews.py
 python tests/route_first.py
 python tests/onboarding.py
 python tests/planner.py
@@ -89,3 +90,7 @@ The JSON export includes additive `generatedPlan.review.route` and `generatedPla
 Run npm ci, npm run check, npm test and npm run build. The dist directory contains a standalone publishable app with bundled JavaScript and content-versioned styles; server code, tests and dependencies are excluded. Source modules remain available for debugging.
 
 Check Boreal Bound runs unit checks and browser journeys against that exact static build on the public GitHub repository. Publish Boreal Bound is prepared to deploy the successful main-branch run’s artifact after the checks pass. The repository currently keeps branch publication because the connected integration cannot change Pages settings; selecting GitHub Actions under Settings > Pages enables artifact publication without changing the public URL. Until then, the deployment workflow skips and the existing branch site stays active. A manual Check Boreal Bound run on main can repeat the release. Browser checks accept CHROMIUM_PATH and BOREAL_URL for other local installations. No paid API or external account is used in these tests.
+
+## Equipment and menu reviews
+
+Opening a section does not mark it reviewed. The equipment and meal pages each offer an explicit review checkbox. Relevant trip, quantity, arrangement, menu, portion, ingredient-exclusion or recipe changes make that review outdated while retaining the entered plan. Packing counts and grocery checkmarks do not invalidate the planning review. The journal’s next action and both readable/JSON exports use the same review status. These reviews record the planner’s acknowledgement, not a readiness or safety assessment.

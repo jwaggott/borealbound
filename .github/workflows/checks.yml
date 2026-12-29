@@ -37,7 +37,7 @@ jobs:
         run: |
           python -m http.server 4190 --directory dist > /tmp/boreal-browser-server.log 2>&1 &
           curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 --max-time 2 http://localhost:4190/ > /dev/null
-          for flow in onboarding route_first trip_details planner smoke published_routes itinerary planning_guidance notebook report review save_conflict; do
+          for flow in onboarding route_first trip_details planner smoke published_routes itinerary planning_guidance plan_reviews notebook report review save_conflict; do
             python "tests/$flow.py"
           done
       - uses: actions/upload-artifact@v4

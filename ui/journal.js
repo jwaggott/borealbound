@@ -1,3 +1,4 @@
+import {planReviewReasons} from '../data/plan-reviews.js';
 import {journalNextStep} from '../data/planning-next.js';
 import {emptySearchHelp} from '../data/search-help.js';
 import {missingTripFields,experienceLabel,departureLabel} from '../data/trip.js';
@@ -26,7 +27,7 @@ export function journalInput(state){
 export const journalSignature=state=>JSON.stringify(journalInput(state));
 export function exportJournal(state){
  const {people,days}=groupNumbers(state.trip);
- return {...state,version:3,generatedPlan:{review:{route:selectedRouteReview(state),costs:costReviewReasons(state.office,state.trip)},selectedRoute:routes.find(route=>route.id===state.trip.routeId)||null,itinerary:state.trip.routeId?itineraryDays(state.trip,state.itineraries?.[state.trip.routeId]):[],costs:costSummary(state.office,state.trip.size),equipment:allGear.map(item=>({id:item.id,name:item.name,needed:gearQuantity(item,state.trip,state.gearPlan),packed:Number(state.gearPlan.items?.[item.id]?.packed||0),why:item.why,...state.gearPlan.items?.[item.id]})),meals:Array.from({length:days},(_,day)=>({day:day+1,meals:mealSlots.map(slot=>{const recipe=getMeal(state.mealPlan,day,slot);return {slot,recipe:recipe?.name||null,people:mealServings(state.mealPlan,`${day}-${slot}`,people)};})})),groceries:groceryList(state.mealPlan,people,days)}};
+ return {...state,version:3,generatedPlan:{review:{route:selectedRouteReview(state),costs:costReviewReasons(state.office,state.trip),equipment:planReviewReasons(state,'gear'),meals:planReviewReasons(state,'food')},selectedRoute:routes.find(route=>route.id===state.trip.routeId)||null,itinerary:state.trip.routeId?itineraryDays(state.trip,state.itineraries?.[state.trip.routeId]):[],costs:costSummary(state.office,state.trip.size),equipment:allGear.map(item=>({id:item.id,name:item.name,needed:gearQuantity(item,state.trip,state.gearPlan),packed:Number(state.gearPlan.items?.[item.id]?.packed||0),why:item.why,...state.gearPlan.items?.[item.id]})),meals:Array.from({length:days},(_,day)=>({day:day+1,meals:mealSlots.map(slot=>{const recipe=getMeal(state.mealPlan,day,slot);return {slot,recipe:recipe?.name||null,people:mealServings(state.mealPlan,`${day}-${slot}`,people)};})})),groceries:groceryList(state.mealPlan,people,days)}};
 }
 export function renderJournal({content,state,save,onSelect}){
  function draw(transition=false){

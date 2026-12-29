@@ -1,3 +1,4 @@
+import {planReviewContext} from '../data/plan-reviews.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {journalNextStep} from '../data/planning-next.js';
@@ -25,6 +26,6 @@ test('overnight stops precede optional equipment and menu review',()=>{
  assert.deepEqual(journalNextStep(state).focus,{day:0,field:'start'});
  state.itineraries[route.id].days={0:{start:'Launch',finish:'Camp',campsite:'Example site'},1:{start:'Camp',finish:'Take-out'}};
  assert.equal(journalNextStep(state).area,'gear');
- state.ui.gearVisited=true;assert.equal(journalNextStep(state).area,'food');
- state.ui.foodVisited=true;assert.equal(journalNextStep(state).area,'office');
+ state.ui.planReviews={gear:planReviewContext(state,'gear')};assert.equal(journalNextStep(state).area,'food');
+ state.ui.planReviews.food=planReviewContext(state,'food');assert.equal(journalNextStep(state).area,'office');
 });

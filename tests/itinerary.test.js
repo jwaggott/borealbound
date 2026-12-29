@@ -37,3 +37,8 @@ test('travel progress requires both ends and distinguishes missing distances fro
  assert.equal(itineraryProgress(trip,{}).distanceDays,0);
  assert.equal(itineraryProgress(trip,{days:{0:{start:'  ',finish:'Camp'}}}).travelDays,0);
 });
+
+test('malformed saved paddling distances stay unknown instead of becoming zero',()=>{
+ for(const value of [null,false,[],{},'  ',-1,1001,'NaN'])assert.equal(itineraryDays({days:1},{days:{0:{distanceKm:value}}})[0].distanceKm,null);
+ assert.equal(itineraryDays({days:1},{days:{0:{distanceKm:0}}})[0].distanceKm,0);
+});

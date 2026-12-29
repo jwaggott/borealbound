@@ -56,8 +56,8 @@ function updateWelcome(){
 }
 function nextArea(){
   if(missingTripFields(state.trip).length)return 'trip';
-  if(!state.trip.routeId)return 'dock';
   if(['trip','gear','food','office','dock'].includes(state.ui.currentArea))return state.ui.currentArea;
+  if(!state.trip.routeId)return 'dock';
   if(!state.ui.gearVisited)return 'gear';
   if(!state.ui.foodVisited)return 'food';
   if(!state.ui.officeVisited)return 'office';

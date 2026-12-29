@@ -1,4 +1,4 @@
-const numberOrUnknown=value=>value!==''&&value!==null&&value!==undefined&&Number.isFinite(Number(value))&&Number(value)>=0?Number(value):null;
+import {nonNegativeNumber as numberOrUnknown} from './numbers.js';
 export function preferenceAnswers(trip,preferences={}){
  const {season,flexibility,maxDrive,...core}=trip;
  return {...core,region:preferences.region||trip.region||'Ontario',water:preferences.water||trip.water||'Either',campstyle:preferences.campstyle||trip.campstyle||'Either',portages:preferences.portages||trip.portages||'Not sure',maxPortageM:preferences.maxPortageM??trip.maxPortageM??''};

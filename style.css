@@ -279,3 +279,8 @@ details[open]>summary::before{transform:rotate(90deg)}
 .save-conflict-dialog::backdrop { background: rgb(25 39 30 / 55%); }
 .save-conflict-dialog h2 { margin-top: 0; }
 .save-conflict-dialog .actions { flex-wrap: wrap; }
+
+.area-next:has([data-plan-review]) { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+.area-next [data-review-status] { grid-column: 1; grid-row: 2; }
+.area-next:has([data-plan-review]) .primary { grid-column: 2; grid-row: 1 / span 2; }
+@media(max-width:700px) { .area-next:has([data-plan-review]) { grid-template-columns: 1fr; } .area-next:has([data-plan-review]) .primary { grid-column: 1; grid-row: 3; } }

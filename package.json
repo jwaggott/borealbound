@@ -7,7 +7,8 @@
     "start": "node server.js",
     "check": "node --check app.js && node --check planner.js && node --check server.js && node --check data/routes.js && node --check data/equipment.js && node --check data/meals.js && node --check ui/gear.js && node --check ui/meals.js && node --check ui/journal.js && node --check data/published-routes.js && node --check data/trip.js && node --check data/route-filters.js && node --check ui/transitions.js && node --check ui/report.js && node --check ui/itinerary.js && node --check ui/costs.js && node --check data/itinerary.js && node --check data/costs.js && node --check data/review.js && node --check data/planning-next.js && node --check data/search-help.js && node --check scripts/build-pages.mjs && node --check scripts/check-build.mjs && node --check data/numbers.js && node --check data/plan-reviews.js",
     "test": "node --test tests/*.test.js",
-    "build": "node scripts/build-pages.mjs && node scripts/check-build.mjs"
+    "build": "node scripts/build-pages.mjs && node scripts/check-build.mjs",
+    "prestart": "npm run build"
   },
   "devDependencies": {
     "esbuild": "^0.25.12"

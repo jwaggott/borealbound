@@ -75,8 +75,8 @@ function updateReviewControls(){content.querySelectorAll('[data-plan-review]').f
 function areaActions(next,label,review){return `<div class="area-next">${review?`<label class="check-option"><input type="checkbox" data-plan-review="${review}" ${planReviewed(state,review)?'checked':''}>${review==='gear'?'I’ve reviewed the equipment quantities and arrangements':'I’ve reviewed the menu, portions and dietary needs'}</label><span class="form-note" data-review-status="${review}" role="status">${reviewStatus(review)}</span>`:''}<button class="primary" data-next="${next}">${label} →</button></div>`;}
 function open(area){const previous=state.ui.currentArea;const wasOpen=!workspace.hidden;state.ui.currentArea=area;save();state.ui.notebookOpen=true;welcome.hidden=true;workspace.hidden=false;status.textContent='';
 if(area==='trip'){state.ui.started=true;save();renderPlanner({content,state,save,onDraw:focusPanel,onComplete:()=>open('dock')});}
-if(area==='gear')renderGear({content,state,save,footer:()=>areaActions('food','Continue to meals','gear')});
-if(area==='food')renderMeals({content,state,save,footer:()=>areaActions('office','Continue to costs','food')});
+if(area==='gear')renderGear({content,state,save,footer:areaActions('food','Continue to meals','gear'),onDraw:updateReviewControls});
+if(area==='food')renderMeals({content,state,save,footer:areaActions('office','Continue to costs','food'),onDraw:updateReviewControls});
 if(area==='office')renderCosts({content,state,save,footer:areaActions('dock','Review journal')});
 if(area==='dock')renderJournal({content,state,save,onSelect:route=>{state.trip.destination=route.name;state.trip.routeId=route.id;state.ui.destinationChosen=true;save();}});
 if(['gear','food','office'].includes(area)){

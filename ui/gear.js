@@ -1,6 +1,6 @@
 import {gearSections,allGear,gearQuantity,gearProgress,groupNumbers,gearSources} from '../data/equipment.js';
 import {escape as e,sourceLinks} from './shared.js';
-export function renderGear({content,state,save,footer=''}) {
+export function renderGear({content,state,save,footer='',onDraw=()=>{}}) {
  const plan=state.gearPlan;
  const {people}=groupNumbers(state.trip);
  function sectionProgress(section){return section.items.filter(([id])=>{const item=allGear.find(i=>i.id===id);return gearQuantity(item,state.trip,plan)>0&&Number(plan.items?.[id]?.packed||0)>=gearQuantity(item,state.trip,plan);}).length;}
@@ -14,7 +14,7 @@ export function renderGear({content,state,save,footer=''}) {
    <p id="packing-progress" class="section-status" role="status">${progress.packed} of ${progress.total} item quantities packed</p>
    ${gearSections.map((section,index)=>`<details class="gear-section" ${index===0?'open':''}><summary><span>${section.title}</span><small data-count="${section.id}">${sectionProgress(section)} of ${sectionTotal(section)} packed</small></summary><p class="section-description">${section.description}</p>${section.items.map(([id])=>{const item=allGear.find(i=>i.id===id);const value=plan.items?.[id]||{};const needed=gearQuantity(item,state.trip,plan);return `<article class="gear-item"><h3>${item.name}</h3><details class="item-guidance"><summary>Why this item?</summary><p>${item.why}</p><p class="quantity-basis">Quantity: ${item.basis==='person'?'one per person':item.basis==='canoe'?'one per canoe':item.basis==='tent'?'group size divided by tent capacity':'one shared arrangement for the group'}.</p></details><div class="gear-controls"><label>Quantity needed<input data-item="${id}" data-field="needed" aria-label="${item.name} quantity needed" type="number" min="0" max="1000" step="1" value="${needed}"></label><label>Quantity packed<input data-item="${id}" data-field="packed" aria-label="${item.name} quantity packed" type="number" min="0" max="1000" step="1" value="${e(value.packed||0)}"></label><label>How you’ll get it<select data-item="${id}" data-field="source" aria-label="${item.name} arrangement">${['Not arranged','Already own','Borrow','Rent','Buy','Not needed'].map(v=>`<option ${value.source===v?'selected':''}>${v}</option>`).join('')}</select></label></div><details class="item-assignment"><summary>Assign or add a note</summary><label>Who is bringing it?<input data-item="${id}" data-field="owner" aria-label="${item.name} owner" value="${e(value.owner)}" maxlength="200"></label></details></article>`;}).join('')}</details>`).join('')}
    ${state.gear.length?'<details class="legacy-notes"><summary>Previous checklist</summary><p>Your earlier category checkmarks are preserved in your saved journal. Confirm the individual items above before treating them as packed.</p></details>':''}
-   <details class="planning-sources"><summary>How to use this list</summary><p>Quantities are starting suggestions, not confirmation of legal compliance or readiness. Fuel, water, clothing and emergency arrangements require route-specific planning and appropriate skills.</p>${sourceLinks(gearSources)}</details>${typeof footer==='function'?footer():footer}`;
+   <details class="planning-sources"><summary>How to use this list</summary><p>Quantities are starting suggestions, not confirmation of legal compliance or readiness. Fuel, water, clothing and emergency arrangements require route-specific planning and appropriate skills.</p>${sourceLinks(gearSources)}</details>${footer}`;
   if(settingsOpen)content.querySelector('.planning-settings').open=true;
   if(expanded.length)content.querySelectorAll('.gear-section').forEach((d,i)=>d.open=Boolean(expanded[i]));
   for(const [selector,key] of [['#canoe-count','canoes'],['#tent-capacity','tentCapacity']])content.querySelector(selector).onchange=event=>{if(!event.target.reportValidity())return;plan[key]=Number(event.target.value);save();draw();};
@@ -27,6 +27,7 @@ export function renderGear({content,state,save,footer=''}) {
    save();const p=gearProgress(state.trip,plan);content.querySelector('#packing-progress').textContent=`${p.packed} of ${p.total} item quantities packed`;
    gearSections.forEach(section=>{content.querySelector(`[data-count="${section.id}"]`).textContent=`${sectionProgress(section)} of ${sectionTotal(section)} packed`;});
   }));
+  onDraw();
  }
  draw();
 }

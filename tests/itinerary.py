@@ -8,8 +8,11 @@ with notebook(width=390,height=844) as page:
     page.get_by_label('Day 1 start',exact=True).fill('Our launch')
     page.get_by_label('Night 1 campsite',exact=True).fill('Site 12')
     page.get_by_label('Night 1 booking status',exact=True).select_option('booked')
-    assert page.locator('#itinerary-progress').inner_text()=='1 of 2 overnight sites entered · 1 marked booked'
+    assert page.locator('#itinerary-progress').inner_text()=='0 of 3 days mapped · 1 of 2 overnight sites entered · 1 marked booked'
+    page.get_by_label('Day 1 finish',exact=True).fill('Site 12')
+    assert page.locator('#itinerary-progress').inner_text().startswith('1 of 3 days mapped')
     page.get_by_label('Day 1 paddling distance',exact=True).fill('7.5')
+    assert page.locator('#itinerary-distance').inner_text().startswith('7.5 km entered across 1 of 3 days')
     page.get_by_label('Day 1 travel notes',exact=True).fill('<img src=x onerror=alert(1)>\nRest at the portage')
     page.reload()
     assert page.get_by_label('Day 1 start',exact=True).input_value()=='Our launch'

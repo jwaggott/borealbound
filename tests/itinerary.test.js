@@ -28,3 +28,12 @@ test('costs separate unknown, partial and complete totals and handle zero explic
  assert.equal(costSummary(full,0).perPerson,null);
  assert.equal(costSummary({...full,food:'broken'},4).entered,4);
 });
+
+test('travel progress requires both ends and distinguishes missing distances from zero',()=>{
+ const trip={days:3,dateTbd:true};
+ const plan={days:{0:{start:'Launch',finish:'Camp',distanceKm:'7.5'},1:{start:'Camp',distanceKm:''},2:{start:'Rest camp',finish:'Rest camp',distanceKm:'0'}}};
+ const progress=itineraryProgress(trip,plan);
+ assert.equal(progress.travelDays,2);assert.equal(progress.distanceDays,2);assert.equal(progress.distanceKm,7.5);
+ assert.equal(itineraryProgress(trip,{}).distanceDays,0);
+ assert.equal(itineraryProgress(trip,{days:{0:{start:'  ',finish:'Camp'}}}).travelDays,0);
+});

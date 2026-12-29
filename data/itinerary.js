@@ -12,5 +12,5 @@ export function itineraryDays(trip={},plan={}){
 }
 export function itineraryProgress(trip,plan){
  const days=itineraryDays(trip,plan);const nights=days.filter(day=>day.overnight);
- return {days:days.length,nights:nights.length,campsites:nights.filter(day=>day.campsite.trim()).length,booked:nights.filter(day=>day.campsite.trim()&&day.booking==='booked').length};
+ return {travelDays:days.filter(day=>day.start.trim()&&day.finish.trim()).length,distanceDays:days.filter(day=>day.distanceKm!==null).length,distanceKm:days.reduce((total,day)=>total+(day.distanceKm??0),0),days:days.length,nights:nights.length,campsites:nights.filter(day=>day.campsite.trim()).length,booked:nights.filter(day=>day.campsite.trim()&&day.booking==='booked').length};
 }

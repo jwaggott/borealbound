@@ -13,8 +13,22 @@ concurrency:
   group: boreal-pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  configuration:
     if: ${{ github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - uses: actions/github-script@v7
+        id: pages
+        with:
+          script: |
+            const {data} = await github.rest.repos.getPages({...context.repo});
+            core.setOutput('enabled', data.build_type === 'workflow' ? 'true' : 'false');
+            if (data.build_type !== 'workflow') core.notice('The existing branch publication stays active. Select GitHub Actions under Settings > Pages to enable tested-artifact deployment.');
+  deploy:
+    needs: configuration
+    if: needs.configuration.outputs.enabled == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

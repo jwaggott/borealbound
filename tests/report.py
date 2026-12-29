@@ -1,3 +1,4 @@
+from browser_support import artifact_path
 import subprocess
 from pathlib import Path
 from browser_support import notebook,click,complete_trip
@@ -16,8 +17,8 @@ with notebook(width=390,height=844) as page:
     page.emulate_media(media='print')
     assert page.locator('#print-journal').is_visible()
     assert page.locator('body > main').is_hidden()
-    page.pdf(path='/workspace/boreal-full-journal.pdf',format='Letter',prefer_css_page_size=True)
-    text=subprocess.check_output(['pdftotext','/workspace/boreal-full-journal.pdf','-']).decode()
+    page.pdf(path=artifact_path('boreal-full-journal.pdf'),format='Letter',prefer_css_page_size=True)
+    text=subprocess.check_output(['pdftotext',artifact_path('boreal-full-journal.pdf'),'-']).decode()
     for value in ['Site 12','Gear and packing','Meals and cooking','Grocery list','Costs and transportation','Cook the oats']:
         assert value in text,value
     page.emulate_media(media='screen');page.evaluate('window.dispatchEvent(new Event("afterprint"))');assert page.locator('#print-journal').count()==0

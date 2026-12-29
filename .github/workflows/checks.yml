@@ -24,13 +24,23 @@ jobs:
         if: ${{ !github.event.repository.private }}
       - run: python -m playwright install --with-deps chromium
         if: ${{ !github.event.repository.private }}
+      - run: sudo apt-get install -y poppler-utils
+        if: ${{ !github.event.repository.private }}
+      - name: Select the installed test browser
+        if: ${{ !github.event.repository.private }}
+        run: |
+          python - <<'PYTHON'
+          import os
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              with open(os.environ['GITHUB_ENV'], 'a') as env:
+                  env.write('CHROMIUM_PATH=' + p.chromium.executable_path + '\n')
+          PYTHON
       - name: Run browser journeys against the publishable build
         if: ${{ !github.event.repository.private }}
         env:
           BOREAL_URL: http://localhost:4190/
         run: |
-          CHROMIUM_PATH=$(python -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()")
-          export CHROMIUM_PATH
           python -m http.server 4190 --directory dist > /tmp/boreal-browser-server.log 2>&1 &
           curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 --max-time 2 http://localhost:4190/ > /dev/null
           for flow in onboarding route_first trip_details planner smoke published_routes itinerary planning_guidance notebook report review save_conflict; do

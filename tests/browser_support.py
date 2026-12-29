@@ -1,6 +1,7 @@
 from contextlib import contextmanager
 from playwright.sync_api import sync_playwright
-import os
+import os,tempfile
+from pathlib import Path
 BASE=os.environ.get('BOREAL_URL','http://localhost:3000')
 @contextmanager
 def notebook(width=1440,height=1000,reduced_motion='reduce'):
@@ -25,3 +26,8 @@ def complete_trip(page,people=4,days=3):
     page.get_by_label('Days on trip',exact=True).fill(str(days))
     page.get_by_label('TBD — I haven’t picked a date',exact=True).check()
     fill_experience(page);click(page,'Add to journal')
+
+def artifact_path(filename):
+    directory=Path(os.environ.get('BOREAL_ARTIFACT_DIR',tempfile.gettempdir()))
+    directory.mkdir(parents=True,exist_ok=True)
+    return str(directory/filename)

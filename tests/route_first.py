@@ -1,3 +1,4 @@
+from browser_support import artifact_path
 from browser_support import notebook,click,section,complete_trip
 with notebook(width=390,height=844) as page:
     complete_trip(page,people=4,days=3)
@@ -20,7 +21,7 @@ with notebook(width=390,height=844) as page:
         page.set_viewport_size({'width':width,'height':950})
         assert page.locator('body').evaluate('(el)=>el.scrollWidth<=window.innerWidth'),width
     page.set_viewport_size({'width':1440,'height':1000})
-    page.screenshot(path='/workspace/boreal-route-options.png',full_page=True)
+    page.screenshot(path=artifact_path('boreal-route-options.png'),full_page=True)
     page.locator('.route-option').first.get_by_role('button',name='Use this trip',exact=True).click()
     assert page.get_by_role('heading',name='Before booking',exact=True).is_visible()
     assert page.get_by_role('link',name='Check campsites and book with the municipality',exact=False).is_visible()

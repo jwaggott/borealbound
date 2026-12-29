@@ -1,0 +1,47 @@
+name: Check Boreal Bound
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - uses: actions/setup-python@v5
+        if: ${{ !github.event.repository.private }}
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.62.0
+        if: ${{ !github.event.repository.private }}
+      - run: python -m playwright install --with-deps chromium
+        if: ${{ !github.event.repository.private }}
+      - name: Run browser journeys against the publishable build
+        if: ${{ !github.event.repository.private }}
+        env:
+          BOREAL_URL: http://localhost:4190/
+        run: |
+          CHROMIUM_PATH=$(python -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()")
+          export CHROMIUM_PATH
+          python -m http.server 4190 --directory dist > /tmp/boreal-browser-server.log 2>&1 &
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 --max-time 2 http://localhost:4190/ > /dev/null
+          for flow in onboarding route_first trip_details planner smoke published_routes itinerary planning_guidance notebook report review save_conflict; do
+            python "tests/$flow.py"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boreal-static-app
+          path: dist
+          include-hidden-files: true
+          retention-days: 3
+      - name: Show test server log on failure
+        if: failure()
+        run: cat /tmp/boreal-browser-server.log || true

@@ -7,4 +7,4 @@ Use meaningful milestone commits to preserve the development process. The reposi
 
 Use the repository-local Git configuration. Record AI assistance in implementation commit messages and keep the README's development attribution accurate. Preserve saved journals when changing schemas.
 
-Run `npm run check` and `npm test` for code changes. Browser checks are documented in README.md and need the local server on port 3000. For authorized live updates, verify the GitHub Pages deployment and published assets before reporting that changes are live.
+Run `npm run check`, `npm test` and `npm run build` for code changes. Browser checks are documented in README.md and need the local server on port 3000. For authorized live updates, verify the GitHub Pages deployment and published assets before reporting that changes are live.

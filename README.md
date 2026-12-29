@@ -83,3 +83,9 @@ Trip plan compares a saved route with the current duration and region/water/port
 Applying a complete cost estimate records its route, origin, group size, duration and departure date. If those details change, the cost editor keeps the amounts but asks the planner to review them before applying them again. Older applied estimates with no saved context are also marked for review.
 
 The JSON export includes additive `generatedPlan.review.route` and `generatedPlan.review.costs` arrays. The readable and printed journal display the same checks. These are consistency checks, not a suitability, live-price or booking assessment.
+
+## Tested static releases
+
+Run npm ci, npm run check, npm test and npm run build. The dist directory contains a standalone publishable app with bundled JavaScript and content-versioned styles; server code, tests and dependencies are excluded. Source modules remain available for debugging.
+
+Check Boreal Bound runs unit checks and browser journeys against that exact static build on the public GitHub repository. Publish Boreal Bound deploys the successful main-branch run’s artifact after the checks pass. A manual Check Boreal Bound run on main can repeat the release. Browser checks accept CHROMIUM_PATH and BOREAL_URL for other local installations. No paid API or external account is used in these tests.

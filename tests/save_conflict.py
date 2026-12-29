@@ -3,7 +3,7 @@ import json,os
 from playwright.sync_api import sync_playwright
 BASE=os.environ.get('BOREAL_URL','http://localhost:4190')
 with sync_playwright() as p:
- browser=p.chromium.launch(headless=True,executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ browser=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
  context=browser.new_context(accept_downloads=True)
  first=context.new_page();first.goto(BASE)
  first.get_by_role('button',name='Start planning →',exact=True).click()

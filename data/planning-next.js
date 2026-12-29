@@ -1,6 +1,6 @@
 import {missingTripFields} from './trip.js';
 import {routes} from './routes.js';
-import {itineraryProgress} from './itinerary.js';
+import {itineraryProgress,itineraryDays} from './itinerary.js';
 import {costSummary} from './costs.js';
 import {selectedRouteReview,costReviewReasons} from './review.js';
 
@@ -10,9 +10,12 @@ export function journalNextStep(state) {
   const route=routes.find(candidate=>candidate.id===trip.routeId);
   if (!route) return {title:'Choose a route before packing',text:'Compare published distance, carries and access. Choose a route, then build the gear and meal plan around it.'};
   if (selectedRouteReview(state).length) return {title:'Recheck your selected route',text:'Trip details or research have changed. Review the warnings before continuing with this route.',view:'plan',action:'Review route changes'};
-  const itinerary=itineraryProgress(trip,state.itineraries?.[route.id]);
-  if (itinerary.campsites<itinerary.nights) return {title:'Plan your overnight stops',text:`${itinerary.campsites} of ${itinerary.nights} overnight sites entered. Use current maps and campsite information to choose each stop.`,view:'plan',action:'Plan overnight stops'};
-  if (itinerary.travelDays<itinerary.days) return {title:'Map out each day’s travel',text:`${itinerary.travelDays} of ${itinerary.days} days have a start and finish. Use a current map to connect the launch, overnight stops and take-out, allowing time for portages and breaks.`,view:'plan',action:'Plan daily travel'};
+  const plan=state.itineraries?.[route.id];
+  const itinerary=itineraryProgress(trip,plan),days=itineraryDays(trip,plan);
+  const missingCamp=days.find(day=>day.overnight&&!day.campsite.trim());
+  const missingTravel=days.find(day=>!day.start.trim()||!day.finish.trim());
+  if (itinerary.campsites<itinerary.nights) return {title:'Plan your overnight stops',text:`${itinerary.campsites} of ${itinerary.nights} overnight sites entered. Use current maps and campsite information to choose each stop.`,view:'plan',action:'Plan overnight stops',focus:{day:missingCamp.day-1,field:'campsite'}};
+  if (itinerary.travelDays<itinerary.days) return {title:'Map out each day’s travel',text:`${itinerary.travelDays} of ${itinerary.days} days have a start and finish. Use a current map to connect the launch, overnight stops and take-out, allowing time for portages and breaks.`,view:'plan',action:'Plan daily travel',focus:{day:missingTravel.day-1,field:missingTravel.start.trim()?'finish':'start'}};
   if (!state.ui?.gearVisited) return {title:'Review equipment needs',text:'Check the shared and personal equipment for your route before arranging rentals or packing.',area:'gear',action:'Review equipment'};
   if (!state.ui?.foodVisited) return {title:'Review the suggested menu',text:'The starter menu is a suggestion. Check meals, dietary requirements and quantities for your group.',area:'food',action:'Review meals'};
   if (!costSummary(state.office,trip.size).complete || costReviewReasons(state.office,trip).length) return {title:'Complete your cost estimate',text:'Review transport, permits, rentals, food and other costs. Enter zero only where no cost is expected.',area:'office',action:'Review costs'};

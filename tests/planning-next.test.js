@@ -19,8 +19,10 @@ test('selected route changes are reviewed before packing or food',()=>{
 });
 test('overnight stops precede optional equipment and menu review',()=>{
  const state=planned();assert.equal(journalNextStep(state).view,'plan');
+ assert.deepEqual(journalNextStep(state).focus,{day:0,field:'campsite'});
  state.itineraries[route.id]={days:{0:{campsite:'Example site'}}};
  assert.match(journalNextStep(state).title,/Map out/);
+ assert.deepEqual(journalNextStep(state).focus,{day:0,field:'start'});
  state.itineraries[route.id].days={0:{start:'Launch',finish:'Camp',campsite:'Example site'},1:{start:'Camp',finish:'Take-out'}};
  assert.equal(journalNextStep(state).area,'gear');
  state.ui.gearVisited=true;assert.equal(journalNextStep(state).area,'food');

@@ -44,7 +44,7 @@ export function renderJournal({content,state,save,onSelect}){
   const requestedView=state.ui.journalView||'review';
   const view=requestedView==='plan'&&chosen?'plan':requestedView==='results'&&sent?'results':'review';
   const nextStep=journalNextStep(state);
-  const nextStepPanel=`<section class="planning-next"><h2>${nextStep.title}</h2><p>${nextStep.text}</p>${nextStep.area?`<button class="secondary" data-next="${nextStep.area}">${nextStep.action} →</button>`:nextStep.view?`<button class="secondary" data-journal-view="${nextStep.view}">${nextStep.action} →</button>`:''}</section>`;
+  const nextStepPanel=`<section class="planning-next"><h2>${nextStep.title}</h2><p>${nextStep.text}</p>${nextStep.area?`<button class="secondary" data-next="${nextStep.area}">${nextStep.action} →</button>`:nextStep.view?`<button class="secondary" data-journal-view="${nextStep.view}" ${nextStep.focus?`data-itinerary-day="${nextStep.focus.day}" data-itinerary-field="${nextStep.focus.field}"`:""}>${nextStep.action} →</button>`:''}</section>`;
   const sendPanel=`<div class="journal-send"><div><h2>${sent?'Refresh trip suggestions':'Find trips'}</h2>${ready?'':'<p>Complete these Trip entries first: '+missing.join(', ')+'.</p>'}</div><button class="primary" id="send-journal" ${ready?'':'disabled'}>Send journal <span aria-hidden="true">→</span></button></div>`;
   content.innerHTML=`<h1>${e(state.trip.name||(chosen&&view==='plan'?'Your trip plan':'Journal'))}</h1>
    <nav class="section-nav" aria-label="Journal views"><button data-journal-view="review" ${view==='review'?'aria-current="page"':''}>Journal entries</button>${sent?`<button data-journal-view="results" ${view==='results'?'aria-current="page"':''}>Trip suggestions</button>`:''}${chosen?`<button data-journal-view="plan" ${view==='plan'?'aria-current="page"':''}>Trip plan</button>`:''}</nav>
@@ -60,7 +60,14 @@ export function renderJournal({content,state,save,onSelect}){
    ${chosen&&view==='plan'?`<section class="selected-trip"><h2>${e(chosen.name)}</h2><p>${e(chosen.description)}</p>${routeFacts(chosen)}<details><summary>Route sources</summary>${sourceLinks(chosen.sources)}</details>${routeReview.length?`<section class="research-note selected-route-review"><h3>Review selected route</h3><ul>${routeReview.map(reason=>`<li>${e(reason)}</li>`).join('')}</ul><p>Send the updated journal and choose a matching route. Your daily notes remain saved.</p></section>`:''}<h3>Before booking</h3><ol><li>Confirm the launch and daily travel on a current route map.</li><li>Choose campsites for each night and check their capacity for your group.</li><li>Check access, closures, weather and water conditions.</li></ol>${chosen.booking?`<p><a href="${e(chosen.booking.url)}" target="_blank" rel="noopener noreferrer">${e(chosen.booking.label)} ↗</a></p>`:''}${itineraryMarkup(chosen,state.trip,state.itineraries?.[chosen.id])}</section>`:state.trip.destination?`<p class="research-note">Saved destination: ${e(state.trip.destination)}</p>`:''}
    ${view!=='review'&&(changed||researchChanged)?sendPanel:''}
    <div class="actions"><button class="secondary" id="export">Export journal</button><button class="secondary" id="readable-journal">Download readable journal</button><button class="secondary" id="print">Print journal</button></div>`;
-  content.querySelectorAll('[data-journal-view]').forEach(button=>button.onclick=()=>{state.ui.journalView=button.dataset.journalView;save();draw(true);});
+  content.querySelectorAll('[data-journal-view]').forEach(button=>button.onclick=()=>{
+   const {journalView,itineraryDay,itineraryField}=button.dataset;
+   state.ui.journalView=journalView;save();draw(true);
+   if(itineraryDay!==undefined&&['start','finish','campsite'].includes(itineraryField)){
+    const field=content.querySelector(`#itinerary-form [data-day="${itineraryDay}"][name="${itineraryField}"]`);
+    if(field){field.closest('details').open=true;field.focus();field.scrollIntoView({block:'center'});}
+   }
+  });
   const sendButton=content.querySelector('#send-journal');
   if(sendButton)sendButton.onclick=()=>{
    if(!ready)return;

@@ -39,6 +39,7 @@ python tests/save_conflict.py
 python tests/review.py
 python tests/report.py
 python tests/itinerary.py
+python tests/planning_guidance.py
 python tests/route_first.py
 python tests/onboarding.py
 python tests/planner.py

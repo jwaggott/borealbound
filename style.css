@@ -284,3 +284,13 @@ details[open]>summary::before{transform:rotate(90deg)}
 .area-next [data-review-status] { grid-column: 1; grid-row: 2; }
 .area-next:has([data-plan-review]) .primary { grid-column: 2; grid-row: 1 / span 2; }
 @media(max-width:700px) { .area-next:has([data-plan-review]) { grid-template-columns: 1fr; } .area-next:has([data-plan-review]) .primary { grid-column: 1; grid-row: 3; } }
+
+.route-compare-action { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin:16px 0; }
+.route-compare-action label { display:flex; align-items:center; gap:8px; cursor:pointer; }
+.route-compare-action input { width:20px; height:20px; margin:0; accent-color:var(--green); }
+.route-compare-action a { font-size:14px; }
+.route-comparison table { min-width:680px; }
+.route-comparison td:nth-child(2), .route-comparison td:nth-child(3) { white-space:nowrap; }
+.comparison-scroll-hint { display:none; }
+@media(max-width:700px) { .comparison-scroll-hint { display:block; } }
+.comparison-scroll:focus-visible { outline:2px solid var(--green); outline-offset:4px; }

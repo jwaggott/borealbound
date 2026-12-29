@@ -47,6 +47,7 @@ python tests/planner.py
 python tests/smoke.py
 python tests/notebook.py
 python tests/published_routes.py
+python tests/route_comparison.py
 python tests/trip_details.py
 ```
 

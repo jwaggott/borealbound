@@ -1,13 +1,14 @@
+import {tripCounts} from './trip.js';
 import {nonNegativeNumber as numberOrUnknown} from './numbers.js';
 export function preferenceAnswers(trip,preferences={}){
  const {season,flexibility,maxDrive,...core}=trip;
  return {...core,region:preferences.region||trip.region||'Ontario',water:preferences.water||trip.water||'Either',campstyle:preferences.campstyle||trip.campstyle||'Either',portages:preferences.portages||trip.portages||'Not sure',maxPortageM:preferences.maxPortageM??trip.maxPortageM??''};
 }
-export function estimateContext(trip){return {origin:String(trip.start||'').trim().toLowerCase(),people:Number(trip.size)||0,days:Number(trip.days)||0,date:trip.dateTbd?'TBD':trip.date||''};}
+export function estimateContext(trip){const counts=tripCounts(trip);return {origin:String(trip.start||'').trim().toLowerCase(),people:counts.people??0,days:counts.days??0,date:trip.dateTbd===true?'TBD':trip.date||''};}
 export function routeEstimate(estimate,trip){
  const context=estimateContext(trip);
  const roadCurrent=estimate?.origin===context.origin;
- const costCurrent=roadCurrent&&estimate?.people===context.people&&estimate?.days===context.days&&estimate?.date===context.date;
+ const costCurrent=context.people>0&&context.days>0&&roadCurrent&&estimate?.people===context.people&&estimate?.days===context.days&&estimate?.date===context.date;
  return {roadKm:roadCurrent?numberOrUnknown(estimate?.roadKm):null,costPerPerson:costCurrent?numberOrUnknown(estimate?.costPerPerson):null};
 }
 export function filterEstimatedRoutes(matches,filters={},estimates={},trip={}){

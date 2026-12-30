@@ -1,3 +1,4 @@
+import {nonNegativeNumber} from './numbers.js';
 // These record past experience, not qualifications or route-suitability ratings.
 export const experienceQuestions=[
  {key:'experience',label:'Longest canoe trip completed',options:[['days-none','No canoe trips yet'],['days-1','Day trips only'],['days-2-3','2–3 days'],['days-4-7','4–7 days'],['days-8-14','8–14 days'],['days-15-29','15–29 days'],['days-30-59','30–59 days'],['days-60-plus','60+ days'],['days-unsure','Not sure']]},
@@ -10,9 +11,13 @@ export function validDeparture(date){
  if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;
  const parsed=new Date(date+'T00:00:00Z');return !Number.isNaN(parsed.valueOf())&&parsed.toISOString().slice(0,10)===date;
 }
+export function tripCounts(trip={}){
+ const positive=(value,max)=>{const number=nonNegativeNumber(value,max);return Number.isInteger(number)&&number>0?number:null;};
+ return {people:positive(trip.size,100),days:positive(trip.days,90)};
+}
 export function missingTripFields(trip={}){
  const missing=[];
- const size=Number(trip.size),days=Number(trip.days);
+ const {people:size,days}=tripCounts(trip);
  if(!Number.isInteger(size)||size<1||size>100)missing.push('group size');
  if(!Number.isInteger(days)||days<1||days>90)missing.push('days on the water');
  if(trip.dateTbd!==true&&!validDeparture(trip.date))missing.push('departure date or TBD');

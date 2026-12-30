@@ -1,3 +1,4 @@
+import {tripCounts} from './trip.js';
 import {nonNegativeNumber} from './numbers.js';
 import {publishedRoutes} from './published-routes.js';
 // Source facts are kept separate from editorial matching tags. No live availability data.
@@ -57,7 +58,7 @@ export function matchRoutes(answers, catalogue = routes) {
   const carryValue=answers.maxPortageM;
   const carryLimit=nonNegativeNumber(carryValue);
   const avoidCarries=answers.portages==='Avoid portages'||carryLimit===0;
-  const requestedDays=Number(answers.days)||null;
+  const requestedDays=tripCounts(answers).days;
   if(avoidCarries||carryLimit!==null)notes.push('Only options with published carry information meeting your preference are included. Unknown carry lengths are not treated as zero.');
   notes.push('Published durations are planning outlines, not a pace or safety assessment. Profiles with no published duration still need an itinerary.');
   const matches=[];

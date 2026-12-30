@@ -1,9 +1,9 @@
 import {accessPlan} from './access.js';
 import {nonNegativeNumber} from './numbers.js';
-import {validDeparture} from './trip.js';
+import {validDeparture,tripCounts} from './trip.js';
 export const bookingContext=(date,campsite)=>JSON.stringify([date||'TBD',String(campsite||'').trim()]);
 export function itineraryDays(trip={},plan={}){
- const raw=Number(trip.days);const count=Number.isInteger(raw)&&raw>=1&&raw<=90?raw:0;
+ const count=tripCounts(trip).days??0;
  const dated=trip.dateTbd!==true&&validDeparture(trip.date);
  return Array.from({length:count},(_,index)=>{
   const saved=plan.days?.[index]||{};

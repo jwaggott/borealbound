@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {missingTripFields,validDeparture,departureLabel,experienceLabel} from '../data/trip.js';
+import {missingTripFields,validDeparture,departureLabel,experienceLabel,tripCounts} from '../data/trip.js';
 import {estimateContext,routeEstimate,filterEstimatedRoutes,preferenceAnswers} from '../data/route-filters.js';
 const trip={size:4,days:3,dateTbd:true,experience:'days-2-3',portageExperience:'carry-250-499',movingWater:'ww-none',start:'Toronto'};
 test('blank or vague legacy answers cannot submit a journal',()=>{
@@ -34,4 +34,15 @@ test('changing departure context invalidates the affected saved estimates',()=>{
  assert.equal(routeEstimate(saved,{...trip,size:6}).roadKm,100);
  const answers=preferenceAnswers({...trip,season:'Winter',maxDrive:2},{region:'Atlantic Canada'});
  assert.equal(answers.region,'Atlantic Canada');assert(!('season' in answers));assert(!('maxDrive' in answers));
+});
+
+test('recovered boolean and structured trip counts cannot bypass required details or validate cost estimates',()=>{
+ for(const value of [true,false,[],[2],{},'0x10',null,'',1.5,Infinity,-1]){
+  assert(missingTripFields({...trip,size:value}).includes('group size'),String(value));
+  assert(missingTripFields({...trip,days:value}).includes('days on the water'),String(value));
+  const broken={...trip,size:value};
+  assert.equal(routeEstimate({...estimateContext(broken),costPerPerson:1},broken).costPerPerson,null);
+ }
+ assert.deepEqual(tripCounts({...trip,size:'5',days:'2'}),{people:5,days:2});
+ assert.equal(estimateContext({...trip,dateTbd:'false',date:'2027-07-15'}).date,'2027-07-15');
 });

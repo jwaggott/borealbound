@@ -49,4 +49,10 @@ with notebook(reduced_motion='no-preference') as page:
     section(page,'Trip');page.get_by_label('Group size',exact=True).fill('4')
     page.emulate_media(reduced_motion='reduce');section(page,'Gear')
     assert page.locator('#content').evaluate('(el)=>el.getAnimations().length')==0
+    page.evaluate('''()=>{const key='boreal-bound-trip-v1',s=JSON.parse(localStorage.getItem(key));s.trip.size=true;s.trip.days=[2];localStorage.setItem(key,JSON.stringify(s));}''');page.reload()
+    section(page,'Journal');assert not page.get_by_role('button',name='Send journal',exact=True).is_enabled()
+    section(page,'Trip')
+    page.get_by_label('Group size',exact=True).fill('4');page.get_by_label('Days on trip',exact=True).fill('2')
+    click(page,'Add to journal');section(page,'Journal')
+    assert page.get_by_role('button',name='Send journal',exact=True).is_enabled()
 print('PASS: tangible required experience, date and explicit TBD, animated navigation, post-result estimate filters, unknown values, stale quotes and reduced motion')

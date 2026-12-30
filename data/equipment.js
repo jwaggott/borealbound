@@ -1,3 +1,4 @@
+import {tripCounts} from './trip.js';
 import {nonNegativeNumber} from './numbers.js';
 // Suggested planning quantities, not a complete equipment or legal compliance assessment.
 export const gearSections = [
@@ -49,7 +50,7 @@ export const gearSections = [
 export const allGear = gearSections.flatMap(section=>section.items.map(([id,name,basis,why])=>({id,name,basis,why,section:section.id})));
 const count=(value,max)=>{const amount=nonNegativeNumber(value,max);return Number.isInteger(amount)?amount:null;};
 export function groupNumbers(trip={}) {
- const people=count(trip.size,100),days=count(trip.days,90);
+ const {people,days}=tripCounts(trip);
  return {people:people!==null&&people>0?people:4,days:days!==null&&days>0?days:3};
 }
 export function gearSetup(trip,plan={}){

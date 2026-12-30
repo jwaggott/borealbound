@@ -42,3 +42,8 @@ test('malformed saved paddling distances stay unknown instead of becoming zero',
  for(const value of [null,false,[],{},'  ',-1,1001,'NaN'])assert.equal(itineraryDays({days:1},{days:{0:{distanceKm:value}}})[0].distanceKm,null);
  assert.equal(itineraryDays({days:1},{days:{0:{distanceKm:0}}})[0].distanceKm,0);
 });
+
+test('invalid recovered durations do not create an invented daily itinerary',()=>{
+ for(const days of [true,false,[],[2],{},'0x10',null,'',1.5,Infinity,-1])assert.deepEqual(itineraryDays({days}),[]);
+ assert.equal(itineraryDays({days:'2'}).length,2);
+});

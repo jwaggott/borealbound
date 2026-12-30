@@ -299,3 +299,11 @@ details[open]>summary::before{transform:rotate(90deg)}
 .itinerary-copy { margin-top:8px; font-size:13px; text-align:left; overflow-wrap:anywhere; }
 .day-route-preview { display:block; margin-top:5px; font-size:13px; font-weight:normal; color:#56634e; overflow-wrap:anywhere; }
 .day-route-preview:empty { display:none; }
+
+.trip-access { margin:26px 0; padding:20px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.access-fields { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; }
+.access-fields textarea { min-height:100px; }
+.access-fields details label { margin-top:14px; }
+@media(max-width:600px) { .access-fields { grid-template-columns:1fr; } }
+
+.access-choice { display:grid; gap:8px; align-content:start; }

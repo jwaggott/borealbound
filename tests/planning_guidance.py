@@ -6,6 +6,14 @@ with notebook(width=390,height=844) as page:
   click(page,'Journal entries');page.locator('.planning-next').get_by_role('button',name=label+' →',exact=True).click()
   assert page.get_by_label(field,exact=True).evaluate('(node)=>node===document.activeElement')
   assert page.get_by_label(field,exact=True).is_visible()
+ next_step('Plan launch and return','Launch location')
+ page.get_by_label('Launch location',exact=True).fill('Launch')
+ next_step('Plan launch and return','Where do you finish?')
+ page.get_by_label('Where do you finish?',exact=True).select_option('one-way')
+ next_step('Plan launch and return','Take-out location')
+ page.get_by_label('Take-out location',exact=True).fill('Take-out')
+ next_step('Plan launch and return','Return arrangement')
+ page.get_by_label('Return arrangement',exact=True).fill('Arrange an outfitter shuttle back to our parked vehicle.')
  next_step('Plan overnight stops','Night 1 campsite')
  page.get_by_label('Night 1 campsite',exact=True).fill('Camp A')
  next_step('Plan overnight stops','Night 2 campsite')
@@ -28,6 +36,7 @@ with notebook(width=390,height=844) as page:
  with page.expect_download() as download:click(page,'Export journal')
  import json
  saved=json.load(open(download.value.path()))
+ assert saved['generatedPlan']['review']['access']==[]
  assert saved['generatedPlan']['review']['equipment']==[] and saved['generatedPlan']['review']['meals']==[]
 
  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

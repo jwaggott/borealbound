@@ -1,3 +1,5 @@
+import {accessPlan,accessReviewReasons} from '../data/access.js';
+import {accessMarkup,bindAccess} from './access.js';
 import {comparedRoutes,comparisonMarkup} from './route-comparison.js';
 import {planReviewReasons} from '../data/plan-reviews.js';
 import {journalNextStep} from '../data/planning-next.js';
@@ -8,7 +10,7 @@ import {animatePage} from './transitions.js';
 import {routes,matchRoutes,routeExperienceChecks,ROUTE_COLLECTION_VERSION} from '../data/routes.js';
 import {allGear,gearQuantity,gearProgress,groupNumbers} from '../data/equipment.js';
 import {groceryList,quantityLabel,mealSlots,getMeal,mealServings} from '../data/meals.js';
-import {itineraryDays} from '../data/itinerary.js';
+import {itineraryDays,itineraryAccessWarnings} from '../data/itinerary.js';
 import {costSummary} from '../data/costs.js';
 import {itineraryMarkup,bindItinerary} from './itinerary.js';
 import {printJournal,downloadReadableJournal} from './report.js';
@@ -28,7 +30,7 @@ export function journalInput(state){
 export const journalSignature=state=>JSON.stringify(journalInput(state));
 export function exportJournal(state){
  const {people,days}=groupNumbers(state.trip);
- return {...state,version:3,generatedPlan:{review:{route:selectedRouteReview(state),costs:costReviewReasons(state.office,state.trip),equipment:planReviewReasons(state,'gear'),meals:planReviewReasons(state,'food')},selectedRoute:routes.find(route=>route.id===state.trip.routeId)||null,itinerary:state.trip.routeId?itineraryDays(state.trip,state.itineraries?.[state.trip.routeId]):[],costs:costSummary(state.office,state.trip.size),equipment:allGear.map(item=>({id:item.id,name:item.name,needed:gearQuantity(item,state.trip,state.gearPlan),packed:Number(state.gearPlan.items?.[item.id]?.packed||0),why:item.why,...state.gearPlan.items?.[item.id]})),meals:Array.from({length:days},(_,day)=>({day:day+1,meals:mealSlots.map(slot=>{const recipe=getMeal(state.mealPlan,day,slot);return {slot,recipe:recipe?.name||null,people:mealServings(state.mealPlan,`${day}-${slot}`,people)};})})),groceries:groceryList(state.mealPlan,people,days)}};
+ return {...state,version:3,generatedPlan:{review:{access:state.trip.routeId?[...accessReviewReasons(state.itineraries?.[state.trip.routeId]),...itineraryAccessWarnings(state.trip,state.itineraries?.[state.trip.routeId])]:[],route:selectedRouteReview(state),costs:costReviewReasons(state.office,state.trip),equipment:planReviewReasons(state,'gear'),meals:planReviewReasons(state,'food')},selectedRoute:routes.find(route=>route.id===state.trip.routeId)||null,access:state.trip.routeId?accessPlan(state.itineraries?.[state.trip.routeId]):null,itinerary:state.trip.routeId?itineraryDays(state.trip,state.itineraries?.[state.trip.routeId]):[],costs:costSummary(state.office,state.trip.size),equipment:allGear.map(item=>({id:item.id,name:item.name,needed:gearQuantity(item,state.trip,state.gearPlan),packed:Number(state.gearPlan.items?.[item.id]?.packed||0),why:item.why,...state.gearPlan.items?.[item.id]})),meals:Array.from({length:days},(_,day)=>({day:day+1,meals:mealSlots.map(slot=>{const recipe=getMeal(state.mealPlan,day,slot);return {slot,recipe:recipe?.name||null,people:mealServings(state.mealPlan,`${day}-${slot}`,people)};})})),groceries:groceryList(state.mealPlan,people,days)}};
 }
 export function renderJournal({content,state,save,onSelect}){
  function draw(transition=false){
@@ -46,7 +48,7 @@ export function renderJournal({content,state,save,onSelect}){
   const requestedView=state.ui.journalView||'review';
   const view=requestedView==='plan'&&chosen?'plan':requestedView==='results'&&sent?'results':'review';
   const nextStep=journalNextStep(state);
-  const nextStepPanel=`<section class="planning-next"><h2>${nextStep.title}</h2><p>${nextStep.text}</p>${nextStep.area?`<button class="secondary" data-next="${nextStep.area}">${nextStep.action} →</button>`:nextStep.view?`<button class="secondary" data-journal-view="${nextStep.view}" ${nextStep.focus?`data-itinerary-day="${nextStep.focus.day}" data-itinerary-field="${nextStep.focus.field}"`:""}>${nextStep.action} →</button>`:''}</section>`;
+  const nextStepPanel=`<section class="planning-next"><h2>${nextStep.title}</h2><p>${nextStep.text}</p>${nextStep.area?`<button class="secondary" data-next="${nextStep.area}">${nextStep.action} →</button>`:nextStep.view?`<button class="secondary" data-journal-view="${nextStep.view}" ${nextStep.focus?`data-itinerary-day="${nextStep.focus.day}" data-itinerary-field="${nextStep.focus.field}"`:""} ${nextStep.focusAccess?`data-access-field="${nextStep.focusAccess}"`:""}>${nextStep.action} →</button>`:''}</section>`;
   const sendPanel=`<div class="journal-send"><div><h2>${sent?'Refresh trip suggestions':'Find trips'}</h2>${ready?'':'<p>Complete these Trip entries first: '+missing.join(', ')+'.</p>'}</div><button class="primary" id="send-journal" ${ready?'':'disabled'}>Send journal <span aria-hidden="true">→</span></button></div>`;
   content.innerHTML=`<h1>${e(state.trip.name||(chosen&&view==='plan'?'Your trip plan':'Journal'))}</h1>
    <nav class="section-nav" aria-label="Journal views"><button data-journal-view="review" ${view==='review'?'aria-current="page"':''}>Journal entries</button>${sent?`<button data-journal-view="results" ${view==='results'?'aria-current="page"':''}>Trip suggestions</button>`:''}${chosen?`<button data-journal-view="plan" ${view==='plan'?'aria-current="page"':''}>Trip plan</button>`:''}</nav>
@@ -59,12 +61,15 @@ export function renderJournal({content,state,save,onSelect}){
    <section><div class="entry-heading"><h2>Meals</h2><button class="text-button" data-next="food">Edit meals</button></div>${mealSummary(state)}${Object.entries(state.food).filter(([,v])=>typeof v==='string'&&v.trim()).map(([k,v])=>`<p><strong>${e(k.replaceAll('_',' '))}</strong><br>${e(v)}</p>`).join('')}<details><summary>Combined grocery list</summary><ul>${groceryList(state.mealPlan,people,days).map(item=>`<li>${e(item.name)} — ${quantityLabel(item.amount,item.unit)}</li>`).join('')}</ul></details></section>
    <section><div class="entry-heading"><h2>Costs and transportation</h2><button class="text-button" data-next="office">Edit costs</button></div><p>${hasCosts?'Entered group costs: '+money(sum)+'.':'No cost estimates entered yet.'} ${costSummary(state.office,state.trip.size).entered?costSummary(state.office,state.trip.size).entered+' of 5 categories entered.':''}${state.trip.budget?' Group target: '+money(Number(state.trip.budget)*people)+'.':''}</p>${state.office.notes?`<p>${e(state.office.notes)}</p>`:''}</section></div>`:''}
    ${view==='results'&&sent?renderResults(state.ui.journalSnapshot,changed||researchChanged):''}
-   ${chosen&&view==='plan'?`<section class="selected-trip"><h2>${e(chosen.name)}</h2><p>${e(chosen.description)}</p>${routeFacts(chosen)}<details><summary>Route sources</summary>${sourceLinks(chosen.sources)}</details>${routeReview.length?`<section class="research-note selected-route-review"><h3>Review selected route</h3><ul>${routeReview.map(reason=>`<li>${e(reason)}</li>`).join('')}</ul><p>Send the updated journal and choose a matching route. Your daily notes remain saved.</p></section>`:''}<h3>Before booking</h3><ol><li>Confirm the launch and daily travel on a current route map.</li><li>Choose campsites for each night and check their capacity for your group.</li><li>Check access, closures, weather and water conditions.</li></ol>${chosen.booking?`<p><a href="${e(chosen.booking.url)}" target="_blank" rel="noopener noreferrer">${e(chosen.booking.label)} ↗</a></p>`:''}${itineraryMarkup(chosen,state.trip,state.itineraries?.[chosen.id])}</section>`:state.trip.destination?`<p class="research-note">Saved destination: ${e(state.trip.destination)}</p>`:''}
+   ${chosen&&view==='plan'?`<section class="selected-trip"><h2>${e(chosen.name)}</h2><p>${e(chosen.description)}</p>${routeFacts(chosen)}<details><summary>Route sources</summary>${sourceLinks(chosen.sources)}</details>${routeReview.length?`<section class="research-note selected-route-review"><h3>Review selected route</h3><ul>${routeReview.map(reason=>`<li>${e(reason)}</li>`).join('')}</ul><p>Send the updated journal and choose a matching route. Your daily notes remain saved.</p></section>`:''}<h3>Before booking</h3><ol><li>Confirm the launch and daily travel on a current route map.</li><li>Choose campsites for each night and check their capacity for your group.</li><li>Check access, closures, weather and water conditions.</li></ol>${chosen.booking?`<p><a href="${e(chosen.booking.url)}" target="_blank" rel="noopener noreferrer">${e(chosen.booking.label)} ↗</a></p>`:''}${accessMarkup(chosen,state.itineraries?.[chosen.id])}${itineraryMarkup(chosen,state.trip,state.itineraries?.[chosen.id])}</section>`:state.trip.destination?`<p class="research-note">Saved destination: ${e(state.trip.destination)}</p>`:''}
    ${view!=='review'&&(changed||researchChanged)?sendPanel:''}
    <div class="actions"><button class="secondary" id="export">Export journal</button><button class="secondary" id="readable-journal">Download readable journal</button><button class="secondary" id="print">Print journal</button></div>`;
   content.querySelectorAll('[data-journal-view]').forEach(button=>button.onclick=()=>{
-   const {journalView,itineraryDay,itineraryField}=button.dataset;
+   const {journalView,itineraryDay,itineraryField,accessField}=button.dataset;
    state.ui.journalView=journalView;save();draw(true);
+   if(['launch','takeout','returnType','returnPlan'].includes(accessField)){
+    const field=content.querySelector(`#access-form [name="${accessField}"]`);if(field){field.focus();field.scrollIntoView({block:'center'});}
+   }
    if(itineraryDay!==undefined&&['start','finish','campsite'].includes(itineraryField)){
     const field=content.querySelector(`#itinerary-form [data-day="${itineraryDay}"][name="${itineraryField}"]`);
     if(field){field.closest('details').open=true;field.focus();field.scrollIntoView({block:'center'});}
@@ -102,6 +107,7 @@ export function renderJournal({content,state,save,onSelect}){
   content.querySelectorAll('[data-estimate-route]').forEach(form=>form.onsubmit=event=>{event.preventDefault();if(!form.reportValidity())return;state.ui.routeEstimates??={};state.ui.routeEstimates[form.dataset.estimateRoute]={...Object.fromEntries(new FormData(form)),...estimateContext(state.ui.journalSnapshot.trip)};save();draw(true);});
   content.querySelector('#print').onclick=()=>printJournal(state);
   content.querySelector('#readable-journal').onclick=()=>downloadReadableJournal(state);
+  bindAccess(content,state,save);
   bindItinerary(content,state,save);
   if(transition)animatePage(content);
  }

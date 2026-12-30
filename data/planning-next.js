@@ -1,3 +1,4 @@
+import {missingAccessFields} from './access.js';
 import {planReviewed} from './plan-reviews.js';
 import {missingTripFields} from './trip.js';
 import {routes} from './routes.js';
@@ -12,6 +13,8 @@ export function journalNextStep(state) {
   if (!route) return {title:'Choose a route before packing',text:'Compare published distance, carries and access. Choose a route, then build the gear and meal plan around it.'};
   if (selectedRouteReview(state).length) return {title:'Recheck your selected route',text:'Trip details or research have changed. Review the warnings before continuing with this route.',view:'plan',action:'Review route changes'};
   const plan=state.itineraries?.[route.id];
+  const accessMissing=missingAccessFields(plan);
+  if(accessMissing.length)return {title:'Plan your launch and return',text:'Choose the access points and work out how people, boats and vehicles will get back.',view:'plan',action:'Plan launch and return',focusAccess:accessMissing[0]};
   const itinerary=itineraryProgress(trip,plan),days=itineraryDays(trip,plan);
   const missingCamp=days.find(day=>day.overnight&&!day.campsite.trim());
   const missingTravel=days.find(day=>!day.start.trim()||!day.finish.trim());

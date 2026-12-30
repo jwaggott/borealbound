@@ -38,6 +38,7 @@ Plans remain in the current browser. When another tab changes the journal, the o
 python tests/save_conflict.py
 python tests/review.py
 python tests/report.py
+python tests/access.py
 python tests/itinerary.py
 python tests/itinerary_copy.py
 python tests/planning_guidance.py
@@ -100,3 +101,5 @@ Opening a section does not mark it reviewed. The equipment and meal pages each o
 The existing branch-published site also uses the bundled, versioned entry assets now. Run npm run build and commit index.html, branch-release.json and the generated root boreal.*.js/style.*.css files with runtime changes. Source modules and style.css remain editable; npm start rebuilds before serving. The last five generated entry generations are retained to support cached older HTML pages. Switching Pages to GitHub Actions is still needed only for deploying the tested artifact automatically; current branch publication already gets versioned assets.
 
 Day-by-day planning offers explicit shortcuts to copy an entered campsite or the previous day’s finish into an empty place field. These are one-time copies, not linked fields: later edits do not overwrite your daily entries. Collapsed days show the entered start and finish, and booking records still require reconfirmation after campsite or date changes.
+
+Selected trips now include a route-specific launch and return plan. Same-access trips derive their take-out from the launch; one-way trips keep a separate take-out and return arrangement. Earlier one-way notes stay saved when changing the finish choice. Explicit shortcuts can fill empty daily start/finish fields, and differing access labels produce review notes without overwriting the itinerary. JSON, readable and printed journals include the same effective access facts and review notes. These are planner-entered arrangements, not access or shuttle confirmations.

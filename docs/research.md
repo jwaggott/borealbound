@@ -37,3 +37,17 @@ Verified the three existing Ontario outlines and added:
 - St. Nora–Kushog–Kabakwa–Saskatchewan–Big Brother–Big Hawk–Sherborne: 24 km, 2–4 days; seven carries, longest 1,177 m. One carry crosses Highway 35; this source warning is displayed before selection. No loop/return logistics are inferred.
 
 Permits are campsite- and date-specific. The FAQ prohibits exceeding campsite occupancy or tent limits but does not supply a universal numeric limit, so the app asks users to verify the chosen sites’ capacities rather than inventing a group limit. Booking links open the municipality’s reservation landing page. Maps, nightly campsites, current water levels, ice, conditions and access still require review with the managing organisation. No per-day itinerary, guaranteed suitability, cost, driving distance or availability is fabricated.
+
+
+## British Columbia: full Bowron circuit — reviewed 30 December 2026
+
+Official sources reviewed:
+
+- https://bcparks.ca/bowron-lake-park/
+- https://bcparks.ca/bowron-lake-park/paddling-camping-skills-bowron-lake-canoe-circuit
+- https://nrs.objectstore.gov.bc.ca/kuwyyf/bowron_lake_canoe_circuit_brochure_cfd4cc7143.pdf
+- https://bcparks.ca/reservations/backcountry-camping/canoe-circuits/#bowron-lake-canoe-circuit
+
+The park page describes the full circuit as 116 km of waterways and connecting land, taking six to ten days. It lists 10.8 km of portages in total. Keep the total separate from the longest individual carry; individual lengths have not been transcribed into this collection. The skills page describes large lakes and fast-flowing Class I river sections, with high-volume water in flood, and calls for intermediate/advanced paddling and wilderness experience. The route is classified as mixed waterways and does not appear under the Lakes or Rivers preference. Either includes it; this is not a suitability assessment.
+
+The linked pre-trip booklet identifies the registration centre and adjacent first portage. It also contains older fee and reservation details that are not copied into the app; use the current reservation page for booking rules, fees and party arrangements. The shorter West Side option is a different itinerary and has not been added as a fixed-distance route. No campsite availability, live conditions, transport estimates, group-capacity match or current price is inferred.

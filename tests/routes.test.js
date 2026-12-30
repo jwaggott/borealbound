@@ -68,3 +68,15 @@ test('short-carry preferences do not rank missing carry measurements as zero',()
  const malformed=matchRoutes({region:'Ontario',days:2,maxPortageM:false});
  assert.ok(malformed.matches.length>0);
 });
+
+test('Bowron full circuit uses official duration, mixed waterways and aggregate portage facts honestly',()=>{
+ const route=routes.find(route=>route.id==='bowron-full-circuit');
+ assert.equal(route.planning.distanceKm,116);assert.equal(route.planning.distanceIncludesPortages,true);assert.equal(route.planning.totalPortageKm,10.8);assert.equal(route.planning.longestPortageM,null);
+ assert.deepEqual(route.planning.durationDays,[6,10]);assert.equal(route.tags.water,'mixed');
+ const result=matchRoutes({region:'Western Canada',days:7,water:'Either'});assert.equal(result.matches.length,1);assert.equal(result.matches[0].route.id,route.id);
+ assert.ok(result.matches[0].reasons.some(reason=>reason.includes('river sections')));
+ assert.equal(matchRoutes({region:'Western Canada',days:3}).matches.length,0);
+ assert.equal(matchRoutes({region:'Western Canada',days:7,water:'Lakes'}).matches.length,0);
+ assert.equal(matchRoutes({region:'Western Canada',days:7,maxPortageM:20000}).matches.length,0);
+ assert.ok(route.cautions.some(note=>note.includes('wilderness')));assert.ok(route.cautions.some(note=>note.includes('Class I')));
+});

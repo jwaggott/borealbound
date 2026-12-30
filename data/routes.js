@@ -41,17 +41,18 @@ const destinationProfiles = [
   }
 ];
 
-export const ROUTE_COLLECTION_VERSION='2026-12-21-routes-3';
+export const ROUTE_COLLECTION_VERSION='2026-12-30-routes-4';
 export const routes=[...destinationProfiles.map(route=>({...route,kind:'destination',region:'Ontario'})),...publishedRoutes];
 
 export function matchRoutes(answers, catalogue = routes) {
   const region=answers.region||'Ontario';
+  const outlines=catalogue.filter(route=>route.kind==='route'),provinces=[...new Set(outlines.map(route=>route.province))],regions=new Set(outlines.map(route=>route.region||'Ontario'));
   const notes=[
-    'These are sourced route outlines in Ontario and Nova Scotia. Published durations and carries inform this shortlist; current conditions and campsite availability are not checked.',
+    `These are sourced route outlines in ${provinces.join(', ')}. Published durations and carries inform this shortlist; current conditions and campsite availability are not checked.`,
     'Travel time, budget, group limits and travel dates have not been checked. No bookings or live conditions are checked.'
   ];
-  if(!['Ontario','Atlantic Canada','Anywhere in Canada'].includes(region))return {matches:[],notes:['No researched routes in that region yet. Your entries are saved. The current collection covers Ontario and Nova Scotia.']};
-  if(answers.water==='Rivers')return {matches:[],notes:['River-focused itineraries have not been researched for this collection. Your river preference is saved.']};
+  if(region!=='Anywhere in Canada'&&!regions.has(region))return {matches:[],notes:[`No researched routes in that region yet. Your entries are saved. The current collection covers ${provinces.join(', ')}.`]};
+  if(answers.water==='Rivers'&&!outlines.some(route=>route.tags.water==='rivers'))return {matches:[],notes:['River-focused itineraries have not been researched for this collection. Your river preference is saved.']};
   if(answers.season==='Winter')return {matches:[],notes:['This collection covers open-water trips. Winter paddling has not been researched.']};
   const carryValue=answers.maxPortageM;
   const carryLimit=nonNegativeNumber(carryValue);
@@ -64,12 +65,14 @@ export function matchRoutes(answers, catalogue = routes) {
   for(const route of catalogue){
     if(region!=='Anywhere in Canada'&&(route.region||'Ontario')!==region)continue;
     const planning=route.planning;
+    if(answers.water==='Lakes'&&route.tags.water!=='lakes'||answers.water==='Rivers'&&route.tags.water!=='rivers')continue;
     if(route.kind==='destination'){if(!avoidCarries&&carryLimit===null)destinations.push(route);continue;}
     if(avoidCarries&&planning?.portageRequired!==false)continue;
     if(carryLimit!==null&&(!Number.isFinite(planning?.longestPortageM)||planning.longestPortageM>carryLimit))continue;
     const duration=planning?.durationDays;
     if(requestedDays&&duration&&(requestedDays<duration[0]||requestedDays>duration[1]))continue;
-    const reasons=[`In your selected region: ${route.province}.`,'Lake-based paddling; check the specific waters and conditions.'];
+    const waterReason=route.tags.water==='mixed'?'Includes lakes and river sections; review the published river guidance and current conditions.':route.tags.water==='rivers'?'River-focused paddling; review current flows and route guidance.':'Lake-based paddling; check the specific waters and conditions.';
+    const reasons=[`In your selected region: ${route.province}.`,waterReason];
     let score=0;
     if(answers.portages==='Some short carries'&&Number.isFinite(planning?.longestPortageM)){score-=Math.ceil(planning.longestPortageM/250);}
     if(requestedDays&&duration){score+=3;reasons.push(`Published outline fits your ${requestedDays}-day window.`);}
@@ -101,7 +104,7 @@ export function routeExperienceChecks(route,trip={}){
  if(pastDays===0)checks.push('You have not recorded a completed canoe trip. Plan practice paddles and review this itinerary with an experienced trip leader.');
  else if(pastDays!==undefined&&Number(trip.days)>pastDays)checks.push('This plan is longer than the longest trip range you recorded. Review daily travel and rest days before choosing it.');
  if(pastCarry!==undefined&&Number.isFinite(route.planning?.longestPortageM)&&route.planning.longestPortageM>pastCarry)checks.push(`The published longest carry (${route.planning.longestPortageM} m) exceeds the portage range you recorded. Review the carry, load and group support.`);
- if(route.planning?.portageRequired&&!Number.isFinite(route.planning.longestPortageM))checks.push('The published longest carry is unavailable. Check current map measurements before comparing the route with your carry limit or experience.');
+ if(route.planning?.portageRequired&&!Number.isFinite(route.planning.longestPortageM))checks.push('The longest carry is unavailable in this collection. Check current map measurements before comparing the route with your carry limit or experience.');
  if(pastCarry===undefined&&route.planning?.portageRequired)checks.push('Your portage history is uncertain. Review the published carries before choosing this route.');
  if(!checks.length)checks.push('Your recorded experience does not establish suitability. Review wind, navigation, daily distance and the needs of everyone in the group.');
  return checks;

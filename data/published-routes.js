@@ -66,7 +66,18 @@ export const publishedRoutes=[
   planning:{distanceKm:null,durationDays:null,portageRequired:false,longestPortageM:0,portageDescription:'No carries in the published shoreline option',access:'Jakes Landing or Eel Weir below the lake'},
   tags:{water:'lakes',style:'either'},cautions:['Large-lake wind and waves remain important. Route length and camping need a separate itinerary.'],
   sources:[{title:'Parks Canada route outlines',url:keji},{title:'Parks Canada paddling guidance',url:'https://parks.canada.ca/pn-np/ns/kejimkujik/activ/cano-kayak'}],reviewed:'2026-12-03'
+ },
+ {
+  id:'bowron-full-circuit',name:'Bowron Lake full canoe circuit',park:'Bowron Lake Park',province:'British Columbia',region:'Western Canada',kind:'route',
+  description:'A remote canoe-and-portage circuit through lakes and connecting river sections in British Columbia. This outline is for the full circuit, not the shorter West Side trip.',
+  facts:['BC Parks describes the full circuit as a 116 km chain of waterways and connecting land.','The park gives six to ten days for the full circuit.','BC Parks lists 10.8 km of portages in total; this is not the longest individual carry.'],
+  planning:{distanceKm:116,distanceIncludesPortages:true,durationDays:[6,10],portageRequired:true,totalPortageKm:10.8,longestPortageM:null,portageDescription:'10.8 km of portages in total; individual lengths need map review',access:'Bowron Lake registration centre; the first circuit portage begins beside it'},
+  tags:{water:'mixed',style:'moving'},
+  cautions:['BC Parks calls for wilderness canoeing experience, boat control around river obstacles and practised capsize rescues. Trip length alone does not establish these skills.','The circuit includes fast-flowing Class I river sections, with high-volume water in flood. Review current river guidance, obstacles and conditions.','Cold lakes, wind, sudden storms and remote travel can delay the itinerary. There is no cellphone reception on the circuit.','Confirm current party-size rules, reservations, registration and orientation with BC Parks. Camping arrangements depend on the party type.'],
+  booking:{url:'https://bcparks.ca/reservations/backcountry-camping/canoe-circuits/#bowron-lake-canoe-circuit',label:'Check circuit reservations and requirements with BC Parks'},
+  sources:[{title:'BC Parks route and park information',url:'https://bcparks.ca/bowron-lake-park/'},{title:'BC Parks paddling and camping skills',url:'https://bcparks.ca/bowron-lake-park/paddling-camping-skills-bowron-lake-canoe-circuit'},{title:'BC Parks pre-trip booklet and access information',url:'https://nrs.objectstore.gov.bc.ca/kuwyyf/bowron_lake_canoe_circuit_brochure_cfd4cc7143.pdf'},{title:'Current BC Parks circuit reservations',url:'https://bcparks.ca/reservations/backcountry-camping/canoe-circuits/#bowron-lake-canoe-circuit'}],reviewed:'2026-12-30'
  }
+
 ];
 
 for(const route of publishedRoutes.filter(route=>route.province==='Ontario')){

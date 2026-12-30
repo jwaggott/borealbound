@@ -22,7 +22,7 @@ The development server uses port 3000. GitHub Pages publishes the static app fro
 4. Add road-distance and per-person cost estimates for each route, then filter. Unknown estimates are identified and can be kept or excluded; prices and driving distances are not fetched automatically.
 5. Choose a route, follow the current-map, campsite capacity and conditions checklist, and use the managing organisation’s booking link. Plan gear, meals and costs in the same notebook; export or print it.
 
-Suggestions use a local rules-based matcher, not a remote AI service. The collection has six published Ontario route outlines, two Nova Scotia outlines, and three broader Ontario destination profiles. Only route outlines appear as matched trips; destination profiles are separate research links and never claim to fit a duration. Ontario is the default region. Six Ontario outlines were checked against the municipality’s route, permit and FAQ pages on 21 December 2026. See `docs/research.md`.
+Suggestions use a local rules-based matcher, not a remote AI service. The collection has six published Ontario route outlines, two Nova Scotia outlines, the full Bowron circuit in British Columbia, and three broader Ontario destination profiles. Only route outlines appear as matched trips; destination profiles are separate research links and never claim to fit a duration. Ontario is the default region. Six Ontario outlines were checked against the municipality’s route, permit and FAQ pages on 21 December 2026. See `docs/research.md`.
 
 Published durations and explicit carry limits affect the shortlist; camping style and carries above the recorded experience range affect ordering. Experience checks flag demands above recorded ranges and do not certify suitability. Unknown carry lengths are not zero. Gear and meals do not determine route suitability. Live conditions, road distances, prices, group limits and campsite availability are not generated. Changing starting town invalidates old road estimates; group size, dates and trip length invalidate old cost estimates. Stale submissions must be refreshed before a new route can be selected. Earlier saved journals and destination names remain readable and exportable.
 
@@ -50,6 +50,7 @@ python tests/planner.py
 python tests/smoke.py
 python tests/notebook.py
 python tests/published_routes.py
+python tests/western_route.py
 python tests/route_comparison.py
 python tests/trip_details.py
 ```

@@ -20,7 +20,7 @@ import {mealSummary} from './meals.js';
 import {escape as e,sourceLinks} from './shared.js';
 function routeFacts(route){
  const p=route.planning;if(!p)return '<p class="form-note">Route length, duration and carries depend on the itinerary you choose.</p>';
- const distance=p.distanceKm?`${p.distanceApproximate?'About ':''}${p.distanceKm} km`:'Depends on itinerary';
+ const distance=p.distanceKm?`${p.distanceApproximate?'About ':''}${p.distanceKm} km${p.distanceIncludesPortages?' including portages':''}`:'Depends on itinerary';
  const duration=p.durationDays?(p.durationDays[0]===p.durationDays[1]?`${p.durationDays[0]} days`:`${p.durationDays[0]}–${p.durationDays[1]} days`):'Not fixed';
  return `<dl class="route-facts"><div><dt>Published distance</dt><dd>${distance}</dd></div><div><dt>Published duration</dt><dd>${duration}</dd></div><div><dt>Portages</dt><dd>${e(p.portageDescription)}</dd></div><div><dt>Access</dt><dd>${e(p.access)}</dd></div></dl>`;
 }

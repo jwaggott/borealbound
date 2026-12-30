@@ -47,6 +47,7 @@ python tests/plan_reviews.py
 python tests/route_first.py
 python tests/onboarding.py
 python tests/planner.py
+python tests/packing_handoff.py
 python tests/smoke.py
 python tests/notebook.py
 python tests/published_routes.py
@@ -107,3 +108,5 @@ Day-by-day planning offers explicit shortcuts to copy an entered campsite or the
 Selected trips now include a route-specific launch and return plan. Same-access trips derive their take-out from the launch; one-way trips keep a separate take-out and return arrangement. Earlier one-way notes stay saved when changing the finish choice. Explicit shortcuts can fill empty daily start/finish fields, and differing access labels produce review notes without overwriting the itinerary. JSON, readable and printed journals include the same effective access facts and review notes. These are planner-entered arrangements, not access or shuttle confirmations.
 
 Cost summaries, readable journals and generated JSON category breakdowns share strict numeric parsing. Explicit zero remains zero; blank, boolean, structured, hexadecimal and out-of-range legacy values remain unestimated. Raw saved entries stay in the journal for recovery.
+
+Gear includes a downloadable packing handoff grouped by the recorded person responsible, with arrangements and quantities still to pack. Excluded items are omitted. Changing responsibility invalidates the equipment review; packing changes do not. Canonical quantities are shared across the checklist, journal and exports; malformed overrides cannot hide suggested items or fabricate packed completion. Raw saved entries remain in the exported journal for recovery.

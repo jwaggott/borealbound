@@ -1,9 +1,9 @@
-import {allGear,gearQuantity,groupNumbers} from './equipment.js';
+import {allGear,gearQuantity,groupNumbers,gearSetup,gearEntries} from './equipment.js';
 import {mealSlots,getMeal,mealServings} from './meals.js';
 export function planReviewContext(state,type){
  const {people,days}=groupNumbers(state.trip||{});
  const base=[people,days,state.trip?.routeId||'',state.trip?.dateTbd?'TBD':state.trip?.date||''];
- if(type==='gear')return JSON.stringify([...base,Number(state.gearPlan?.canoes)||Math.ceil(people/2),Number(state.gearPlan?.tentCapacity)||2,Boolean(state.mealPlan?.noStove),allGear.map(item=>[item.id,gearQuantity(item,state.trip||{},state.gearPlan||{}),state.gearPlan?.items?.[item.id]?.source||'Not arranged'])]);
+ if(type==='gear'){const setup=gearSetup(state.trip||{},state.gearPlan||{});return JSON.stringify([...base,setup.canoes,setup.tentCapacity,Boolean(state.mealPlan?.noStove),gearEntries(state.trip||{},state.gearPlan||{}).map(item=>[item.id,item.needed,item.source,item.owner])]);}
  if(type==='food'){
   const details=new Map();
   const menu=Array.from({length:days},(_,day)=>mealSlots.map(slot=>{

@@ -1,3 +1,4 @@
+import {nonNegativeNumber} from './numbers.js';
 // Suggested planning quantities, not a complete equipment or legal compliance assessment.
 export const gearSections = [
   {id:'water',title:'On the water',description:'Boats, paddles and the items kept with each canoe.',items:[
@@ -46,23 +47,41 @@ export const gearSections = [
   ]}
 ];
 export const allGear = gearSections.flatMap(section=>section.items.map(([id,name,basis,why])=>({id,name,basis,why,section:section.id})));
+const count=(value,max)=>{const amount=nonNegativeNumber(value,max);return Number.isInteger(amount)?amount:null;};
 export function groupNumbers(trip={}) {
-  const people=Math.max(1,Math.min(100,Math.round(Number(trip.size)||4)));
-  const days=Math.max(1,Math.min(90,Math.round(Number(trip.days)||3)));
-  return {people,days};
+ const people=count(trip.size,100),days=count(trip.days,90);
+ return {people:people!==null&&people>0?people:4,days:days!==null&&days>0?days:3};
+}
+export function gearSetup(trip,plan={}){
+ const {people}=groupNumbers(trip),boats=count(plan.canoes,100),places=count(plan.tentCapacity,20);
+ return {canoes:boats!==null&&boats>0?boats:Math.ceil(people/2),tentCapacity:places!==null&&places>0?places:2};
 }
 export function gearQuantity(item,trip,plan={}) {
-  const {people}=groupNumbers(trip);
-  const canoes=Math.max(1,Math.min(100,Math.round(Number(plan.canoes)||Math.ceil(people/2))));
-  const capacity=Math.max(1,Math.min(20,Math.round(Number(plan.tentCapacity)||2)));
-  const base={person:people,canoe:canoes,tent:Math.ceil(people/capacity),group:1}[item.basis];
-  const saved=plan.items?.[item.id];
-  return Number.isFinite(Number(saved?.needed))&&saved?.needed!==''?Math.max(0,Math.min(1000,Math.round(Number(saved.needed)))):base;
+ const {people}=groupNumbers(trip),{canoes,tentCapacity}=gearSetup(trip,plan);
+ const base={person:people,canoe:canoes,tent:Math.ceil(people/tentCapacity),group:1}[item.basis];
+ const saved=plan.items?.[item.id];
+ if(saved?.source==='Not needed')return 0;
+ return count(saved?.needed,1000)??base;
+}
+export function gearPacked(value){return count(value,1000)??0;}
+export function gearEntries(trip,plan={}){
+ const sources=['Not arranged','Already own','Borrow','Rent','Buy','Not needed'];
+ return allGear.map(item=>{
+  const saved=plan.items?.[item.id]||{},needed=gearQuantity(item,trip,plan),packed=gearPacked(saved.packed);
+  return {...item,needed,packed,remaining:Math.max(0,needed-packed),source:sources.includes(saved.source)?saved.source:'Not arranged',owner:typeof saved.owner==='string'?saved.owner.trim():''};
+ });
 }
 export function gearProgress(trip,plan={}) {
-  const included=allGear.filter(item=>gearQuantity(item,trip,plan)>0);
-  const packed=included.filter(item=>Number(plan.items?.[item.id]?.packed||0)>=gearQuantity(item,trip,plan)).length;
-  return {packed,total:included.length};
+ const included=gearEntries(trip,plan).filter(item=>item.needed>0);
+ return {packed:included.filter(item=>item.remaining===0).length,total:included.length};
+}
+export function packingGroups(trip,plan={}){
+ const groups=new Map();
+ for(const item of gearEntries(trip,plan).filter(item=>item.needed>0)){
+  if(!groups.has(item.owner))groups.set(item.owner,[]);
+  groups.get(item.owner).push(item);
+ }
+ return [...groups].map(([owner,items])=>({owner,items})).sort((a,b)=>!a.owner?1:!b.owner?-1:a.owner.localeCompare(b.owner));
 }
 export const gearSources=[
   {title:'Ontario Parks packing checklist',url:'https://www.ontarioparks.ca/ambassadors/campingessentials/campingchecklist'},

@@ -37,6 +37,7 @@ Plans remain in the current browser. When another tab changes the journal, the o
 ```sh
 python tests/save_conflict.py
 python tests/review.py
+python tests/cost_reporting.py
 python tests/report.py
 python tests/access.py
 python tests/itinerary.py
@@ -103,3 +104,5 @@ The existing branch-published site also uses the bundled, versioned entry assets
 Day-by-day planning offers explicit shortcuts to copy an entered campsite or the previous day’s finish into an empty place field. These are one-time copies, not linked fields: later edits do not overwrite your daily entries. Collapsed days show the entered start and finish, and booking records still require reconfirmation after campsite or date changes.
 
 Selected trips now include a route-specific launch and return plan. Same-access trips derive their take-out from the launch; one-way trips keep a separate take-out and return arrangement. Earlier one-way notes stay saved when changing the finish choice. Explicit shortcuts can fill empty daily start/finish fields, and differing access labels produce review notes without overwriting the itinerary. JSON, readable and printed journals include the same effective access facts and review notes. These are planner-entered arrangements, not access or shuttle confirmations.
+
+Cost summaries, readable journals and generated JSON category breakdowns share strict numeric parsing. Explicit zero remains zero; blank, boolean, structured, hexadecimal and out-of-range legacy values remain unestimated. Raw saved entries stay in the journal for recovery.

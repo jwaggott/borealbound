@@ -307,3 +307,6 @@ details[open]>summary::before{transform:rotate(90deg)}
 @media(max-width:600px) { .access-fields { grid-template-columns:1fr; } }
 
 .access-choice { display:grid; gap:8px; align-content:start; }
+
+.cost-field { display:grid; gap:9px; align-content:start; min-width:0; }
+.cost-field .form-note { font-size:13px; line-height:1.4; }

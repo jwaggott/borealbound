@@ -11,7 +11,7 @@ import {animatePage} from './transitions.js';
 import {routes,matchRoutes,routeExperienceChecks,ROUTE_COLLECTION_VERSION} from '../data/routes.js';
 import {gearProgress,groupNumbers,gearEntries} from '../data/equipment.js';
 import {groceryList,quantityLabel,mealSlots,getMeal,mealServings} from '../data/meals.js';
-import {itineraryDays,itineraryAccessWarnings} from '../data/itinerary.js';
+import {itineraryDays,itineraryAccessWarnings,itineraryContinuityWarnings} from '../data/itinerary.js';
 import {costSummary,costEntries} from '../data/costs.js';
 import {itineraryMarkup,bindItinerary} from './itinerary.js';
 import {printJournal,downloadReadableJournal} from './report.js';
@@ -31,7 +31,7 @@ export function journalInput(state){
 export const journalSignature=state=>JSON.stringify(journalInput(state));
 export function exportJournal(state){
  const {people,days}=groupNumbers(state.trip);
- return {...state,version:3,generatedPlan:{review:{access:state.trip.routeId?[...accessReviewReasons(state.itineraries?.[state.trip.routeId]),...itineraryAccessWarnings(state.trip,state.itineraries?.[state.trip.routeId])]:[],route:selectedRouteReview(state),costs:costReviewReasons(state.office,state.trip),equipment:planReviewReasons(state,'gear'),meals:planReviewReasons(state,'food')},selectedRoute:routes.find(route=>route.id===state.trip.routeId)||null,access:state.trip.routeId?accessPlan(state.itineraries?.[state.trip.routeId]):null,itinerary:state.trip.routeId?itineraryDays(state.trip,state.itineraries?.[state.trip.routeId]):[],costs:{...costSummary(state.office,state.trip.size),categories:costEntries(state.office)},equipment:gearEntries(state.trip,state.gearPlan),meals:Array.from({length:days},(_,day)=>({day:day+1,meals:mealSlots.map(slot=>{const recipe=getMeal(state.mealPlan,day,slot);return {slot,recipe:recipe?.name||null,people:mealServings(state.mealPlan,`${day}-${slot}`,people)};})})),groceries:groceryList(state.mealPlan,people,days)}};
+ return {...state,version:3,generatedPlan:{review:{itinerary:state.trip.routeId?itineraryContinuityWarnings(state.trip,state.itineraries?.[state.trip.routeId]):[],access:state.trip.routeId?[...accessReviewReasons(state.itineraries?.[state.trip.routeId]),...itineraryAccessWarnings(state.trip,state.itineraries?.[state.trip.routeId])]:[],route:selectedRouteReview(state),costs:costReviewReasons(state.office,state.trip),equipment:planReviewReasons(state,'gear'),meals:planReviewReasons(state,'food')},selectedRoute:routes.find(route=>route.id===state.trip.routeId)||null,access:state.trip.routeId?accessPlan(state.itineraries?.[state.trip.routeId]):null,itinerary:state.trip.routeId?itineraryDays(state.trip,state.itineraries?.[state.trip.routeId]):[],costs:{...costSummary(state.office,state.trip.size),categories:costEntries(state.office)},equipment:gearEntries(state.trip,state.gearPlan),meals:Array.from({length:days},(_,day)=>({day:day+1,meals:mealSlots.map(slot=>{const recipe=getMeal(state.mealPlan,day,slot);return {slot,recipe:recipe?.name||null,people:mealServings(state.mealPlan,`${day}-${slot}`,people)};})})),groceries:groceryList(state.mealPlan,people,days)}};
 }
 export function renderJournal({content,state,save,onSelect}){
  function draw(transition=false){

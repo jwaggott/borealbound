@@ -40,3 +40,16 @@ export function itineraryAccessWarnings(trip,plan){
  if(access.takeout&&last?.finish.trim()&&!same(access.takeout,last.finish))warnings.push('The final day finishes with a different label from the take-out location. Check the planned finish and return arrangement.');
  return warnings;
 }
+
+export function itineraryContinuityWarnings(trip,plan){
+ const days=itineraryDays(trip,plan),warnings=[];
+ const same=(a,b)=>a.trim().normalize('NFC').toLowerCase().replace(/\s+/g,' ')===b.trim().normalize('NFC').toLowerCase().replace(/\s+/g,' ');
+ for(const [index,day] of days.entries()){
+  if(day.overnight&&day.finish.trim()&&day.campsite.trim()&&!same(day.finish,day.campsite))warnings.push(`Day ${day.day} finishes with a different label from night ${day.day}’s campsite. Check that they describe the same overnight stop or explain the transfer in your travel notes.`);
+  if(index>0&&day.start.trim()){
+   const previous=days[index-1],stop=previous.campsite?.trim()||previous.finish.trim();
+   if(stop&&!same(day.start,stop))warnings.push(`Day ${day.day} starts with a different label from the previous overnight stop. Check the connection or explain the transfer in your travel notes.`);
+  }
+ }
+ return warnings;
+}

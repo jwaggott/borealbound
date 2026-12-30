@@ -19,6 +19,7 @@ with notebook(width=390,height=844) as page:
     assert page.get_by_label('Night 1 booking status',exact=True).input_value()=='booked'
     page.get_by_label('Night 1 campsite',exact=True).fill('Site 18')
     assert page.get_by_label('Night 1 booking status',exact=True).input_value()=='unconfirmed'
+    assert 'Check day-to-day connections · 1' in page.locator('#itinerary-connections').inner_text()
     page.get_by_label('Night 1 booking status',exact=True).select_option('booked')
     section(page,'Trip');page.get_by_label('Choose a date',exact=True).check();page.get_by_label('Departure date',exact=True).fill('2027-07-15')
     section(page,'Journal')
@@ -35,6 +36,8 @@ with notebook(width=390,height=844) as page:
     with page.expect_download() as dl:click(page,'Export journal')
     saved=json.load(open(dl.value.path()))
     assert saved['version']==3
+    assert len(saved['generatedPlan']['review']['itinerary'])==1
+    assert saved['generatedPlan']['review']['itinerary'][0].startswith('Day 1 finishes')
     assert saved['generatedPlan']['itinerary'][0]['start']=='Our launch'
     assert saved['generatedPlan']['itinerary'][0]['distanceKm']==7.5
     assert saved['generatedPlan']['itinerary'][0]['date']=='2027-07-15'

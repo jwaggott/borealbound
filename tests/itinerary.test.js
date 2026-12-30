@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {itineraryDays,itineraryProgress,bookingContext} from '../data/itinerary.js';
+import {itineraryDays,itineraryProgress,bookingContext,itineraryContinuityWarnings} from '../data/itinerary.js';
 import {costSummary} from '../data/costs.js';
 test('itineraries use calendar days and one fewer overnight, including leap years',()=>{
  const days=itineraryDays({days:3,date:'2028-02-28'});
@@ -46,4 +46,12 @@ test('malformed saved paddling distances stay unknown instead of becoming zero',
 test('invalid recovered durations do not create an invented daily itinerary',()=>{
  for(const days of [true,false,[],[2],{},'0x10',null,'',1.5,Infinity,-1])assert.deepEqual(itineraryDays({days}),[]);
  assert.equal(itineraryDays({days:'2'}).length,2);
+});
+
+test('daily connections compare entered labels without changing places or inventing geography',()=>{
+ const trip={days:3},plan={days:{0:{finish:'Site 12',campsite:'Site 18'},1:{start:'Site 12',finish:'  NORTH  CAMP ',campsite:'North camp'},2:{start:'north camp'}}};
+ const before=structuredClone(plan),warnings=itineraryContinuityWarnings(trip,plan);
+ assert.equal(warnings.length,2);assert(warnings[0].startsWith('Day 1'));assert(warnings[1].startsWith('Day 2'));
+ assert.deepEqual(plan,before);assert.deepEqual(itineraryContinuityWarnings(trip,{}),[]);
+ plan.days[0].finish='Site 18';plan.days[1].start='site 18';assert.deepEqual(itineraryContinuityWarnings(trip,plan),[]);
 });

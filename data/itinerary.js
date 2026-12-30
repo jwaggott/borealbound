@@ -15,3 +15,17 @@ export function itineraryProgress(trip,plan){
  const days=itineraryDays(trip,plan);const nights=days.filter(day=>day.overnight);
  return {travelDays:days.filter(day=>day.start.trim()&&day.finish.trim()).length,distanceDays:days.filter(day=>day.distanceKm!==null).length,distanceKm:days.reduce((total,day)=>total+(day.distanceKm??0),0),days:days.length,nights:nights.length,campsites:nights.filter(day=>day.campsite.trim()).length,booked:nights.filter(day=>day.campsite.trim()&&day.booking==='booked').length};
 }
+
+// Offer explicit copies of the planner's own entries; never infer a new place.
+export function itineraryCopySuggestions(trip,plan){
+ const days=itineraryDays(trip,plan),suggestions=[];
+ for(const [index,day] of days.entries()){
+  if(!day.start.trim()&&index>0){
+   const previous=days[index-1];
+   const value=previous.finish.trim()||previous.campsite?.trim();
+   if(value)suggestions.push({day:index,field:'start',value,sourceDay:index,sourceField:previous.finish.trim()?'finish':'campsite'});
+  }
+  if(day.overnight&&!day.finish.trim()&&day.campsite.trim())suggestions.push({day:index,field:'finish',value:day.campsite.trim(),sourceDay:day.day,sourceField:'campsite'});
+ }
+ return suggestions;
+}

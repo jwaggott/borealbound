@@ -294,3 +294,8 @@ details[open]>summary::before{transform:rotate(90deg)}
 .comparison-scroll-hint { display:none; }
 @media(max-width:700px) { .comparison-scroll-hint { display:block; } }
 .comparison-scroll:focus-visible { outline:2px solid var(--green); outline-offset:4px; }
+
+.itinerary-place { min-width:0; }
+.itinerary-copy { margin-top:8px; font-size:13px; text-align:left; overflow-wrap:anywhere; }
+.day-route-preview { display:block; margin-top:5px; font-size:13px; font-weight:normal; color:#56634e; overflow-wrap:anywhere; }
+.day-route-preview:empty { display:none; }

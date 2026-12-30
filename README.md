@@ -39,6 +39,7 @@ python tests/save_conflict.py
 python tests/review.py
 python tests/report.py
 python tests/itinerary.py
+python tests/itinerary_copy.py
 python tests/planning_guidance.py
 python tests/plan_reviews.py
 python tests/route_first.py
@@ -97,3 +98,5 @@ Check Boreal Bound runs unit checks and browser journeys against that exact stat
 Opening a section does not mark it reviewed. The equipment and meal pages each offer an explicit review checkbox. Relevant trip, quantity, arrangement, menu, portion, ingredient-exclusion or recipe changes make that review outdated while retaining the entered plan. Packing counts and grocery checkmarks do not invalidate the planning review. The journal’s next action and both readable/JSON exports use the same review status. These reviews record the planner’s acknowledgement, not a readiness or safety assessment.
 
 The existing branch-published site also uses the bundled, versioned entry assets now. Run npm run build and commit index.html, branch-release.json and the generated root boreal.*.js/style.*.css files with runtime changes. Source modules and style.css remain editable; npm start rebuilds before serving. The last five generated entry generations are retained to support cached older HTML pages. Switching Pages to GitHub Actions is still needed only for deploying the tested artifact automatically; current branch publication already gets versioned assets.
+
+Day-by-day planning offers explicit shortcuts to copy an entered campsite or the previous day’s finish into an empty place field. These are one-time copies, not linked fields: later edits do not overwrite your daily entries. Collapsed days show the entered start and finish, and booking records still require reconfirmation after campsite or date changes.

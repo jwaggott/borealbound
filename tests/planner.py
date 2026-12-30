@@ -25,6 +25,16 @@ with notebook() as page:
     oats=page.locator('.grocery-row').filter(has_text='Rolled oats')
     assert oats.get_by_text('240 g',exact=True).is_visible()
     assert not oats.get_by_role('checkbox').is_checked()
+    click(page,'Daily menu')
+    portions=page.get_by_label('Day 1 breakfast people eating',exact=True)
+    portions.fill('');portions.press('Tab')
+    assert page.get_by_label('Day 1 breakfast people eating',exact=True).input_value()=='5'
+    page.evaluate('''()=>{const key='boreal-bound-trip-v1',s=JSON.parse(localStorage.getItem(key));s.mealPlan.servings['0-breakfast']=true;s.mealPlan.packed.oats='Infinity';localStorage.setItem(key,JSON.stringify(s));}''');page.reload()
+    assert page.get_by_label('Day 1 breakfast people eating',exact=True).input_value()=='5'
+    click(page,'Grocery list')
+    oats=page.locator('.grocery-row').filter(has_text='Rolled oats')
+    assert oats.get_by_text('400 g',exact=True).is_visible()
+    assert not oats.get_by_role('checkbox').is_checked()
     click(page,'Food preferences')
     page.get_by_label('Menu preference',exact=True).select_option('vegan')
     page.get_by_label('Gluten-containing grains',exact=True).check();page.get_by_label('Milk',exact=True).check()

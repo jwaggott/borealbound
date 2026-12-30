@@ -1,3 +1,4 @@
+import {nonNegativeNumber} from './numbers.js';
 // Original starter menu ideas. Quantities are editable cooking estimates per person, not dietary prescriptions.
 const ingredient=(id,name,amount,unit='g')=>({id,name,amount,unit});
 export const recipes=[
@@ -53,6 +54,8 @@ export const foodSources=[
 ];
 
 export function mealServings(plan,key,people) {
- const value=Number(plan.servings?.[key]);
- return Number.isFinite(value)&&value>=1?Math.min(100,Math.round(value)):people;
+ const value=nonNegativeNumber(plan.servings?.[key],100);
+ return Number.isInteger(value)&&value>=1?value:people;
 }
+
+export function foodPacked(value){return nonNegativeNumber(value)??0;}

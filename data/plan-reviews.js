@@ -2,7 +2,7 @@ import {allGear,gearQuantity,groupNumbers,gearSetup,gearEntries} from './equipme
 import {mealSlots,getMeal,mealServings} from './meals.js';
 export function planReviewContext(state,type){
  const {people,days}=groupNumbers(state.trip||{});
- const base=[people,days,state.trip?.routeId||'',state.trip?.dateTbd?'TBD':state.trip?.date||''];
+ const base=[people,days,state.trip?.routeId||'',state.trip?.dateTbd===true?'TBD':state.trip?.date||''];
  if(type==='gear'){const setup=gearSetup(state.trip||{},state.gearPlan||{});return JSON.stringify([...base,setup.canoes,setup.tentCapacity,Boolean(state.mealPlan?.noStove),gearEntries(state.trip||{},state.gearPlan||{}).map(item=>[item.id,item.needed,item.source,item.owner])]);}
  if(type==='food'){
   const details=new Map();

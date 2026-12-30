@@ -112,3 +112,5 @@ Cost summaries, readable journals and generated JSON category breakdowns share s
 Gear includes a downloadable packing handoff grouped by the recorded person responsible, with arrangements and quantities still to pack. Excluded items are omitted. Changing responsibility invalidates the equipment review; packing changes do not. Canonical quantities are shared across the checklist, journal and exports; malformed overrides cannot hide suggested items or fabricate packed completion. Raw saved entries remain in the exported journal for recovery.
 
 Daily plans flag differing labels between a day’s finish and its campsite, or the next day’s start and the previous overnight stop. These are place-name review notes, not geographic validation or booking blocks; planner entries remain untouched. The same notes appear in JSON and readable/printed journals.
+
+Meals > Grocery list offers a standalone grocery-list download using the current menu, portions, packed quantities and dietary notes. It needs no account or network after download and does not change the saved plan.

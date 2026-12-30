@@ -1,0 +1,12 @@
+import {groceryList,quantityLabel,foodPacked} from '../data/meals.js';
+import {groupNumbers} from '../data/equipment.js';
+import {departureLabel} from '../data/trip.js';
+import {escape as e} from './shared.js';
+import {reportStyles} from './report.js';
+export function groceryDocument(state){
+ const {people,days}=groupNumbers(state.trip),items=groceryList(state.mealPlan,people,days),title=state.trip.name||state.trip.destination||'Canoe trip';
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${e(title)} grocery list</title><style>${reportStyles}.journal-document{overflow-wrap:anywhere}.grocery-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px}.grocery-table th,.grocery-table td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #d6ddd1}.grocery-table th:first-child{width:50%}</style></head><body><article class="journal-document"><header><p>Boreal Bound · Grocery list</p><h1>${e(title)}</h1><p>${e(departureLabel(state.trip))} · ${people} people · ${days} days</p></header><p>Based on your current menu and portions. Round up to package sizes. Check product labels and plan water, seasoning, extra snacks and contingency food separately.</p>${items.length?`<table class="grocery-table"><thead><tr><th scope="col">Ingredient</th><th scope="col">Needed</th><th scope="col">Marked packed</th></tr></thead><tbody>${items.map(item=>`<tr><td>${e(item.name)}<br><small>${e(item.usedBy.join(' · '))}</small></td><td>${e(quantityLabel(item.amount,item.unit))}</td><td>${e(quantityLabel(foodPacked(state.mealPlan.packed?.[item.id]),item.unit))}</td></tr>`).join('')}</tbody></table>`:'<p>No meals included in this menu.</p>'}${state.food?.dietary_needs?`<h2>Dietary notes</h2><p class="report-notes">${e(state.food.dietary_needs)}</p>`:''}<p>Ingredient flags do not establish product suitability or account for cross-contact. Follow package preparation and storage instructions.</p></article></body></html>`;
+}
+export function downloadGroceries(state){
+ const url=URL.createObjectURL(new Blob([groceryDocument(state)],{type:'text/html;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='boreal-bound-grocery-list.html';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}

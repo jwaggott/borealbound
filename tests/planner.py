@@ -19,6 +19,12 @@ with notebook() as page:
     oats=page.locator('.grocery-row').filter(has_text='Rolled oats')
     assert oats.get_by_text('160 g',exact=True).is_visible()
     oats.get_by_role('checkbox').check()
+    page.locator('.meal-notes summary').click();page.locator('#food-notes [name="dietary_needs"]').fill('Label notes '+('x'*1500))
+    with page.expect_download() as download:click(page,'Download grocery list')
+    html=open(download.value.path()).read();assert '160 g' in html and 'Boreal Bound · Grocery list' in html
+    other=page.context.browser.new_page(viewport={'width':320,'height':900});other.set_content(html)
+    assert other.locator('script,img,iframe,link').count()==0
+    assert other.evaluate('document.documentElement.scrollWidth<=innerWidth');other.close()
     click(page,'Daily menu')
     page.get_by_label('Day 1 breakfast people eating',exact=True).fill('3');page.get_by_label('Day 1 breakfast people eating',exact=True).press('Tab')
     click(page,'Grocery list')

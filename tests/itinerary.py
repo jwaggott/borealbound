@@ -28,10 +28,13 @@ with notebook(width=390,height=844) as page:
     section(page,'Costs')
     assert page.locator('#apply-route-cost').is_disabled()
     page.get_by_label('Transport',exact=True).fill('125')
-    assert 'Entered subtotal: $125.00' in page.locator('#cost-summary').inner_text()
+    assert 'Entered subtotal' in page.locator('#cost-summary').inner_text()
+    assert page.locator('#cost-summary strong').first.inner_text()=='$125.00'
     for label,value in [('Permits and campsites','50'),('Rentals','0'),('Food','100'),('Other','0')]:page.get_by_label(label,exact=True).fill(value)
-    assert 'Estimated group total: $275.00' in page.locator('#cost-summary').inner_text()
-    assert '$68.75 per person' in page.locator('#cost-summary').inner_text()
+    assert 'Estimated group total' in page.locator('#cost-summary').inner_text()
+    assert page.locator('#cost-summary strong').first.inner_text()=='$275.00'
+    assert 'Per person' in page.locator('#cost-summary').inner_text()
+    assert page.locator('#cost-summary strong').nth(1).inner_text()=='$68.75'
     click(page,'Use estimate for selected trip');click(page,'Review journal →')
     with page.expect_download() as dl:click(page,'Export journal')
     saved=json.load(open(dl.value.path()))

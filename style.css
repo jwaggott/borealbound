@@ -327,3 +327,6 @@ details[open]>summary::before{transform:rotate(90deg)}
 .welcome:has(.trip-starters[hidden]){display:block;max-width:660px}
 .site-header{position:static}
 @media(max-width:700px){main{padding:28px 18px 50px}.welcome{display:block;padding:28px;margin-top:16px}.welcome h1{font-size:32px}.trip-starters{border-left:0;border-top:1px solid var(--line);padding:22px 0 0;margin-top:28px}.trip-starters h2{font-size:21px}.welcome-actions{margin-top:22px}}
+/* Keep item guidance and assignments visible instead of repeating nested menus. */
+.gear-item .item-guidance{color:#646a55;max-width:68ch;line-height:1.5;margin:6px 0 14px}.gear-controls{grid-template-columns:minmax(80px,.65fr) minmax(80px,.65fr) minmax(140px,1fr) minmax(150px,1fr);margin-top:8px}.gear-controls label{min-width:0}.gear-controls input,.gear-controls select{min-width:0;width:100%}.gear-item h3{font-weight:600}.gear-section{background:transparent}
+@media(max-width:800px){.gear-controls{grid-template-columns:1fr 1fr}.gear-controls label:last-child{grid-column:auto}.gear-controls label{font-size:12px}}

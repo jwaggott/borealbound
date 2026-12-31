@@ -4,7 +4,8 @@ with notebook(width=390,height=844) as page:
  complete_trip(page,people=4,days=2);section(page,'Gear')
  page.locator('[data-plan-review="gear"]').check()
  canoe=page.locator('.gear-item').filter(has=page.get_by_role('heading',name='Canoes',exact=True))
- canoe.get_by_text('Who is bringing this?',exact=True).click();page.get_by_label('Canoes owner',exact=True).fill('Sam <lead>')
+ assert page.locator('.gear-item details').count()==0
+ page.get_by_label('Canoes owner',exact=True).fill('Sam <lead>')
  assert not page.locator('[data-plan-review="gear"]').is_checked()
  page.get_by_label('Canoes arrangement',exact=True).select_option('Rent');page.get_by_label('Canoes quantity packed',exact=True).fill('1')
  page.get_by_text('Packing handoff',exact=True).click()

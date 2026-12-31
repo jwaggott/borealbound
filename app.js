@@ -51,6 +51,7 @@ function updateWelcome(){
   title.textContent=started?(state.trip.name||'Your trip notebook.'):'Plan a canoe trip.';
   description.textContent=started?(state.trip.destination?`You’re planning for ${state.trip.destination}. Your gear, meals and notes are in the notebook.`:'Pick up where you left off.'):'New to canoe camping? Start with your group and the time you have. Compare routes, choose one, then build a packing and meal plan.';
 
+  document.getElementById('trip-starters').hidden=Boolean(started);
   const next=nextArea();
   button.textContent=started?(next==='trip'?'Continue planning →':'Continue to '+({gear:'gear',food:'meals',office:'costs',dock:'your journal'}[next])+' →'):'Start planning →';
 
@@ -105,3 +106,8 @@ content.addEventListener('click',event=>{const button=event.target.closest('[dat
 if((state.ui.started||state.trip.destination)&&state.ui.notebookOpen!==false)open(nextArea());
 
 content.addEventListener('toggle',event=>{if(event.target.tagName==='DETAILS')animateDisclosure(event.target);},true);
+
+document.querySelectorAll('[data-start-days]').forEach(button=>button.addEventListener('click',()=>{
+ if(state.trip.days&&String(state.trip.days)!==button.dataset.startDays&&!window.confirm('Use '+button.dataset.startDays+' days for this trip?'))return;
+ state.trip.days=button.dataset.startDays;state.ui.started=true;save();open('trip');
+}));

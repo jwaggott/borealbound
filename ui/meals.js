@@ -29,7 +29,7 @@ export function renderMeals({content,state,save,footer='',onDraw=()=>{}}){
   content.querySelectorAll('[data-servings]').forEach(input=>input.onchange=()=>{if(!input.reportValidity())return;plan.servings??={};if(input.value==='')delete plan.servings[input.dataset.servings];else plan.servings[input.dataset.servings]=Number(input.value);save();redrawDays();});
   content.querySelectorAll('[data-grocery]').forEach(input=>input.onchange=()=>{plan.packed??={};plan.packed[input.dataset.grocery]=input.checked?Number(input.dataset.amount):0;save();});
   const preferences=content.querySelector('#food-preferences');
-  if(preferences)preferences.onsubmit=event=>{event.preventDefault();const data=new FormData(preferences);plan.diet=data.get('diet');plan.exclude=data.getAll('exclude');plan.noStove=data.has('noStove');state.food.dietary_needs=data.get('dietaryNotes');save();view='menu';draw();animatePage(content);};
+  if(preferences)preferences.onsubmit=event=>{event.preventDefault();const data=new FormData(preferences);plan.diet=data.get('diet');plan.exclude=data.getAll('exclude');plan.noStove=data.has('noStove');state.food.dietary_needs=data.get('dietaryNotes');view='menu';state.ui.mealView=view;save();draw();animatePage(content);};
   const notes=content.querySelector('#food-notes');
   const saveNotes=()=>{Object.assign(state.food,Object.fromEntries(new FormData(notes)));save();};
   notes.oninput=saveNotes;notes.onsubmit=event=>{event.preventDefault();saveNotes();};

@@ -18,6 +18,8 @@ with notebook() as page:
  click(page,'Daily menu')
  assert page.get_by_label('Day 2 breakfast people eating',exact=True).is_visible()
  assert page.get_by_label('Day 2 Dinner',exact=True).input_value()=='none'
+ click(page,'Food preferences');click(page,'Apply food preferences');page.reload();section(page,'Meals')
+ assert page.get_by_role('button',name='Daily menu',exact=True).get_attribute('aria-current')=='page'
  for width in [320,390,768,1440]:
   page.set_viewport_size({'width':width,'height':900});assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
  section(page,'Trip');page.get_by_label('Days on trip',exact=True).fill('1');click(page,'Add to journal');section(page,'Meals')

@@ -2,6 +2,10 @@
   "version": 1,
   "releases": [
     {
+      "script": "boreal.329855130ff1.js",
+      "styles": "style.897b6fa4f126.css"
+    },
+    {
       "script": "boreal.ef68e65517cf.js",
       "styles": "style.897b6fa4f126.css"
     },
@@ -16,10 +20,6 @@
     {
       "script": "boreal.4d9a84787bba.js",
       "styles": "style.941af3fe1f07.css"
-    },
-    {
-      "script": "boreal.51418093c07c.js",
-      "styles": "style.c09d4f866fb6.css"
     }
   ]
 }

@@ -40,7 +40,7 @@ with notebook(reduced_motion='no-preference') as page:
     click(page,'Send journal')
     first=page.locator('.route-option').first
     assert first.get_by_text('Not estimated',exact=True).count()==1
-    with page.expect_download() as dl:click(page,'Export journal')
+    with page.expect_download() as dl:click(page,'Download backup')
     saved=json.load(open(dl.value.path()));assert saved['trip']['dateTbd'] is True;assert saved['trip']['date']==''
     assert 'season' not in saved['trip'] and 'flexibility' not in saved['trip']
     section(page,'Trip')

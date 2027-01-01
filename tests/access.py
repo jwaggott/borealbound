@@ -31,11 +31,11 @@ with notebook(width=390,height=844) as page:
  page.reload()
  assert page.get_by_label('Launch location',exact=True).input_value()=='<Our launch>'
  assert page.get_by_label('Take-out location',exact=True).input_value()=='Landing B'
- with page.expect_download() as download:click(page,'Export journal')
+ with page.expect_download() as download:click(page,'Download backup')
  saved=json.load(open(download.value.path()))
  assert saved['generatedPlan']['access']['takeout']=='Landing B'
  assert saved['generatedPlan']['review']['access']==[]
- with page.expect_download() as readable:click(page,'Download readable journal')
+ with page.expect_download() as readable:click(page,'Download journal')
  text=open(readable.value.path()).read();assert 'Launch and return' in text and 'Sam books the shuttle' in text and '&lt;Our launch&gt;' in text
  # Route-specific transport plans do not leak into a new route.
  click(page,'Journal entries');click(page,'Send journal');page.locator('.route-option').nth(1).get_by_role('button',name='Use this trip',exact=True).click()

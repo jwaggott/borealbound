@@ -29,7 +29,7 @@ with notebook(width=390,height=844) as page:
  assert page.get_by_label('PFDs or lifejackets quantity needed',exact=True).input_value()=='4'
  assert page.get_by_label('PFDs or lifejackets quantity packed',exact=True).input_value()=='0'
  section(page,'Journal')
- with page.expect_download() as download:click(page,'Export journal')
+ with page.expect_download() as download:click(page,'Download backup')
  saved=json.load(open(download.value.path()));pfd=next(item for item in saved['generatedPlan']['equipment'] if item['id']=='pfds')
  assert pfd['needed']==4 and pfd['packed']==0 and pfd['name']=='PFDs or lifejackets'
  assert saved['gearPlan']['items']['pfds']['needed'] is False

@@ -1,7 +1,7 @@
 import {itineraryDays,itineraryProgress,bookingContext,itineraryCopySuggestions,itineraryContinuityWarnings} from '../data/itinerary.js';
 import {escape as e} from './shared.js';
 const connectionsMarkup=(trip,plan)=>{const warnings=itineraryContinuityWarnings(trip,plan);return warnings.length?`<details><summary>Check day-to-day connections · ${warnings.length}</summary><p>These compare the place names you entered, not geography. Different names may refer to the same place; check with your map.</p><ul>${warnings.map(warning=>`<li>${e(warning)}</li>`).join('')}</ul></details>`:'';};
-const progressText=progress=>`${progress.travelDays} of ${progress.days} days mapped · ${progress.campsites} of ${progress.nights} overnight sites entered · ${progress.booked} marked booked`;
+const progressText=progress=>`${progress.travelDays} of ${progress.days} days with start and finish · ${progress.campsites} of ${progress.nights} overnight sites entered · ${progress.booked} marked booked`;
 const distanceText=progress=>progress.distanceDays?`${progress.distanceKm.toLocaleString('en-CA',{maximumFractionDigits:2})} km entered across ${progress.distanceDays} of ${progress.days} days. Distances are your entries; allow separate time for carries and breaks.`:'Add paddling distances from your map when known. A blank distance is not zero travel.';
 const routePreview=day=>day.start.trim()||day.finish.trim()?`${day.start.trim()||'Start not set'} → ${day.finish.trim()||'Finish not set'}`:'';
 const copySource=suggestion=>suggestion.sourceField==='launch'?'launch location':suggestion.sourceField==='takeout'?'take-out location':`${suggestion.sourceField==='finish'?'day':'night'} ${suggestion.sourceDay} ${suggestion.sourceField}`;

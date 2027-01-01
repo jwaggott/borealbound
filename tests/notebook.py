@@ -8,7 +8,7 @@ with notebook() as page:
     section(page,'Journal')
     assert not page.get_by_role('button',name='Send journal',exact=True).is_enabled()
     assert page.locator('.journal-entries p').filter(has_text='Oats').is_visible()
-    with page.expect_download() as dl:click(page,'Export journal')
+    with page.expect_download() as dl:click(page,'Download backup')
     saved=json.load(open(dl.value.path()));assert saved['gear']==[0,2];assert saved['food']['breakfasts']=='Oats';assert saved['trip']['name']=='Existing plan'
     for width in [320,390,768,1440]:
         page.set_viewport_size({'width':width,'height':950})

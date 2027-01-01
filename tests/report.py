@@ -6,13 +6,13 @@ with notebook(width=390,height=844) as page:
     complete_trip(page,people=4,days=2);click(page,'Send journal');page.locator('.route-option').first.get_by_role('button',name='Use this trip',exact=True).click()
     page.get_by_label('Night 1 campsite',exact=True).fill('Site 12')
     page.get_by_label('Day 1 travel notes',exact=True).fill('Lunch by the landing\n<img src=x onerror=alert(1)>')
-    with page.expect_download() as dl:click(page,'Download readable journal')
+    with page.expect_download() as dl:click(page,'Download journal')
     path=Path(dl.value.path());html=path.read_text()
     for text in ['Day-by-day plan','Site 12','Meals and cooking','Grocery list','Gear and packing','Costs and transportation','Unconfirmed']:
         assert text in html,text
     assert '<img src=x' not in html
     page.evaluate('window.print=()=>{window.testPrinted=true}')
-    click(page,'Print journal');assert page.evaluate('window.testPrinted')
+    click(page,'Print');assert page.evaluate('window.testPrinted')
     assert page.locator('#print-journal').is_hidden()
     page.emulate_media(media='print')
     assert page.locator('#print-journal').is_visible()

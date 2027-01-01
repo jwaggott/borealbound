@@ -13,7 +13,7 @@ with notebook() as page:
     assert page.get_by_text('Your journal has changed since it was last sent.',exact=False).is_visible()
     click(page,'Send journal');click(page,'Journal entries')
     assert page.get_by_text('Entered group costs: $125.00.',exact=False).is_visible()
-    with page.expect_download() as dl:click(page,'Export journal')
+    with page.expect_download() as dl:click(page,'Download backup')
     exported=json.load(open(dl.value.path()))
     assert exported['office']['transport']=='125'
     assert len(exported['generatedPlan']['equipment'])>25

@@ -35,7 +35,7 @@ with notebook(width=390,height=844) as page:
  assert page.get_by_label('Day 1 finish',exact=True).input_value()=='Replacement camp'
  assert page.get_by_label('Day 1 travel notes',exact=True).input_value()=='Stop before the long carry.'
  assert page.locator('[data-preview-day="1"]').inner_text().startswith('<Camp & point> →')
- with page.expect_download() as download:click(page,'Export journal')
+ with page.expect_download() as download:click(page,'Download backup')
  saved=json.load(open(download.value.path()))
  assert saved['generatedPlan']['itinerary'][1]['start']=='<Camp & point>'
  assert saved['generatedPlan']['itinerary'][2]['start']=='Camp B'

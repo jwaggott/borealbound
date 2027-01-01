@@ -8,9 +8,9 @@ with notebook(width=390,height=844) as page:
     page.get_by_label('Day 1 start',exact=True).fill('Our launch')
     page.get_by_label('Night 1 campsite',exact=True).fill('Site 12')
     page.get_by_label('Night 1 booking status',exact=True).select_option('booked')
-    assert page.locator('#itinerary-progress').inner_text()=='0 of 3 days mapped · 1 of 2 overnight sites entered · 1 marked booked'
+    assert page.locator('#itinerary-progress').inner_text()=='0 of 3 days with start and finish · 1 of 2 overnight sites entered · 1 marked booked'
     page.get_by_label('Day 1 finish',exact=True).fill('Site 12')
-    assert page.locator('#itinerary-progress').inner_text().startswith('1 of 3 days mapped')
+    assert page.locator('#itinerary-progress').inner_text().startswith('1 of 3 days with start and finish')
     page.get_by_label('Day 1 paddling distance',exact=True).fill('7.5')
     assert page.locator('#itinerary-distance').inner_text().startswith('7.5 km entered across 1 of 3 days')
     page.get_by_label('Day 1 travel notes',exact=True).fill('<img src=x onerror=alert(1)>\nRest at the portage')
@@ -36,7 +36,7 @@ with notebook(width=390,height=844) as page:
     assert 'Per person' in page.locator('#cost-summary').inner_text()
     assert page.locator('#cost-summary strong').nth(1).inner_text()=='$68.75'
     click(page,'Use estimate for selected trip');click(page,'Review journal →')
-    with page.expect_download() as dl:click(page,'Export journal')
+    with page.expect_download() as dl:click(page,'Download backup')
     saved=json.load(open(dl.value.path()))
     assert saved['version']==3
     assert len(saved['generatedPlan']['review']['itinerary'])==1

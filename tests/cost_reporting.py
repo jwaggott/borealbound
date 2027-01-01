@@ -8,11 +8,11 @@ with notebook(width=390,height=844) as page:
  section=page.locator('.journal-entries section').filter(has=page.get_by_role('heading',name='Costs and transportation',exact=True))
  assert 'No cost estimates entered yet.' in section.inner_text()
  assert 'Group target' not in section.inner_text()
- with page.expect_download() as download:click(page,'Export journal')
+ with page.expect_download() as download:click(page,'Download backup')
  saved=json.load(open(download.value.path()));assert saved['office']['transport']==' '
  assert saved['generatedPlan']['costs']['entered']==0
  assert all(entry['amount'] is None for entry in saved['generatedPlan']['costs']['categories'])
- with page.expect_download() as readable:click(page,'Download readable journal')
+ with page.expect_download() as readable:click(page,'Download journal')
  html=open(readable.value.path()).read()
  other=page.context.browser.new_page(viewport={'width':390,'height':844});other.set_content(html)
  costs=other.locator('.journal-document section').filter(has=other.get_by_role('heading',name='Costs and transportation',exact=True))
@@ -24,7 +24,7 @@ with notebook(width=390,height=844) as page:
  page.evaluate('''()=>{const key='boreal-bound-trip-v1',s=JSON.parse(localStorage.getItem(key));s.office={transport:'0',permits:'25',rentals:[],food:' ',other:false};s.trip.budget='50';localStorage.setItem(key,JSON.stringify(s));}''');page.reload()
  section=page.locator('.journal-entries section').filter(has=page.get_by_role('heading',name='Costs and transportation',exact=True))
  assert 'Entered group costs: $25.00.' in section.inner_text() and '2 of 5 categories' in section.inner_text() and 'Group target: $200.00.' in section.inner_text()
- with page.expect_download() as download:click(page,'Export journal')
+ with page.expect_download() as download:click(page,'Download backup')
  saved=json.load(open(download.value.path()));assert saved['generatedPlan']['costs']['categories'][0]['amount']==0 and saved['generatedPlan']['costs']['complete'] is False
  click(page,'Edit costs')
  assert page.get_by_label('Transport',exact=True).input_value()=='0'

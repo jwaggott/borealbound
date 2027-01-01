@@ -33,7 +33,7 @@ with notebook(width=390,height=844) as page:
  for label,value in [('Transport','80'),('Permits and campsites','40'),('Rentals','0'),('Food','90'),('Other','0')]:page.get_by_label(label,exact=True).fill(value)
  click(page,'Review journal →')
  assert page.locator('.planning-next').get_by_role('heading',name='Review your trip before booking',exact=True).is_visible()
- with page.expect_download() as download:click(page,'Export journal')
+ with page.expect_download() as download:click(page,'Download backup')
  import json
  saved=json.load(open(download.value.path()))
  assert saved['generatedPlan']['review']['access']==[]

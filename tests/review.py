@@ -22,10 +22,10 @@ with notebook(width=390,height=844) as page:
     page.get_by_label('I reviewed these amounts for the updated trip',exact=True).check();click(page,'Use estimate for selected trip')
     assert page.locator('#cost-review').count()==0
     click(page,'Review journal →')
-    with page.expect_download() as dl:click(page,'Export journal')
+    with page.expect_download() as dl:click(page,'Download backup')
     saved=json.load(open(dl.value.path()));assert saved['generatedPlan']['review']['route'];assert not saved['generatedPlan']['review']['costs']
     assert saved['office']['estimateContext']['people']==6
-    with page.expect_download() as dl:click(page,'Download readable journal')
+    with page.expect_download() as dl:click(page,'Download journal')
     report=open(dl.value.path()).read();assert 'Review selected route' in report;assert 'Keep our landing notes' in report
     click(page,'Send journal');page.locator('.route-option').first.get_by_role('button',name='Use this trip',exact=True).click()
     assert page.locator('.selected-route-review').count()==0
